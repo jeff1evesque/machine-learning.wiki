@@ -16,7 +16,7 @@ More specifically, the following rules should be followed:
 
 ### Body
 - filename references should *always* be wrapped by single tildas
-- codeblocks should *always* be wrapped by triple tildas ([fenced code block](https://help.github.com/articles/github-flavored-markdown/#fenced-code-blocks) + [syntax highlighted](https://help.github.com/articles/github-flavored-markdown/#syntax-highlighting)), where the first set of triple tildas is followed by the language being used
+- codeblocks should *always* be wrapped by triple tildas (i.e. [fenced code block](https://help.github.com/articles/github-flavored-markdown/#fenced-code-blocks)), where the first set of triple tildas is followed by the language being used (i.e. [syntax highlighted](https://help.github.com/articles/github-flavored-markdown/#syntax-highlighting))
 - one line code snippets must be wrapped by single tildas
 - when referring to another issue, always provide a reference to it. This can be done by either linking keywords within *issue body*, or by simply providing the issue number with a preceding hash tag (#).
 
