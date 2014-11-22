@@ -1,6 +1,15 @@
 ## Creating an Issue
 
 ### Title
+
+The following issue title is an acceptable syntax:
+
+```
+`#230: index.php, included 'header.php'
+```
+
+But, more specifically, the following rules should be followed:
+
 - an issue title should *never* be over 50 characters
 - an issue title should *never* contain possessive tones
 - filename reference(s) in the issue title, should *always* be wrapped by single quotes
@@ -22,7 +31,16 @@ The message should *always* be short, and concise.  When all components are fact
 ## Pull Request
 
 ### Title
-- a pull request title should *always* begin with the issue number being pulled, and the file modified.  For example, `#230: index.php, included 'header.php'`
+
+The following pull request title is an acceptable syntax:
+
+```
+`#230: index.php, included 'header.php'
+```
+
+But, more specifically, the following rules should be followed:
+
+- a pull request title should *always* begin with the issue number being pulled, and the file modified
 - a pull request title should *never* be over 50 characters (including the *issue number*)
 - a pull request title should *never* contain possessive tones
 - filename reference(s) in the pull request title, should *always* be wrapped by single quotes
