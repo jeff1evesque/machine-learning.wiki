@@ -2,7 +2,7 @@
 
 ### Title
 
-The following issue title is an acceptable syntax:
+The following issue title, is an acceptable syntax:
 
 ```
 `#230: index.php, included 'header.php'
@@ -22,7 +22,9 @@ But, more specifically, the following rules should be followed:
 
 ## Committing Code
 
-When making a github *commit*, be sure to include the github issue number, the filename modified, and a short message.  For example:
+When making a github *commit*, be sure to include the github issue number, the filename modified, and a short message.  
+
+The following git commit message, is an acceptable syntax:
 
 `git commit -m "#230: index.php, implemented 'strtotime()' function"`
 
@@ -32,7 +34,7 @@ The message should *always* be short, and concise.  When all components are fact
 
 ### Title
 
-The following pull request title is an acceptable syntax:
+The following pull request title, is an acceptable syntax:
 
 ```
 `#230: index.php, included 'header.php'
