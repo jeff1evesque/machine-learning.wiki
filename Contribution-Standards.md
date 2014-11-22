@@ -37,7 +37,7 @@ The message should *always* be short, and concise.  When all components are fact
 The following pull request title, is an acceptable syntax:
 
 ```
-`#230: index.php, included 'header.php'
+#230: index.php, included 'header.php'
 ```
 
 More specifically, the following rules should be followed:
