@@ -8,7 +8,7 @@ The following issue title, is an acceptable syntax:
 #230: index.php, included 'header.php'
 ```
 
-More specifically, the following rules should be followed:
+More specifically, the following rules *must* be followed:
 
 - an issue title should *never* be over 50 characters
 - an issue title should *never* contain possessive tones
@@ -40,7 +40,7 @@ The following pull request title, is an acceptable syntax:
 #230: index.php, included 'header.php'
 ```
 
-More specifically, the following rules should be followed:
+More specifically, the following rules *must* be followed:
 
 - a pull request title should *always* begin with the issue number being pulled, and the file modified
 - a pull request title should *never* be over 50 characters (including the *issue number*)
