@@ -1,4 +1,4 @@
-## Creating Issue(s)
+## Creating an Issue
 
 ### Issue Title
 - an issue title should *never* be over 50 characters
