@@ -5,7 +5,7 @@
 The following issue title, is an acceptable syntax:
 
 ```
-`#230: index.php, included 'header.php'
+#230: index.php, included 'header.php'
 ```
 
 But, more specifically, the following rules should be followed:
