@@ -15,7 +15,7 @@ More specifically, the following rules should be followed:
 - filename reference(s) in the issue title, should *always* be wrapped by single quotes
 
 ### Body
-- filenames should *always* be wrapped by single tildas
+- filename references should *always* be wrapped by single tildas
 - codeblocks should *always* be wrapped by triple tildas ([fenced code block](https://help.github.com/articles/github-flavored-markdown/#fenced-code-blocks) + [syntax highlighted](https://help.github.com/articles/github-flavored-markdown/#syntax-highlighting)), where the first set of triple tildas is followed by the language being used
 - one line code snippets must be wrapped by single tildas
 - when referring to another issue, always provide a reference to it. This can be done by either linking keywords within *issue body*, or by simply providing the issue number with a preceding hash tag (#).
