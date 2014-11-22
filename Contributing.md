@@ -49,7 +49,7 @@ More specifically, the following rules should be followed:
 
 ### Body
 
-Always include one of the following *keywords* followed by the *issue number* in a pull request body:
+Always include one of the following [*keywords*](https://help.github.com/articles/closing-issues-via-commit-messages/#keywords-for-closing-issues) followed by the *issue number* in a pull request body:
 
 - close
 - closes
