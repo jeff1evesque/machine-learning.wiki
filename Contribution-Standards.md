@@ -22,7 +22,7 @@ More specifically, the following rules should be followed:
 
 ## Committing Code
 
-When making a github *commit*, be sure to include the github issue number, the filename modified, and a short message.  
+When creating a *commit*, be sure to include an issue number, the filename modified, and a short message.  
 
 The following git commit message, is an acceptable syntax:
 
