@@ -1,0 +1,44 @@
+## Creating Issue(s)
+
+### Issue Title
+- an issue title should *never* be over 50 characters
+- an issue title should *never* contain possessive tones
+- filename reference(s) in the issue title, should *always* be wrapped by single quotes
+
+### Issue Body
+- filenames should *always* be wrapped by single tildas
+- codeblocks should *always* be wrapped by triple tildas, where the first set of triple tiltas is followed by the language being used
+- one line code snippets must be wrapped by single tiltas
+- when referring to another issue, always provide a reference to it. This can be done by either linking keywords of the current *issue body*, or by simply providing the issue number with a preceding hash tag (#).
+
+## Commit
+
+When making a github *commit*, be sure to include the github issue number, the filename modified, and a short message.  For example:
+
+`git commit -m "#230: index.php, implemented 'strtotime()' function"`
+
+The message should *always* be short, and concise.  When all components are factored in, the commit message should never be more than 50 characters long, *never* be in a possessive tone, and any references to a file, or method should be wrapped by a single quote.
+
+## Pull Request
+
+### Pull Request Title
+- a pull request title should *always* begin with the issue number being pulled, with a preceding hash tag (#)
+- a pull request title should *never* be over 50 characters (including the *issue number*)
+- a pull request title should *never* contain possessive tones
+- filename reference(s) in the pull request title, should *always* be wrapped by single quotes
+
+### Pull Request Body
+
+Always include one of the following *keywords* followed by the *issue number*:
+
+- close
+- closes
+- closed
+- fix
+- fixes
+- fixed
+- resolve
+- resolves
+- resolved
+
+For example, `resolves #230`.  When the *pull request* is merged, issue `#230` will automatically be closed.
