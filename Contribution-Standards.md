@@ -41,4 +41,4 @@ Always include one of the following *keywords* followed by the *issue number*:
 - resolves
 - resolved
 
-For example, `resolves #230`.  When the *pull request* is merged, issue `#230` will automatically be closed.
+For example, including `resolves #230` in the *pull request* body, will automatically close issue `#230` when the *pull request* is merged.
