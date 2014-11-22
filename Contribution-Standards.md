@@ -9,7 +9,7 @@
 - filenames should *always* be wrapped by single tildas
 - codeblocks should *always* be wrapped by triple tildas, where the first set of triple tiltas is followed by the language being used
 - one line code snippets must be wrapped by single tiltas
-- when referring to another issue, always provide a reference to it. This can be done by either linking keywords of the current *issue body*, or by simply providing the issue number with a preceding hash tag (#).
+- when referring to another issue, always provide a reference to it. This can be done by either linking keywords within *issue body*, or by simply providing the issue number with a preceding hash tag (#).
 
 ## Commit
 
