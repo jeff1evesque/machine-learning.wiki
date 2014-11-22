@@ -17,7 +17,7 @@ When making a github *commit*, be sure to include the github issue number, the f
 
 `git commit -m "#230: index.php, implemented 'strtotime()' function"`
 
-The message should *always* be short, and concise.  When all components are factored in, the commit message should never be more than 50 characters long, *never* be in a possessive tone, and any references to a file, or method should be wrapped by a single quote.
+The message should *always* be short, and concise.  When all components are factored in, the commit message should *never* be more than 50 characters long, *never* be in a possessive tone, and any references to a file, or method *should* be wrapped by a single quote.
 
 ## Pull Request
 
@@ -29,7 +29,7 @@ The message should *always* be short, and concise.  When all components are fact
 
 ### Pull Request Body
 
-Always include one of the following *keywords* followed by the *issue number*:
+Always include one of the following *keywords* followed by the *issue number* in a pull request body:
 
 - close
 - closes
