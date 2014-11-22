@@ -11,7 +11,7 @@
 - one line code snippets must be wrapped by single tiltas
 - when referring to another issue, always provide a reference to it. This can be done by either linking keywords within *issue body*, or by simply providing the issue number with a preceding hash tag (#).
 
-## Commit
+## Committing Code
 
 When making a github *commit*, be sure to include the github issue number, the filename modified, and a short message.  For example:
 
