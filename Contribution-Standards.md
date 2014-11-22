@@ -1,11 +1,11 @@
 ## Creating an Issue
 
-### Issue Title
+### Title
 - an issue title should *never* be over 50 characters
 - an issue title should *never* contain possessive tones
 - filename reference(s) in the issue title, should *always* be wrapped by single quotes
 
-### Issue Body
+### Body
 - filenames should *always* be wrapped by single tildas
 - codeblocks should *always* be wrapped by triple tildas, where the first set of triple tildas is followed by the language being used
 - one line code snippets must be wrapped by single tildas
@@ -21,13 +21,13 @@ The message should *always* be short, and concise.  When all components are fact
 
 ## Pull Request
 
-### Pull Request Title
+### Title
 - a pull request title should *always* begin with the issue number being pulled, with a preceding hash tag (#)
 - a pull request title should *never* be over 50 characters (including the *issue number*)
 - a pull request title should *never* contain possessive tones
 - filename reference(s) in the pull request title, should *always* be wrapped by single quotes
 
-### Pull Request Body
+### Body
 
 Always include one of the following *keywords* followed by the *issue number* in a pull request body:
 
