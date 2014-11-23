@@ -20,6 +20,22 @@ More specifically, the following rules *must* be followed:
 - one line code snippets must be wrapped by single tildas ([inline format](https://help.github.com/articles/markdown-basics/#inline-formats))
 - when referring to another issue, always provide a reference to it. This can be done by either [linking](https://help.github.com/articles/markdown-basics/#links) keywords within *issue body*, or by simply providing the issue number (i.e. `#230`).
 
+## Creating GIT Branch
+
+A branch needs to be created, for commits to be committed on.
+
+The following branch name, is an acceptable syntax:
+
+```
+git checkout -b python_svm_training master
+```
+
+More specifically, the following rules *must* be followed:
+
+- the first word in the branch name must signify the *language* of the file being modified
+- the remaining words of the branch must signify the file being modified
+- the branch name must be delimited by underscores
+
 ## Committing Code
 
 When creating a *commit*, be sure to include an issue number, the filename modified, and a short message.  
