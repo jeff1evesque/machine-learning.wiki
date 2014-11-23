@@ -32,10 +32,10 @@ git checkout -b python_svm_training master
 
 More specifically, the following rules *must* be followed:
 
-- the first word in the branch name *must* signify the language of the file being modified
-- the remaining words of the branch *must* signify the file being modified
-- a branch name *must* be delimited by underscores
-- a branch *must* correspond to only one file being modified, or created
+- the first word in the branch name *must* represent the language of the file being modified
+- the remaining words of the branch *must* represent the file being modified
+- a branch name *must* be delimited only by underscores
+- a branch *must* correspond to only one file being modified
 
 ## Committing Code
 
