@@ -22,7 +22,7 @@ More specifically, the following rules *must* be followed:
 
 ## Creating GIT Branch
 
-A branch needs to be created, for commits to be committed on.
+A branch contains versioned code contributions (commits), and *must* not involve more than one file within the repository.  This means every commit on the branch *must* only modify one file.
 
 The following branch name, is an acceptable syntax:
 
