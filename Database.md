@@ -13,8 +13,6 @@ mysql> FLUSH PRIVILEGES'
 
 **Note:** all MySQL connectors work [unchanged](https://mariadb.com/kb/en/mariadb/faq/mariadb-vs-mysql-compatibility/) in *MariaDB*. Therefore, the `python-mysqldb` connector can be used for MariaDB, too.
 
-- https://mariadb.com/kb/en/mariadb/faq/mariadb-vs-mysql-compatibility/
-
 ###Create Database
 
 The following *creates* a database, `your_database` from a python script:
