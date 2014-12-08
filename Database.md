@@ -11,9 +11,7 @@ mysql> FLUSH PRIVILEGES'
 
 **Note:** the created *mysql* user can be used within code, and helps prevent the `root` user from being compromised.
 
-**Note:** when using *MariaDB*, the `python-mysqldb` connector is used.
-
->All MySQL connectors (PHP, Perl, Python, Java, .NET, MyODBC, Ruby, MySQL C connector etc) work unchanged with MariaDB.
+**Note:** all MySQL connectors work [unchanged](https://mariadb.com/kb/en/mariadb/faq/mariadb-vs-mysql-compatibility/) in *MariaDB*. Therefore, the `python-mysqldb` connector can be used for MariaDB, too.
 
 - https://mariadb.com/kb/en/mariadb/faq/mariadb-vs-mysql-compatibility/
 
