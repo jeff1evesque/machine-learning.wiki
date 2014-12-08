@@ -1,6 +1,6 @@
-##MySQL Database
+##MariaDB / MySQL Database
 
-The [MySQL](http://www.mysql.com/) database allows complex relationships, and concurrent rewrites. When choosing this relational database management system, remember to login as `root`, and create a new user.
+The [MySQL](http://www.mysql.com/), and its successor [MariaDB](https://mariadb.org/) database allows complex relationships, and concurrent rewrites. When choosing this relational database management system, remember to login as `root`, and create a new user.
 
 ```
 $ mysql -u root -p
