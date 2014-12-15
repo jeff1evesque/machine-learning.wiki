@@ -4,9 +4,9 @@ The [MySQL](http://www.mysql.com/), and its successor [MariaDB](https://mariadb.
 
 ```
 $ mysql -u root -p
-mysql> CREATE USER 'authenticated'@'localhost' IDENTIFIED BY '[USER_PASSWORD]';
-mysql> GRANT CREATE, DELETE, DROP, EXECUTE, SELECT, SHOW DATABASES ON *.* TO 'authenticated'@'localhost';
-mysql> FLUSH PRIVILEGES';
+MariaDB> CREATE USER 'authenticated'@'localhost' IDENTIFIED BY '[USER_PASSWORD]';
+MariaDB> GRANT CREATE, DELETE, DROP, EXECUTE, SELECT, SHOW DATABASES ON *.* TO 'authenticated'@'localhost';
+MariaDB> FLUSH PRIVILEGES';
 ```
 
 **Note:** the created *mysql* user can be used within code, and helps prevent the `root` user from being compromised.
