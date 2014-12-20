@@ -93,7 +93,7 @@ The following *selects* data from an existing table, `your_table` from a python 
 try:
   con = MySQLdb.connect( host='localhost', user='user', passwd='***', db='your_database' )
   cur = con.cursor()
-  sql = "SELECT * from your_table
+  sql = "SELECT * from your_table"
   cur.execute( sql )
 
   # fetch all the rows from the query, then print them
