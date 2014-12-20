@@ -75,8 +75,8 @@ import MySQLdb, sys
 try:
   con = MySQLdb.connect( host='localhost', user='user', passwd='***', db='your_database' )
   cur = con.cursor()
-  sql = 'INSERT INTO your_table ( variable_1, variable_2, variable_3, variable_4 ) VALUES ( %s, %d, %.2f, %s );'
-  cur.execute( sql % (self.variable_1, self.variable_2, self.variable_3, self.variable_4))
+  sql = 'INSERT INTO your_table ( variable_1, variable_2, variable_3, variable_4 ) VALUES ( %s, %d, %.2f, %s )'
+  cur.execute( sql, (self.variable_1, self.variable_2, self.variable_3, self.variable_4))
 except MySQLdb.Error, e:
   print "Error %d: %s" % (e.args[0], e.args[1])
   sys.exit(1)
