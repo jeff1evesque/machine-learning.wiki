@@ -29,8 +29,9 @@ The following are optional rules:
 The following are strict rules:
 
 - XML declaration is case sensitive, and cannot begin as `<?XML ..?>`.
+- An XML element is case sensitive.
 - When using an XML declaration, nothing may preceed it, not even whitespace, or comments.
-- An xml element must begin with a less-than character, and end with a greater-than character.
+- An XML element must begin with a less-than character, and end with a greater-than character.
 - Tags are used to mark the start, and end of an element within the XML document.
-- A closing tab is similar to an opening tag. However, after the less-than character, a slash is included, just like most HTML elements.
-- An XML element may be nested.  However, every openeded element, must subsequently closed in the document.
+- A closing tab is similar to an opening tag. However, a slash is immediately succeeds the less-than character.
+- An XML element may be nested. However, every opened element, must subsequently be closed in the document.
