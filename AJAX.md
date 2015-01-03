@@ -18,7 +18,9 @@ The following are parameters to the above`$.ajax()` instance:
 - `type`: type of request to make (defaults to `GET`)
 - `data`: data to be sent to the action script defined by `url`
 - `dataType`: type of data expected back from the server. If none is specified, jQuery will try to infer it based on the MIME type of the response.
-- `beforeSend`, a callback executed before the request is sent.
+- `beforeSend`: a callback executed before the request is sent.
+- `contentType`: the *MIME* type when sending data to the server. This property tells the browser, or server, how to open the specified file.  The Default is `application/x-www-form-urlencoded`. Setting this attribute to `false`, forces jQuery not to add a `Content-Type` header.
+- `processData`: boolean value specifying whether or not data sent to server should be transformed into a query string.  The default is 'true'.  Setting this value to 'false' tells jQuery not to convert the 'data' object into a serialized parameter string, which would be done before sending the 'data' to the server.
 
 ###Deferred Methods
 
