@@ -38,7 +38,7 @@ finally:
 
 Create Table
 
-The following creates a table, your_table in `your_database` from a python script:
+The following creates a table, `your_table` in `your_database` from a python script:
 
 ```python
 #!/usr/bin/python
