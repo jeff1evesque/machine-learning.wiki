@@ -1,6 +1,8 @@
-##Example Markup
+##XML Markup
 
-The following is a simple XML document:
+XML is [markup language](http://en.wikipedia.org/wiki/Markup_language) used to encode data into a document.  It is both [human-readable](http://en.wikipedia.org/wiki/Human-readable_medium), and [machine-readable](http://en.wikipedia.org/wiki/Machine-readable_data).  The benefit of using this markup language, is that there are no predefined tags.  The author of a given XML document may create any tags to conform to any arbitrary structure that is logically needed.
+
+###Sample Document
 
 ```xml
 <?xml version='1.0'?>
@@ -19,7 +21,7 @@ The following is a simple XML document:
 </entity>
 ```
 
-##XML Declaration
+###XML Declaration
 
 The following are optional rules:
 
