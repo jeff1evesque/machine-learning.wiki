@@ -27,13 +27,18 @@ $(document).ready(function() {
 
       }
     }).done(function(data) {
+
   // Server Response
       [...]
 
   // Remove AJAX overlay
-      $('form .ajax_overlay').fadeOut(200, function(){ $(this).remove() });
+      [...]
+
     }).fail(function(jqXHR, textStatus, errorThrown) {
+
   // Error Message
+      [...]
+
     });
 
   });
