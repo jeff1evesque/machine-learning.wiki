@@ -37,7 +37,7 @@ where the `version` attribute, indicates the xml version being used.  Another op
 <?xml version='1.0' encoding='UTF-8'?>
 ```
 
-By default, xml standard states that all XML software must understand both `UTF-8`, and `UTF-16`.  When this attribute is not defined, the xml document defaults.
+By default, xml standard states that all XML software must understand both `UTF-8`, and `UTF-16`.  When this attribute is not defined, the xml document defaults to `UTF-8`.
 
 The following are additional rules:
 
