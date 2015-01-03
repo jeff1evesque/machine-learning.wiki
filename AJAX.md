@@ -4,7 +4,7 @@ Asynchronous Javascript, and XML (AJAX), is an approach that allows client-side 
 
 Though, the `X` in AJAX generally stands for XML, JSON is most often preferred.  JSON has the advantage of being both lighter, and an existing component of javascript.
 
-###Examples
+###Example #1
 
 ```javascript
 $(document).ready(function() {
@@ -40,6 +40,60 @@ $(document).ready(function() {
       [...]
 
     });
+
+  });
+});
+```
+
+###Example #2
+
+```javascript
+$(document).ready(function() {
+  $('form').on('submit', function(event) {
+    event.preventDefault();
+
+  // local variables
+    var form_data = new FormData();
+    var dataset   = $('input[name="svm_dataset[]"]');
+    var flag_ajax = true;
+
+  // store 'file upload(s)' in array
+    if ( dataset.length > 0 && dataset.attr('type') == 'file' ) {
+      $( dataset ).each(function( index ) {
+        var file_data = dataset[index].files[0];
+        form_data.append('file_upload_' + index, file_data);
+      });
+    }
+
+  // undefined 'file upload(s)' sets 'flag_ajax = false'
+    dataset.each(function() {
+      if ( typeof $(this).val() === 'undefined' ) {
+        flag_ajax = false;
+        return false
+      }
+    });
+
+  // ajax request: 'svm_dataset[]' file upload(s)
+    if ( flag_ajax ) {
+      $.ajax({
+        url: '../../php/load_dataset.php',
+        type: 'POST',
+        data: form_data,
+        dataType: 'json',
+        contentType: false,
+        processData: false,
+      }).done(function(data) {
+
+  // Server Response
+      [...]
+
+      }).fail(function(jqXHR, textStatus, errorThrown) {
+
+  // Error Message
+      [...]
+
+      });
+    }
 
   });
 });
