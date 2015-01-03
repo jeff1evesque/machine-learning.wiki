@@ -1,6 +1,6 @@
 ##Overview
 
-The MySQL, and its successor MariaDB allow complex relationships, and concurrent rewrites. When choosing these relational database management system, remember to login as root, and create a new user.
+The [MySQL](http://www.mysql.com/), and its successor [MariaDB](https://mariadb.org/) allow complex relationships, and concurrent rewrites. When choosing these relational database management system, remember to login as root, and create a new user.
 
 ```sql
 $ mysql -u root -p
@@ -12,7 +12,7 @@ MariaDB [(none)]> FLUSH PRIVILEGES;
 
 **Note:** the created mysql user can be used within code, and helps prevent the root user from being compromised.
 
-**Note:** all MySQL connectors work unchanged in MariaDB. Therefore, the python-mysqldb connector can be used for MariaDB.
+**Note:** all MySQL connectors work [unchanged](https://mariadb.com/kb/en/mariadb/faq/mariadb-vs-mysql-compatibility/) in MariaDB. Therefore, the python-mysqldb connector can be used for MariaDB.
 
 ###Create Database
 
