@@ -23,17 +23,27 @@ XML is [markup language](http://en.wikipedia.org/wiki/Markup_language) used to e
 
 ###XML Declaration
 
-The following are optional rules:
+An XML document may begin with an *optional* declaration. If one is used, it is important to remember that nothing may preceed the declaration, not even whitespace, or comments.
 
-- An XML document may contain an *optional* declaration, `<?xml version='1.0'?>`, with the `version` being used.
-- The same xml declaration may define the attribute `encoding='UTF-8'`. Current XML standard states that all XML software must understand both `UTF-8`, and `UTF-16`. XML documents default to `UTF-8`, if not specified.
+Generally, an xml declaration is as follows:
 
-The following are strict rules:
+```xml
+<?xml version='1.0'?>
+```
+
+where the `version` attribute, indicates the xml version being used.  Another optional attribute may be defined in the same declaration. Specifically, the `encoding` attribute indicates the encoding standard being used in the xml document:
+
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+```
+
+By default, xml standard states that all XML software must understand both `UTF-8`, and `UTF-16`.  When this attribute is not defined, the xml document defaults.
+
+The following are additional rules:
 
 - XML declaration is case sensitive, and cannot begin as `<?XML ..?>`.
 - An XML element is case sensitive.
-- When using an XML declaration, nothing may preceed it, not even whitespace, or comments.
-- An XML element must begin with a less-than character, and end with a greater-than character.
-- Tags are used to mark the start, and end of an element within the XML document.
-- A closing tab is similar to an opening tag. However, a slash is immediately succeeds the less-than character.
-- An XML element may be nested. However, every opened element, must subsequently be closed in the document.
+- Every XML element with an opening tag, must have a corresponding closing tag.
+- An opening tag of an XML element must begin with a less-than character
+- A closing tag of an XML element must end with a greater-than character. followed by a slash
+- An XML elements may be nested
