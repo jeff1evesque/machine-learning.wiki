@@ -24,7 +24,7 @@ The following are parameters to the above`$.ajax()` instance:
 
 ###Deferred Methods
 
-The following callback handlers execute when their *deferred* object resolve:
+The following callbacks execute when their *deferred* object resolve, or fail respectively:
 
 - `[deferred].done( function(data) { ... } )`: replaces the deprecated `jqXHR.success()` method
   - `data`: an optional parameter representing the response data from the server-side
