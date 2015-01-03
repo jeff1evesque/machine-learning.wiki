@@ -49,7 +49,7 @@ $(document).ready(function() {
 
 ###Example #2
 
-This is an example of an ajax process, that submits form file-upload(s), to an `action` script predefined by the AJAX `url` attribute.  Specifically, an array of form fields, or `input` elements with attribute, `name="svm_dataset[]"`, is appended to the `FormData()` object.  This object is submitted to a defined `action` script.
+This is an example of an ajax process, that submits form file-upload(s), to an `action` script predefined by the AJAX `url` attribute.  Specifically, an array `input` elements with attribute, `name="svm_dataset[]"`, is appended to the `FormData()` object.  This object is submitted to a fixed `action` script.
 
 ```javascript
 $(document).ready(function() {
