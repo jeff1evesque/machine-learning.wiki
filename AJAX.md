@@ -20,6 +20,20 @@ The following are parameters to the above`$.ajax()` instance:
 - `dataType`: type of data expected back from the server. If none is specified, jQuery will try to infer it based on the MIME type of the response.
 - `beforeSend`, a callback executed before the request is sent.
 
+###Deferred Methods
+
+The following callback handlers execute when their *deferred* objects resolve:
+
+- `[deferred].done( function(data) { ... } )`: replaces the deprecated `jqXHR.success()` method
+  - `data`: an optional parameter representing the response data from the server-side
+
+- `deferred.fail( function(jqXHR, textStatus, errorThrown) { ... } )`: replaces the deprecated `jqXHR.error()` method
+  - `jqXHR`: string describing the type of error that occurred and an optional exception object, if one occurred
+  - `textStatus`: possible values for this argument are `timeout`, `error`, `abort`, and `parsererror`
+  - `errorThrown`: textual portion of the HTTP status
+
+**Note:** in context of the upcoming examples, the *deferred* objects are the AJAX processes.
+
 ###Example #1
 
 This is an example of an ajax process, that submits form field values, to an `action` script.  This script, is predefined by the AJAX `url` attribute.  In this case, the value corresponds to the `action` attribute defined within the HTML form.
