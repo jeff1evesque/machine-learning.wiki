@@ -4,15 +4,15 @@ Asynchronous Javascript, and XML (i.e. [AJAX](http://en.wikipedia.org/wiki/Ajax_
 
 Though, the `X` in AJAX generally stands for [XML](https://github.com/jeff1evesque/machine-learning/wiki/XML), [JSON](http://en.wikipedia.org/wiki/JSON) is most often preferred.  JSON has the advantage of being both lighter, and an existing component of javascript.
 
-###AJAX Parameters
+###Parameters
 
-An AJAX process is defined simplistically as follows:
+An AJAX process is defined as follows:
 
 ```javascript
 $.ajax( url [, settings] )
 ```
 
-The following are parameters to the above`$.ajax()` instance:
+The following are parameters to the above`$.ajax()` process:
 
 - `url`: (required) URL where the request is sent
 - `type`: type of request to make (defaults to `GET`)
