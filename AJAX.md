@@ -1,8 +1,8 @@
 ##Overview
 
-Asynchronous Javascript, and XML (AJAX), is an approach that allows client-side code to interact with server side logic, without changing the layout and design of webpage (i.e. reloading the page).
+Asynchronous Javascript, and XML (i.e. [AJAX](http://en.wikipedia.org/wiki/Ajax_%28programming%29)), is an approach that allows [client-side](http://en.wikipedia.org/wiki/Client-side) code to interact with [server-side](http://en.wikipedia.org/wiki/Server-side) logic, without changing the layout and design of webpage (i.e. reloading the page).
 
-Though, the `X` in AJAX generally stands for XML, JSON is most often preferred.  JSON has the advantage of being both lighter, and an existing component of javascript.
+Though, the `X` in AJAX generally stands for [XML](https://github.com/jeff1evesque/machine-learning/wiki/XML), [JSON](http://en.wikipedia.org/wiki/JSON) is most often preferred.  JSON has the advantage of being both lighter, and an existing component of javascript.
 
 ###Example #1
 
