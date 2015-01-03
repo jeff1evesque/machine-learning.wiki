@@ -6,6 +6,8 @@ Though, the `X` in AJAX generally stands for XML, JSON is most often preferred. 
 
 ###Example #1
 
+This is an example of an ajax process, that submits form field values, to an `action` script.  This script, is predefined by the AJAX `url` attribute.  In this case, the value corresponds to the `action` attribute defined within the HTML form.
+
 ```javascript
 $(document).ready(function() {
   $('form').on('submit', function(event) {
@@ -46,6 +48,8 @@ $(document).ready(function() {
 ```
 
 ###Example #2
+
+This is an example of an ajax process, that submits form file-upload(s), to an `action` script predefined by the AJAX `url` attribute.  Specifically, an array of form fields, or `input` elements with attribute, `name="svm_dataset[]"`, is appended to the `FormData()` object.  This object is submitted to a defined `action` script.
 
 ```javascript
 $(document).ready(function() {
