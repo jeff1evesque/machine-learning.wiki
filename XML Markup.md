@@ -9,7 +9,7 @@ XML is [markup language](http://en.wikipedia.org/wiki/Markup_language) used to e
 
 <!-- Sample CSV Dataset-->
 <entity>
-  <dependent-variable>dep-var-1</dependent-variable>
+  <dependent-variable>James Blonde</dependent-variable>
   <independent-variable>
     <label>SSN</label>
     <value>0034773019</value>
@@ -39,11 +39,16 @@ where the `version` attribute, indicates the xml version being used.  Another op
 
 By default, xml standard states that all XML software must understand both `UTF-8`, and `UTF-16`.  When this attribute is not defined, the xml document defaults to `UTF-8`.
 
-The following are additional rules:
+**Note:** an XML declaration is case sensitive, and cannot begin as `<?XML ..?>`.
 
-- XML declaration is case sensitive, and cannot begin as `<?XML ..?>`.
-- An XML element is case sensitive.
-- Every XML element with an opening tag, must have a corresponding closing tag.
+###XML Document:
+
+An XML document is very much similar to HTML, except the latter was designed to display data, focusing specifically on the presentation. XML on the otherhand, was designed to describe data, with a focus on what the data means.
+
+Similarities between the two, extends into the following syntax requirements:
+
+- An XML element is case sensitive
+- Every XML element with an opening tag, must have a corresponding closing tag
 - An opening tag of an XML element must begin with a less-than character
-- A closing tag of an XML element must end with a greater-than character. followed by a slash
-- An XML elements may be nested
+- A closing tag of an XML element, must end with a greater-than character, followed by a slash
+- XML elements may be nested
