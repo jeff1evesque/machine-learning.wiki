@@ -43,7 +43,7 @@ By default, xml standard states that all XML software must understand both `UTF-
 
 ###XML Document:
 
-An XML document is very much similar to HTML, except the latter was designed to display data (presentation). XML on the otherhand, was designed to describe data, with a focus on what the data means. Both markup languages adhere to very similar syntax.
+An XML document is syntactically similar to [HTML](http://en.wikipedia.org/wiki/HTML), except the latter was designed to display data (presentation).  XML on the otherhand, was designed to describe data, with a focus on what the data means. Both markup languages adhere to very similar syntax.
 
 XML syntax requirements:
 
