@@ -8,7 +8,7 @@ MariaDB [(none)]> CREATE USER 'authenticated'@'localhost' IDENTIFIED BY '[USER_P
 MariaDB [(none)]> GRANT CREATE, INSERT, DELETE, DROP, EXECUTE, SELECT, SHOW DATABASES ON *.* TO 'authenticated'@'localhost';
 MariaDB [(none)]> FLUSH PRIVILEGES;
 ```
-**Note:** this wiki page assumes the use of MariaDB.
+**Note:** this wiki page assumes MariaDB has been installed.
 
 **Note:** the created mysql user can be used within code, and helps prevent the root user from being compromised.
 
