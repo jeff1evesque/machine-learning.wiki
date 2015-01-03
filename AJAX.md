@@ -24,7 +24,7 @@ The following are parameters to the above`$.ajax()` instance:
 
 ###Deferred Methods
 
-The following callback handlers execute when their *deferred* objects resolve:
+The following callback handlers execute when their *deferred* object resolve:
 
 - `[deferred].done( function(data) { ... } )`: replaces the deprecated `jqXHR.success()` method
   - `data`: an optional parameter representing the response data from the server-side
@@ -34,7 +34,7 @@ The following callback handlers execute when their *deferred* objects resolve:
   - `textStatus`: possible values for this argument are `timeout`, `error`, `abort`, and `parsererror`
   - `errorThrown`: textual portion of the HTTP status
 
-**Note:** in context of the upcoming examples, the *deferred* objects are the AJAX processes.
+**Note:** in context of AJAX, `[deferred]` can be represented by `$.ajax({ ... })`.
 
 ###Example #1
 
