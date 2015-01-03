@@ -6,7 +6,13 @@ Though, the `X` in AJAX generally stands for [XML](https://github.com/jeff1evesq
 
 ###AJAX Parameters
 
-The following are parameters for the `$.ajax( url [, settings] )` process:
+An AJAX process is defined simplistically as follows:
+
+```javascript
+$.ajax( url [, settings] )
+```
+
+The following are parameters to the above`$.ajax()` instance:
 
 - `url`: (required) URL where the request is sent
 - `type`: type of request to make (defaults to `GET`)
