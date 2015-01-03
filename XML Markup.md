@@ -48,7 +48,7 @@ An XML document is very much similar to HTML, except the latter was designed to 
 XML syntax requirements:
 
 - An XML element is case sensitive
-- Every XML element with an opening tag, must have a corresponding closing tag
-- An opening tag of an XML element must begin with a less-than character
-- A closing tag of an XML element, must end with a greater-than character, followed by a slash
+- Every XML element, with an opening tag, must have a corresponding closing tag
+- An opening tag, must begin with a less-than character
+- A closing tag, must end with a greater-than character, followed by a slash
 - XML elements may be nested
