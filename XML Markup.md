@@ -43,9 +43,9 @@ By default, xml standard states that all XML software must understand both `UTF-
 
 ###XML Document:
 
-An XML document is very much similar to HTML, except the latter was designed to display data, focusing specifically on the presentation. XML on the otherhand, was designed to describe data, with a focus on what the data means.
+An XML document is very much similar to HTML, except the latter was designed to display data (presentation). XML on the otherhand, was designed to describe data, with a focus on what the data means. Both markup languages adhere to very similar syntax.
 
-Similarities between the two, extends into the following syntax requirements:
+XML syntax requirements:
 
 - An XML element is case sensitive
 - Every XML element with an opening tag, must have a corresponding closing tag
