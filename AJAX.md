@@ -4,6 +4,16 @@ Asynchronous Javascript, and XML (i.e. [AJAX](http://en.wikipedia.org/wiki/Ajax_
 
 Though, the `X` in AJAX generally stands for [XML](https://github.com/jeff1evesque/machine-learning/wiki/XML), [JSON](http://en.wikipedia.org/wiki/JSON) is most often preferred.  JSON has the advantage of being both lighter, and an existing component of javascript.
 
+###AJAX Parameters
+
+The following are parameters for the `$.ajax( url [, settings] )` process:
+
+- `url`: (required) URL where the request is sent
+- `type`: type of request to make (defaults to `GET`)
+- `data`: data to be sent to the action script defined by `url`
+- `dataType`: type of data expected back from the server. If none is specified, jQuery will try to infer it based on the MIME type of the response.
+- `beforeSend`, a callback executed before the request is sent.
+
 ###Example #1
 
 This is an example of an ajax process, that submits form field values, to an `action` script.  This script, is predefined by the AJAX `url` attribute.  In this case, the value corresponds to the `action` attribute defined within the HTML form.
