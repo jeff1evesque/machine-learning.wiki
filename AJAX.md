@@ -22,7 +22,7 @@ $(document).ready(function() {
       dataType : 'json',
       beforeSend: function() {
 
-    // AJAX overlay, and jQuery Validation
+    // Add AJAX overlay, and Form Validation
       [...]
 
       }
