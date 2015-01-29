@@ -61,7 +61,8 @@ An XML document is syntactically similar to [HTML](http://en.wikipedia.org/wiki/
 
 XML syntax requirements:
 
-- An XML document must have exactly one root element (see above `<dataset>`) that encapsulates all other elements
+- An XML document must have exactly one root element (see above `<dataset>`)
+- The root element encapsulates all other elements
 - An XML element is case sensitive
 - Every XML element, with an opening tag, must have a corresponding closing tag
 - An opening tag, must begin with a less-than character
