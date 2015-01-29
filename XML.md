@@ -7,18 +7,32 @@ XML is [markup language](http://en.wikipedia.org/wiki/Markup_language) used to e
 ```xml
 <?xml version='1.0'?>
 
-<!-- Sample CSV Dataset-->
-<entity>
-  <dependent-variable>James Blonde</dependent-variable>
-  <independent-variable>
-    <label>SSN</label>
-    <value>0034773019</value>
-  </independent-variable>
-  <independent-variable>
-    <label>Salary</label>
-    <value>88500</value>
-  </independent-variable>
-</entity>
+<!-- Sample Dataset-->
+<dataset>
+  <entity>
+    <dependent-variable>James Blonde</dependent-variable>
+    <independent-variable>
+      <label>SSN</label>
+      <value>0034773019</value>
+    </independent-variable>
+    <independent-variable>
+      <label>Salary</label>
+      <value>88500</value>
+    </independent-variable>
+  </entity>
+
+  <entity>
+    <dependent-variable>Boston Powers</dependent-variable>
+    <independent-variable>
+      <label>SSN</label>
+      <value>007000007</value>
+    </independent-variable>
+    <independent-variable>
+      <label>Salary</label>
+      <value>88500</value>
+    </independent-variable>
+  </entity>
+</dataset>
 ```
 
 ###XML Declaration
@@ -47,6 +61,7 @@ An XML document is syntactically similar to [HTML](http://en.wikipedia.org/wiki/
 
 XML syntax requirements:
 
+- An XML document must have exactly one root element (see above `<dataset>`) that encapsulates all other elements
 - An XML element is case sensitive
 - Every XML element, with an opening tag, must have a corresponding closing tag
 - An opening tag, must begin with a less-than character
