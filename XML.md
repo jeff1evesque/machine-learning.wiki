@@ -65,6 +65,5 @@ XML syntax requirements:
 - The root element encapsulates all other elements
 - An XML element is case sensitive
 - Every XML element, with an opening tag, must have a corresponding closing tag
-- An opening tag, must begin with a less-than character
-- A closing tag, must end with a greater-than character, followed by a slash
+- A closing tag, must contain a slash (i.e. `</xxx`>).
 - XML elements may be nested
