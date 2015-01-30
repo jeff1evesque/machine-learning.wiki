@@ -98,7 +98,7 @@ try:
   con = MySQLdb.connect( host='localhost', user='user', passwd='***', db='your_database' )
   cur = con.cursor()
   sql = 'UPDATE your_table SET col_1=%s, col_2=UTC_TIMESTAMP() WHERE col_3=%s'
-  cur.execute( sql, (variable_1, variable_2) )
+  cur.execute( sql, (variable_1, variable_3) )
 except MySQLdb.Error, e:
   print "Error %d: %s" % (e.args[0], e.args[1])
   sys.exit(1)
