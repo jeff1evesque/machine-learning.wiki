@@ -5,7 +5,7 @@ The [MySQL](http://www.mysql.com/), and its successor [MariaDB](https://mariadb.
 ```sql
 $ mysql -u root -p
 MariaDB [(none)]> CREATE USER 'authenticated'@'localhost' IDENTIFIED BY '[USER_PASSWORD]';
-MariaDB [(none)]> GRANT CREATE, INSERT, DELETE, DROP, EXECUTE, SELECT, SHOW DATABASES ON *.* TO 'authenticated'@'localhost';
+MariaDB [(none)]> GRANT CREATE, INSERT, DELETE, UPDATE, DROP, EXECUTE, SELECT, SHOW DATABASES ON *.* TO 'authenticated'@'localhost';
 MariaDB [(none)]> FLUSH PRIVILEGES;
 ```
 **Note:** this wiki page assumes MariaDB has been installed.
