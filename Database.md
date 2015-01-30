@@ -97,7 +97,7 @@ import MySQLdb, sys
 try:
   con = MySQLdb.connect( host='localhost', user='user', passwd='***', db='your_database' )
   cur = con.cursor()
-  sql = 'UPDATE tbl_dataset_entity SET uid_modified=%s, datetime_modified=UTC_TIMESTAMP() WHERE id_entity=%s'
+  sql = 'UPDATE your_table SET uid_modified=%s, datetime_modified=UTC_TIMESTAMP() WHERE id_entity=%s'
   cur.execute( sql, (self.svm_data['uid'], self.svm_data['id_entity']) )
 except MySQLdb.Error, e:
   print "Error %d: %s" % (e.args[0], e.args[1])
