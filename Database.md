@@ -36,7 +36,7 @@ finally:
     con.close()
 ```
 
-Create Table
+###Create Table
 
 The following creates a table, `your_table` in `your_database` from a python script:
 
@@ -78,6 +78,27 @@ try:
   cur = con.cursor()
   sql = 'INSERT INTO your_table ( variable_1, variable_2, variable_3, variable_4 ) VALUES ( %s, %d, %.2f, %s )'
   cur.execute( sql, (self.variable_1, self.variable_2, self.variable_3, self.variable_4))
+except MySQLdb.Error, e:
+  print "Error %d: %s" % (e.args[0], e.args[1])
+  sys.exit(1)
+finally:
+  if con:
+    con.close()
+```
+
+###Updata Data
+
+The following updates data into an existing table, `your_table` from a python script:
+
+```python
+#!/usr/bin/python
+import MySQLdb, sys
+...
+try:
+  con = MySQLdb.connect( host='localhost', user='user', passwd='***', db='your_database' )
+  cur = con.cursor()
+  sql = 'UPDATE tbl_dataset_entity SET uid_modified=%s, datetime_modified=UTC_TIMESTAMP() WHERE id_entity=%s'
+  cur.execute( sql, (self.svm_data['uid'], self.svm_data['id_entity']) )
 except MySQLdb.Error, e:
   print "Error %d: %s" % (e.args[0], e.args[1])
   sys.exit(1)
