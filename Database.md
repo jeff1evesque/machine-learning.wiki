@@ -88,7 +88,7 @@ finally:
 
 ###Updata Data
 
-The following updates data into an existing table, `your_table` from a python script:
+The following updates data within an existing table, `your_table` from a python script:
 
 ```python
 #!/usr/bin/python
