@@ -20,4 +20,4 @@ An algorithm is referred to *linear time*, if the time it takes to execute, is d
 ## print_range: print values within the supplied 'value' range.
 def print_range(value):
   for x in range(value):
-    print value
+    print x
