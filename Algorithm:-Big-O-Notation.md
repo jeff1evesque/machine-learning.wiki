@@ -21,6 +21,7 @@ An algorithm is referred to *linear time*, if the time it takes to execute, is d
 def print_range(value):
   for x in range(value):
     print x
+```
 
 #### Quadratic Time `O(n^2)`
 
@@ -32,3 +33,4 @@ def print_range(value):
   for x in range(value):
     for y in range(value):
       print x
+```
