@@ -11,3 +11,13 @@ An algorithm is referred to *constant time*, if it executes in the same amount o
 def check_int(value):
   return isinstance(value, int)
 ``` 
+
+#### Linear Time `O(n)`
+
+An algorithm is referred to *linear time*, if the time it takes to execute, is directly proportional to the input `value` size.
+
+```python
+## print_range: print values within the supplied 'value' range.
+def print_range(value):
+  for x in range(value):
+    print value
