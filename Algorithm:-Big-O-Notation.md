@@ -21,3 +21,14 @@ An algorithm is referred to *linear time*, if the time it takes to execute, is d
 def print_range(value):
   for x in range(value):
     print x
+
+#### Quadratic Time `O(n^2)`
+
+An algorithm is referred to *quadratic time*, if the time it takes to execute, is directly proportional to the squared input `value` size.
+
+```python
+## print_range: print values within the supplied 'value' range.
+def print_range(value):
+  for x in range(value):
+    for y in range(value):
+      print x
