@@ -8,9 +8,5 @@ An algorithm is referred to *constant time*, if it executes in the same amount o
 
 ```python
 def check_int(value):
-  try:
-    int(value)
-    return True
-  except:
-    return False
+  return isinstance(value, int)
 ``` 
