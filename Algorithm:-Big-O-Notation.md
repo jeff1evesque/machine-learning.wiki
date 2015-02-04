@@ -106,6 +106,8 @@ def factorial(value):
 
 An algorithm is referred to *logarithmic time*, if the time to execute, is logarithmically proportional to the input `value` size.
 
+**Note:** an example of an algorithm that implements in *logarithmic time*, is the [least common ancestor](https://github.com/jeff1evesque/interview-twitter) algorithm. 
+
 A *binary search tree* consists of a single root node, where each node (including the root), may contain at most two child nodes (left, or right).  By definition, the left child node is less than it's parent node, while the right node is greater than or equal to it's parent node.
 
 **Note:** we could arbitrarily restrict the left node to be less than or equal to it's parent node.  This would mean the right now would strictly be greater than it's parent node.
