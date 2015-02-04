@@ -70,6 +70,8 @@ def print_nested_range(value):
       print x, y
 ```
 
+**Note:** the above example, the `range(value)` were identical for both loops.  Instead, if we had `z` number of nested loops, with the same `range(value)`, then the algorithm time would be `z`th power.  However, if the above example had different `range(value)`, then the algorithm time be `O(N * M)`.
+
 ### Exponential Time `O(a^n)`
 
 An algorithm is referred to *exponential time*, if the time it takes to execute, is exponentially proportional to the input `value` size.  Therefore, with increase input `value` size, the runtime increases by a factor of `a`, where `a > 1`.
