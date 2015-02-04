@@ -16,7 +16,7 @@ statement k
 If we assume each *statement* are constant time operations, then the total time for running the above set of statements are as follows:
 
 ```
-total time = time(statement 1) + time(statement 2) + ... + time(statement 3)
+total time = time(statement 1) + time(statement 2) + ... + time(statement k)
 ```
 
 ### Conditions
