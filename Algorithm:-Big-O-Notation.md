@@ -101,3 +101,39 @@ def factorial(value):
 ```
 
 **Note:** *factorial time* is slower than *exponential time*.
+
+### Logarithmic Time `O(log(n))`
+
+An algorithm is referred to *logarithmic time*, if the time to execute, is logarithmically proportional to the input `value` size.
+
+A *binary search tree* consists of a single root node, where each node (including the root), may contain at most two child nodes (left, or right).  By definition, the left child node is less than it's parent node, while the right node is greater than or equal to it's parent node.
+
+**Note:** we could arbitrarily restrict the left node to be less than or equal to it's parent node.  This would mean the right now would strictly be greater than it's parent node.
+
+When searching for values within a binary tree, the logic is as follows:
+
+Base Case: is `value` the root node, then stop
+           is `value` less than the root, traverse the left node, enter *induction*
+           is `value` greater than or equal to the root, traverse the right node, enter *induction*
+Induction: is `value` the parent node, then stop
+           is `value` less than the parent, traverse the left node, and repeat the *induction*
+           is `value` greater than or equal to the parent, traverse the right node, and repeat the *induction*
+
+More specifically, when trying to find a value within a tree, the search space, `n`, is divided by 2 repeatedly until the value is found.  By definition, the worst case scenario is assumed as one search space, or one search iteration, which contains the maximum number of times the single search space can be split in half.
+
+Algorithmically, this can be represented as follows:
+
+```
+(n / (2^x)) = 1
+```
+
+And, can be rewritten as follows:
+
+```
+2^x = n
+log(2^x) = log(n)
+xlog(2) = log(n)
+x = log(n) / log(2) = log_2(n)
+```
+
+This means, the maximum number of steps required to search a space of `n` elements is `log_2(n)`.  Since the difference between `log_2(n)`, and `log_10(n)` is a constant factor, it is acceptable to generalize the binary search tree to be `O(log(n))`
