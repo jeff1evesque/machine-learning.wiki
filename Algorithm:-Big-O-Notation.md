@@ -1,6 +1,6 @@
 ## Overview
 
-The Big O Notation generally describes how efficient an algorithm is.  Specifically, it measures the worst case time scenario of an algorithm, how long it takes to execute.
+The Big O Notation generally describes how efficient an algorithm is.  Specifically, it measures how long an algorithm takes to execute, under the worst case scenario.
 
 ### Statements
 
