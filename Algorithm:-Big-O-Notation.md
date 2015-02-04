@@ -121,7 +121,7 @@ Induction: is `value` the parent node, then stop
            is `value` greater than or equal to the parent, traverse the right node, and repeat the *induction*
 ```
 
-More specifically, when trying to find a value within a tree, the search space, `n`, is divided by 2 repeatedly until the value is found.  By definition, the worst case scenario is assumed as one search space, or one search iteration, which contains the maximum number of times the single search space can be split in half.
+More specifically, when trying to find a value within a tree, the search space `n`, is divided by 2 repeatedly until the value is found.  By definition, the worst case scenario is assumed as one search space, or one search iteration, which contains the maximum number of times the single search space can be split in half.
 
 Algorithmically, this can be represented as follows:
 
