@@ -85,3 +85,19 @@ def fibonacci(value):
   elif value == 1: return 1
   else: return fibonacci(value - 1) + fibonacci(value - 2)
 ```
+
+### Factorial Time `O(n!)`
+
+An algorithm is referred to *factorial time*, if the time to execute, is directly proportional to the factorial of the input `value` size.
+
+```python
+## factorial: prints the factorial for the given value.
+def factorial(value):
+  if n < 1:
+    return 1
+  else:
+    returnNumber = value * factorial( value - 1 )
+    print(str(n) + '! = ' + str(returnNumber))
+```
+
+**Note:** *factorial time* is slower than *exponential time*.
