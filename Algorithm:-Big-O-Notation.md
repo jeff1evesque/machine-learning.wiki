@@ -1,8 +1,43 @@
-### Overview
+## Overview
 
 The Big O Notation generally describes how efficient an algorithm is.  Specifically, it measures the worst case scenario of an algorithm.
 
-#### Constant Time `O(1)`
+### Statements
+
+Given a sequence of statements
+
+```
+statement 1
+statement 2
+...
+statement k
+```
+
+If we assume each *statement* are constant time operations, then the total time for running the above set of statements are as follows:
+
+```
+total time = time(statement 1) + time(statement 2) + ... + time(statement 3)
+```
+
+### Conditions
+
+When presented an `if-elif-else` statement,
+
+```python
+if (condition 1): block 1 (sequence of statements)
+elif (condition 2): block 2 (sequence of statements)
+else: block 3 (sequence of statements)
+```
+
+the worst-case time, is the slowest of the three possibilities.
+
+```
+max(time(block 1), time(block 2), time(block3))
+```
+
+## Algorithm Times
+
+### Constant Time `O(1)`
 
 An algorithm is referred to *constant time*, if it executes in the same amount of time regardless of the input `value` provided.
 
@@ -12,7 +47,7 @@ def check_int(value):
   return isinstance(value, int)
 ``` 
 
-#### Linear Time `O(n)`
+### Linear Time `O(n)`
 
 An algorithm is referred to *linear time*, if the time it takes to execute, is directly proportional to the input `value` size.
 
@@ -23,7 +58,7 @@ def print_range(value):
     print x
 ```
 
-#### Quadratic Time `O(n^2)`
+### Quadratic Time `O(n^2)`
 
 An algorithm is referred to *quadratic time*, if the time it takes to execute, is directly proportional to the squared input `value` size.
 
@@ -35,7 +70,7 @@ def print_nested_range(value):
       print x, y
 ```
 
-#### Exponential Time `O(a^n)`
+### Exponential Time `O(a^n)`
 
 An algorithm is referred to *exponential time*, if the time it takes to execute, is exponentially proportional to the input `value` size.  Therefore, with increase input `value` size, the runtime increases by a factor of `a`, where `a > 1`.
 
