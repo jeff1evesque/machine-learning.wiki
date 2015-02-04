@@ -123,6 +123,8 @@ Induction: is `value` the parent node, then stop
 
 More specifically, when trying to find a value within a tree, the search space `n`, is divided by 2 repeatedly until the value is found.  By definition, the worst case scenario is assumed as one search space, or one search iteration, which contains the maximum number of times the single search space can be split in half.
 
+**Note:** the search space `n`, refers to the number of nodes, or elements within the binary tree.
+
 Algorithmically, this can be represented as follows:
 
 ```
