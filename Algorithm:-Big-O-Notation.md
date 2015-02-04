@@ -46,5 +46,5 @@ The following is `O(2^n)` exponential time:
 def fibonacci(value):
   if value == 0: return 0
   elif value == 1: return 1
-  else: return fibonacci(value -1) + fibonacci(value - 2)
+  else: return fibonacci(value - 1) + fibonacci(value - 2)
 ```
