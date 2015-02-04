@@ -39,6 +39,8 @@ def print_nested_range(value):
 
 An algorithm is referred to *exponential time*, if the time it takes to execute, is exponentially proportional to the input `value` size.  Therefore, with increase input `value` size, the runtime increases by a factor of `a`, where `a > 1`.
 
+The following is an example of `O(2^n)` exponential time:
+
 ```python
 ## fibonacci: return the nth fibonacci number.
 def fibonacci(value):
