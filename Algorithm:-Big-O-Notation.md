@@ -112,6 +112,8 @@ A *binary search tree* consists of a single root node, where each node (includin
 
 **Note:** we could arbitrarily restrict the left node to be less than or equal to it's parent node.  This would mean the right now would strictly be greater than it's parent node.
 
+**Note:** a *binary tree* that does not implement structured ordering (discussed above), has a linear time complexity.
+
 When searching for values within a binary search tree, the logic is as follows:
 
 ```
