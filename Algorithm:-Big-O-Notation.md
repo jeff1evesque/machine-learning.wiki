@@ -112,7 +112,7 @@ A *binary search tree* consists of a single root node, where each node (includin
 
 **Note:** we could arbitrarily restrict the left node to be less than or equal to it's parent node.  This would mean the right now would strictly be greater than it's parent node.
 
-When searching for values within a binary tree, the logic is as follows:
+When searching for values within a binary search tree, the logic is as follows:
 
 ```
 Base Case: is `value` the root node, then stop
@@ -125,7 +125,7 @@ Induction: is `value` the parent node, then stop
 
 More specifically, when trying to find a value within a tree, the search space `n`, is divided by 2 repeatedly until the value is found.  By definition, the worst case scenario is assumed as one search space, or one search iteration, which contains the maximum number of times the single search space can be split in half.
 
-**Note:** the search space `n`, refers to the number of nodes, or elements within the binary tree.
+**Note:** the search space `n`, refers to the number of nodes, or elements within the binary search tree.
 
 Algorithmically, this can be represented as follows:
 
