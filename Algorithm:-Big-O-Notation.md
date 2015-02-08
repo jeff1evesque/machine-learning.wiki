@@ -147,3 +147,29 @@ x = log(n) / log(2) = log_2(n)
 ```
 
 This means, the maximum number of steps required to search a space of `n` elements is `log_2(n)`.  Since the difference between `log_2(n)`, and `log_10(n)` is a constant factor, it is acceptable to generalize the binary search tree to be `O(log(n))`
+
+## Conclusion
+
+### Sequential Statements
+
+These cases occur when one *statement* follows another.
+
+```
+Complexity time = O(n) + O(n) = O(n^2)
+
+Complexity time = O(n) + O(n^2) = O(n^2)
+
+Complexity time = O(n) + O(log(n)) = O(n)
+```
+
+### Nested Logic
+
+These cases occur when an *operation* is nested, or executes another.
+
+```
+Complexity time = O(n) * O(n) = O(n^2)
+
+Complexity time = O(n) * O(log(n)) = O(log(n))
+
+Complexity time = O(n) * O(1) = O(n)
+```
