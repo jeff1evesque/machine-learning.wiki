@@ -164,7 +164,7 @@ Complexity time = O(n) + O(log(n)) = O(n)
 
 ### Nested Logic
 
-The following determines the overall Big O notation for operations that execute another.
+The following determines the overall Big O notation for operations that execute another:
 
 ```
 Complexity time = O(n) * O(n) = O(n^2)
