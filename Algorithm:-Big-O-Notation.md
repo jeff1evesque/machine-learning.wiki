@@ -173,3 +173,18 @@ Complexity time = O(n) * O(log(n)) = O(log(n))
 
 Complexity time = O(n) * O(1) = O(n)
 ```
+
+### Variable Complexity `O(n*sum(m)`
+
+An algorithm is referred to *variable complexity*, if the time it takes to execute, is directly proportional to the product of the input `value` size, followed by the sum of all elements within a *variable* sequence.
+
+
+```python
+seq1 = [[0, 1], [2], [3, 4, 5]]
+s = 0
+for seq2 in seq1:
+  for x in seq2:
+    s += x
+```
+
+In the above case, the outer loop has a complexity time equal to the number of elements within the first sequence. Since the the second sequence is nested within the first, the runtime varies.  But, can be acquired by counting the number of times `s += x` is executed.  Specifically, it executes `2 + 1 + 3 = 6` times.
