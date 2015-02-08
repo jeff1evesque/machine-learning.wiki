@@ -174,7 +174,7 @@ Complexity time = O(n) * O(log(n)) = O(log(n))
 Complexity time = O(n) * O(1) = O(n)
 ```
 
-### Variable Complexity `O(n*sum(m)`
+### Variable Complexity `O(n*sum(m))
 
 An algorithm is referred to *variable complexity*, if the time it takes to execute, is directly proportional to the product of the input `value` size, followed by the sum of all elements within a *variable* sequence.
 
