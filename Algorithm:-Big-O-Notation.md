@@ -152,7 +152,7 @@ This means, the maximum number of steps required to search a space of `n` elemen
 
 ### Sequential Statements
 
-These cases occur when one *statement* follows another.
+These cases occur when one statement follows another.
 
 ```
 Complexity time = O(n) + O(n) = O(n^2)
@@ -164,7 +164,7 @@ Complexity time = O(n) + O(log(n)) = O(n)
 
 ### Nested Logic
 
-These cases occur when an *operation* is nested, or executes another.
+These cases occur when an operation is nested, or executes another.
 
 ```
 Complexity time = O(n) * O(n) = O(n^2)
