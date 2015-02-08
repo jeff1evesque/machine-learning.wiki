@@ -167,7 +167,7 @@ Complexity time = O(n) + O(log(n)) = O(n)
 The following determines the overall Big O notation for operations that execute another:
 
 ```
-Complexity time = O(n) * O(n) = O(n^2)
+Complexity time = O(n) * O(n) = O(n)
 
 Complexity time = O(n) * O(log(n)) = O(log(n))
 
