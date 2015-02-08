@@ -4,6 +4,8 @@ The Big O Notation generally describes how efficient an algorithm is.  Specifica
 
 Generally, for sufficiently large `n`, the value of a function is determined by its dominant term (growth rate).  Specifically, the Big O captures the most dominant term in a function, and ignores multiplicative constants.
 
+**Note:** the term *brute force* in algorithms, corresponds to the straight-forward approach of trying every possible solution.
+
 ### Statements
 
 Given a sequence of statements
