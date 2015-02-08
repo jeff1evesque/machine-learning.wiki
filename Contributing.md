@@ -59,10 +59,12 @@ The following pull request title, is an acceptable syntax:
 
 More specifically, the following rules *must* be followed:
 
-- a pull request title should *always* begin with the issue number being pulled, and the file modified
+- a pull request title should *always* begin with the issue number, and the file modified (optional)
 - a pull request title should *never* be over 50 characters (including the *issue number*)
 - a pull request title should *never* contain possessive tones
 - filename reference(s) in the pull request title, should *always* be wrapped by single quotes
+
+**Note:** in some cases, the filename is longer than usual, and can be omitted from the pull request title.
 
 ### Body
 
