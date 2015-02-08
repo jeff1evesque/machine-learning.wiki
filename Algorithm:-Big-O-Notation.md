@@ -2,6 +2,8 @@
 
 The Big O Notation generally describes how efficient an algorithm is.  Specifically, it measures how long an algorithm takes to execute, under the worst case scenario.
 
+Generally, for sufficiently large `n`, the value of a function is determined by its dominant term (growth rate).  Specifically, the Big O captures the most dominant term in a function, and ignores multiplicative constants.
+
 ### Statements
 
 Given a sequence of statements
