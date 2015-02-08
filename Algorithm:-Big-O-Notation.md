@@ -51,7 +51,7 @@ def check_int(value):
 
 ### Linear Time `O(n)`
 
-An algorithm is referred to *linear time*, if the time it takes to execute, is directly proportional to the input `value` size.
+An algorithm is referred to *linear time*, if the time it takes to execute, is directly proportional to the input `value` size.  In other words, every time the sample size doubles, the runtime doubles.
 
 ```python
 ## print_range: print values within the supplied 'value' range.
@@ -76,7 +76,7 @@ def print_nested_range(value):
 
 ### Exponential Time `O(a^n)`
 
-An algorithm is referred to *exponential time*, if the time it takes to execute, is exponentially proportional to the input `value` size.  Therefore, with increase input `value` size, the runtime increases by a factor of `a`, where `a > 1`.
+An algorithm is referred to *exponential time*, if the time it takes to execute, is exponentially proportional to the input `value` size.  In other words, increasing the sample size by 1, increases the runtime by a factor of `a`, where `a > 1`.
 
 The following is `O(2^n)` exponential time:
 
@@ -106,7 +106,7 @@ def factorial(value):
 
 ### Logarithmic Time `O(log(n))`
 
-An algorithm is referred to *logarithmic time*, if the time to execute, is logarithmically proportional to the input `value` size.
+An algorithm is referred to *logarithmic time*, if the time to execute, is logarithmically proportional to the input `value` size.  In other words, every time the sample size doubles, the runtime increases by a constant.
 
 **Note:** an example of an algorithm that implements in *logarithmic time*, is the [least common ancestor](https://github.com/jeff1evesque/interview-twitter) algorithm. 
 
