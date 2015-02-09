@@ -115,7 +115,7 @@ The above implementations, consists of the following arguments:
 
 **Note:** the `profile`, and `cprofile` module are interchangeable, since both export the same interface. The benefit of using `cprofile`, is less overhead, however.
 
-#### Example: implement `cprofile`
+#### Example: implement `cProfile`
 
 ```python
 $ python
