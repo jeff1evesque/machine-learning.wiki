@@ -6,22 +6,30 @@ When considering optimizing code in Python, various modules exists, and allows o
 
 This module is intended to return execution times for smaller blocks of code, such as functions, or statements.
 
-Consider the following initialization:
+Consider the implementation types:
 
 ```python
+# Constructor
+timeit.Timer(stmt='pass', setup='pass', timer=<default timer>, number=1000000)
+# Timer.repeat[repeat=3[, number=1000000]])
+# Timer.timeit([number=1000000])
+
+# Convenience Methods: avoid defining the constructor
 timeit.timeit(stmt='pass', setup='pass', timer=<default timer>, number=1000000)
+timeit.repeat(stmt='pass', setup='pass', timer=<default timer>, repeat=3, number=1000000)
 ```
 
-where the `timeit` constructor consists of the following arguments:
+The above implementations, consists of the following arguments:
 
-- `stmt`, is the function or statement to be measured.
-- `setup`, is the code needed to initialize variables (sometimes `import`).
-- `timer`, allows one to choose a different *system-specific* clock (i.e. `time.clock`, `time.time`, `default_timer`).
-- `number`, is how many times `timeit` executes `stmt` to determine the average execution time.  It defaults to 1,000,000 times.
+- `stmt`, the function or statement to be measured.
+- `setup`, the code needed to initialize variables (sometimes `import`).
+- `timer`, choice for a *system-specific* clock (i.e. `time.clock`, `time.time`, `default_timer`).
+- `repeat`, number of times to repeat `stmt`
+- `number`, how many times `timeit` executes `stmt` to determine the average execution time
+
+**Note:** both `timeit` methods (see above), have preloaded arguments.
 
 **Note:** `stmt` and `setup` may contain multiple statements separated by `;` or newlines, as long as they don’t contain multi-line string literals.
-
-**Note:** to measure the execution time of the first statement, use the `timeit()` method. The `repeat()` method is a convenience to call `timeit()` multiple times and return a list of results.
 
 #### Example: implement `timeit` method
 
@@ -45,6 +53,8 @@ yyy
 ```
 
 #### Example: implement `repeat` method
+
+The `repeat()` method is a convenience to call `timeit()` multiple times and return a list of results.
 
 ```python
 import timeit
