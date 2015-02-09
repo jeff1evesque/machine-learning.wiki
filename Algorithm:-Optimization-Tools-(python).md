@@ -164,7 +164,9 @@ hello
         1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
 ```
 
-**Note:** `globals()`, returns a dictionary that represents the current global namespace; `locals()`, returns a dictionary that represents the current local namespace, consisting of names and values of variables within the namespace.
+**Note:** `globals()`, returns a dictionary that represents the current global namespace.
+
+**Note:** `locals()`, returns a dictionary that represents the current local namespace, consisting of names and values of variables within the namespace.
 
 #### Example: incorrectly implementing `run()` in `cProfile`
 
