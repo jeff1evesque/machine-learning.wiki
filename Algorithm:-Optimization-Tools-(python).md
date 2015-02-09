@@ -111,7 +111,7 @@ The above implementations, consists of the following arguments:
 - `filename`, an optional argument where the profile data will be serialized into (as binary format)
 - `sort=-1`, will order the *profile* result(s) by the *standard name*. Otherwise, this integer value will correspond to ordering the result based on the column number (i.e. `sort=1` is the `totime` column).
 - `globals`, is a dictionary, representing the global namespace containing relevant variables, or class properties used within `command`.
-- `locals`, is a dictionary, representing the local namespace containing relevant variables within `command`.
+- `locals`, is a dictionary, representing the local namespace containing relevant variables used within `command`.
 
 **Note:** if the `filename` argument is specified, the `pstats` module can be used to load the data, which allows for further statistical analysis on the performance times.
 
