@@ -68,7 +68,13 @@ import timeit
 def test():
   return 'y' * 3
 
-print timeit.repeat('test()', setup='from __main__ import a')
+print timeit.repeat('test()', setup='from __main__ import test')
+```
+
+Output for the above script:
+
+```
+[0.13706612586975098, 0.13663387298583984, 0.13658595085144043]
 ```
 
 ### Module: `cprofile`
