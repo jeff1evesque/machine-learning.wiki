@@ -4,7 +4,7 @@ When considering optimizing code in Python, various modules exists, and allows o
 
 ### Module: `timeit`
 
-This module is intended to return execution times for smaller blocks of code, such as functions, or statements.
+The `timit` module is intended to return execution times for smaller blocks of code, such as functions, or statements.
 
 Consider the implementation types:
 
