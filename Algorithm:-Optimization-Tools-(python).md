@@ -10,9 +10,9 @@ Consider the implementation types:
 
 ```python
 # Constructor
-timeit.Timer(stmt='pass', setup='pass', timer=<default timer>, number=1000000)
-# Timer.repeat[repeat=3[, number=1000000]])
-# Timer.timeit([number=1000000])
+test = timeit.Timer(stmt='pass', setup='pass', timer=<default timer>, number=1000000)
+#test.repeat[repeat=3[, number=1000000]])
+#test.timeit([number=1000000])
 
 # Convenience Methods: avoid defining the constructor
 timeit.timeit(stmt='pass', setup='pass', timer=<default timer>, number=1000000)
