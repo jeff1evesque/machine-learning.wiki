@@ -91,16 +91,18 @@ Output for the above script:
 
 The `cprofile` is a C extension module in python, which provides more detailed results than the earlier discussed `timeit`.  This module allows performance times to be reviewed on a more granular level.  Specifically, it records the performance for each (sub)functions required to run the desired statement, or program.
 
-Consider the following implementation:
+Consider the following implementations:
 
 ```python
 # import, and implement cProfile
 import cProfile
 cProfile.run(command, filename=None, sort=-1)
+cProfile.runctx(command, globals, locals, filename=None)
 
 # import, and implement profile
 import profile
 profile.run(command, filename=None, sort=-1)
+profile.runctx(command, globals, locals, filename=None)
 ```
 
 The above implementations, consists of the following arguments:
@@ -108,6 +110,8 @@ The above implementations, consists of the following arguments:
 - `command`, the command, or program to measure
 - `filename`, an optional argument where the profile data will be serialized into (as binary format)
 - `sort=-1`, will order the *profile* result(s) by the *standard name*. Otherwise, this integer value will correspond to ordering the result based on the column number (i.e. `sort=1` is the `totime` column).
+- `globals`, is a dictionary, representing the global namespace containing relevant variables, or class properties used within `command`.
+- `locals`, is a dictionary, representing the local namespace containing relevant variables within `command`.
 
 **Note:** if the `filename` argument is specified, the `pstats` module can be used to load the data, which allows for further statistical analysis on the performance times.
 
@@ -115,7 +119,7 @@ The above implementations, consists of the following arguments:
 
 **Note:** the `profile`, and `cprofile` module are interchangeable, since both export the same interface. The benefit of using `cprofile`, is less overhead, however.
 
-#### Example: implement `cProfile`
+#### Example: implement `run()` in `cProfile`
 
 ```python
 $ python
