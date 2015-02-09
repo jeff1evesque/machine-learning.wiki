@@ -87,6 +87,50 @@ Output for the above script:
 [0.13706612586975098, 0.13663387298583984, 0.13658595085144043]
 ```
 
-### Module: `cprofile`
+### Module: `cProfile`
+
+The `cprofile` is a C extension module in python, which provides more detailed results than the earlier discussed `timeit`.  This module allows performance times to be reviewed on a more granular level.  Specifically, it records the performance for each (sub)functions required to run the desired statement, or program.
+
+Consider the following implementation:
+
+```python
+# import, and implement cProfile
+import cProfile
+cProfile.run(command, filename=None, sort=-1)
+
+# import, and implement profile
+import profile
+profile.run(command, filename=None, sort=-1)
+```
+
+The above implementations, consists of the following arguments:
+
+- `command`, the command, or program to measure
+- `filename`, an optional argument where the profile data will be serialized into (as binary format)
+- `sort=-1`, will order the *profile* result(s) by the *standard name*. Otherwise, this integer value will correspond to ordering the result based on the column number (i.e. `sort=1` is the `totime` column).
+
+**Note:** if the `filename` argument is specified, the `pstats` module can be used to load the data, which allows for further statistical analysis on the performance times.
+
+**Note:** if the `cprofile` module is not available on a desired system, use `profile` (pure python module) instead.
+
+**Note:** the `profile`, and `cprofile` module are interchangeable, since both export the same interface. The benefit of using `cprofile`, is less overhead, however.
+
+#### Example: Implement `cprofile`
+
+```python
+$ python
+>>> import hashlib
+>>> import cProfile
+>>> cProfile.run("hashlib.md5('abcdefghijkl').digest()")
+         4 function calls in 0.000 seconds
+
+   Ordered by: standard name
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 <string>:1(<module>)
+        1    0.000    0.000    0.000    0.000 {_hashlib.openssl_md5}
+        1    0.000    0.000    0.000    0.000 {method 'digest' of '_hashlib.HASH' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+```
 
 ### Module: `trace`
