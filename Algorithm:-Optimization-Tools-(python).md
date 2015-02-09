@@ -121,6 +121,8 @@ The above implementations, consists of the following arguments:
 
 #### Example: implement `run()` in `cProfile`
 
+This example passes the provided `command` into the `exec()` function.
+
 ```python
 $ python
 >>> import hashlib
@@ -137,4 +139,67 @@ $ python
         1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
 ```
 
+#### Example: implement `runctx()` in `cProfile`
+
+This example passes the provided `command` into the `exec()` function, with the added `globals`, and `locals` arguments.  These two `dict` values provide needed context (i.e. variable, or object) to execute the supplied `command`.
+
+```python
+>>> class Foo(object):
+...   def method_1(self):
+...     cProfile.runctx('self.method_2()', globals(), locals())
+...  
+...   def method_2(self):
+...     print 'hello'
+... 
+>>> test = Foo()
+>>> test.method_1()
+hello
+         3 function calls in 0.000 seconds
+
+   Ordered by: standard name
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 <stdin>:5(method_2)
+        1    0.000    0.000    0.000    0.000 <string>:1(<module>)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+```
+
+**Note:** `globals()`, returns a dictionary that represents the current global namespace; `locals()`, returns a dictionary that represents the current local namespace, consisting of names and values of variables within the namespace.
+
+#### Example: incorrectly implementing `run()` in `cProfile`
+
+This example passes the provided `command` into the `exec()` function, without proper context to the `self` object.
+
+```python
+>>> class Foo(object):
+...   def method_1(self):
+...     cProfile.run('self.method_2()')
+...  
+...   def method_2(self):
+...     print 'hello'
+... 
+>>> test = Foo()
+>>> test.method_1()
+         2 function calls in 0.000 seconds
+
+   Ordered by: standard name
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 <string>:1(<module>)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "<stdin>", line 3, in method_1
+  File "/usr/lib/python2.7/cProfile.py", line 29, in run
+    prof = prof.run(statement)
+  File "/usr/lib/python2.7/cProfile.py", line 135, in run
+    return self.runctx(cmd, dict, dict)
+  File "/usr/lib/python2.7/cProfile.py", line 140, in runctx
+    exec cmd in globals, locals
+  File "<string>", line 1, in <module>
+NameError: name 'self' is not defined
+
+```
 ### Module: `trace`
