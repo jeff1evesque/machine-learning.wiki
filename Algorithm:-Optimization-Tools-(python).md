@@ -204,3 +204,77 @@ Traceback (most recent call last):
 NameError: name 'self' is not defined
 
 ```
+
+### Module: `trace`
+
+The `trace` module is similar to the `cProfile` module, except the number of times a particular statement executes, can be recorded.  In general, this module produces coverage reports, which helps investigate the relationship between functions that call each other.
+
+Consider the following implementations:
+
+```python
+# import, and implement Trace
+import trace
+tracer = trace.Trace([count=1[, trace=1[, countfuncs=0[, countcallers=0[, ignoremods=()[, ignoredirs=()[, infile=None[, outfile=None[, timing=False]]]]]]]]])
+tracer.run(cmd)
+tracer.runctx(cmd[, globals=None[, locals=None]])
+tracer.runfunc(func, *args, **kwds)
+```
+
+The above implementations, consists of the following arguments:
+
+- `count`, enables counting of line numbers.
+- `trace`, enables line execution counting.
+- `countfuncs`, enables listing of the functions called during execution.
+- `countcallers`, enables call relationship tracking.
+- `ignoremods`, is a list of modules of packages to ignore.
+- `ignoredirs`, is a list of directories whose modules or packages should be ignored.
+- `infile`, is a file from which to read stored count information.
+- `outfile`, is a file in which to write updated count information.
+- `timing`, enables a timestamp relative to when tracing was started to be displayed.
+- `cmd` the command, or program to trace.
+- `globals`, is a dictionary, representing the global namespace containing relevant variables, or class properties used within `command`.
+- `locals`, is a dictionary, representing the local namespace containing relevant variables used within `command`.
+- `func`, the function to be called with given `*args`, `**kwds`.
+
+**Note:** `tracer.run()`, and `tracer.runctx()` is similar to the `cProfile` methods.
+
+**Note:** `tracer.runfunc()` executes the passed in *function*, with supplied arguments.
+
+#### Example: generically implement the `run()` method
+
+```python
+import trace     
+
+def adder(x, y):
+  print x+y
+  return x+y
+
+def loader():
+  for index in range(2):
+    adder(index, index)
+
+tracer = trace.Trace(count=False, trace=True)
+tracer.run('loader()')
+```
+
+Output for the above script:
+
+```
+ --- modulename: test_script, funcname: <module>
+<string>(1):   --- modulename: test_script, funcname: loader
+thing.py(8):   for index in range(2):
+thing.py(9):     adder(index, index)
+ --- modulename: test_script, funcname: adder
+thing.py(4):   print x+y
+0
+thing.py(5):   return x+y
+thing.py(8):   for index in range(2):
+thing.py(9):     adder(index, index)
+ --- modulename: test_script, funcname: adder
+thing.py(4):   print x+y
+2
+thing.py(5):   return x+y
+thing.py(8):   for index in range(2):
+ --- modulename: trace, funcname: _unsettrace
+trace.py(80):         sys.settrace(None)
+```
