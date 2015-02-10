@@ -204,4 +204,3 @@ Traceback (most recent call last):
 NameError: name 'self' is not defined
 
 ```
-### Module: `trace`
