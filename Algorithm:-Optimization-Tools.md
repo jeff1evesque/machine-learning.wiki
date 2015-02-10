@@ -240,7 +240,7 @@ The above implementations, consists of the following arguments:
 
 **Note:** `tracer.runfunc()` executes the passed in *cmd*, with supplied arguments.
 
-#### Example: implement the `run()` method
+#### Example: implement `run()` method
 
 ```python
 import trace     
