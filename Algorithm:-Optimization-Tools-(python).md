@@ -236,9 +236,9 @@ The above implementations, consists of the following arguments:
 - `locals`, is a dictionary, representing the local namespace containing relevant variables used within `command`.
 - `func`, the function to be called with given `*args`, `**kwds`.
 
-**Note:** `tracer.run()`, and `tracer.runctx()` is similar to the `cProfile` methods.
+**Note:** `tracer.run()`, and `tracer.runctx()` is similar to the `cProfile` equivalent methods.
 
-**Note:** `tracer.runfunc()` executes the passed in *function*, with supplied arguments.
+**Note:** `tracer.runfunc()` executes the passed in *cmd*, with supplied arguments.
 
 #### Example: generically implement the `run()` method
 
