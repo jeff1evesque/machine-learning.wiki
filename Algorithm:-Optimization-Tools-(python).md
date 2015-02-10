@@ -259,7 +259,7 @@ tracer.run('loader()')
 
 Output for the above script:
 
-```
+```python
  --- modulename: test_script, funcname: <module>
 <string>(1):   --- modulename: test_script, funcname: loader
 thing.py(8):   for index in range(2):
