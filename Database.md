@@ -86,7 +86,7 @@ finally:
     con.close()
 ```
 
-###Updata Data
+###Update Data
 
 The following updates data within an existing table, `your_table` from a python script:
 
