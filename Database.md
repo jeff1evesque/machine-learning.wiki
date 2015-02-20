@@ -129,3 +129,22 @@ finally:
   if con:
     con.close()
 ```
+
+###Delete Data
+
+The following deletes data from an existing table, `your_table` from a python script:
+
+```python
+try:
+  con = MySQLdb.connect( host='localhost', user='user', passwd='***', db='your_database' )
+  cur = con.cursor()
+  sql = "DELETE FROM your_table WHERE col_1=%s AND col_2=%s"
+  cur.execute( sql, (variable_1, variable_3) )
+except MySQLdb.Error, e:
+  print "Error %d: %s" % (e.args[0], e.args[1])
+  sys.exit(1)
+finally:
+  if con:
+    con.close()
+```
+```
