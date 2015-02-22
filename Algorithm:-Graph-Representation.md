@@ -127,7 +127,7 @@ The following is the *incidence matrix* representation of the given graph:
 A(G) = [[1, 1, 0, 0, 1], # v1
         [1, 1, 1, 0, 0], # v2
         [0, 0, 0, 1, 0], # v3
-        [0, 0, 1, 1, 1], # v4
+        [0, 0, 1, 1, 1]] # v4
 ```
 
 ### Multigraphs
