@@ -6,7 +6,7 @@ An *Adjacency list* describes a graph representation, using unordered lists.  Sp
 
 #### Graphical Representation
 
-Consider the following arbitrary example of vertices, and corresponding edges.
+Consider the following arbitrary graphical representation of vertices, and corresponding (directed) edges.
 
 ```
     b ---> c
@@ -34,7 +34,7 @@ N = [
 The following is the *adjacency list* representation of the given graph:
 
 ```python
-a, b, c, d, e, f, g, h = range(8)
+a, b, c, d = range(4)
 N = [
     {b, d}, # a
     {c},    # b
