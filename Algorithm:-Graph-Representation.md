@@ -97,7 +97,7 @@ Suppose `G` is a graph with `n` vertices.  An *incidence matrix* `A` of `G` is a
 
 ```python
 a_(i,j) = 1, if jth edge m_j is incident on the ith vertex
-0,           otherwise
+a_(i,j) = 0, otherwise
 ```
 
 #### Example
@@ -107,14 +107,14 @@ Consider the following arbitrary graphical representation of vertices, and corre
 ```
        __e1__
      /        \
-  **v1** --- e2 --- **v2**
+  v1 --- e2 --- v2
    |          /
    |        /
 e5 |      / e3
    |    /
    |  /
    |/
-  **v4** --- e4 --- **v3**
+  v4 --- e4 --- v3
 ```
 
 ##### Representation: Incidence Matrix
