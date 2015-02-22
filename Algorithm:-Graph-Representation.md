@@ -42,7 +42,7 @@ N = [
 ]
 ```
 
-**Note:** since sets (and dicts) implement a hashing mechanism, accessing a specific index within a set (or dict) is on average constant time `O(1)`, assuming the hashing function used is sufficient.
+**Note:** assuming the hashing function used for accessing a specific index within a set (or dict) is sufficiently good, a look-up is on average, a constant time `O(1)` operation.
 
 **Note:** since lists do not implement a hashing function, for pure iteration (without index lookups), lists are significantly faster.
 
