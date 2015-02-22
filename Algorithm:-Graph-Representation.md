@@ -93,6 +93,43 @@ True
 
 ### Incidence Matrix
 
+Suppose `G` is a graph with `n` vertices.  An *incidence matrix* `A` of `G` is an `n x m` matrix, where `n` rows correspond to the `n` vertices, while `m` columns correspond to `m` edges such that
+
+```python
+a_(i,j) = 1, if jth edge m_j is incident on the ith vertex
+0,           otherwise
+```
+
+#### Example
+
+Consider the following arbitrary graphical representation of vertices, and corresponding (non-directed) edges.
+
+```
+       __e1__
+     /        \
+  **v1** --- e2 --- **v2**
+   |          /
+   |        /
+e5 |      / e3
+   |    /
+   |  /
+   |/
+  **v4** --- e4 --- **v3**
+```
+
+##### Representation: Incidence Matrix
+
+The following is the *incidence matrix* representation of the given graph:
+
+
+```python
+#        e1 e2 e3 e4 e5
+A(G) = [[1, 1, 0, 0, 1], # v1
+        [1, 1, 1, 0, 0], # v2
+        [0, 0, 0, 1, 0], # v3
+        [0, 0, 1, 1, 1], # v4
+```
+
 ### Multigraphs
 
 ### Trees
