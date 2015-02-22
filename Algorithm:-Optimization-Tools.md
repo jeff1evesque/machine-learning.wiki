@@ -262,19 +262,19 @@ Output for the above script:
 ```python
  --- modulename: test_script, funcname: <module>
 <string>(1):   --- modulename: test_script, funcname: loader
-thing.py(8):   for index in range(2):
-thing.py(9):     adder(index, index)
+test_script.py(8):   for index in range(2):
+test_script.py(9):     adder(index, index)
  --- modulename: test_script, funcname: adder
-thing.py(4):   print x+y
+test_script.py(4):   print x+y
 0
-thing.py(5):   return x+y
-thing.py(8):   for index in range(2):
-thing.py(9):     adder(index, index)
+test_script.py(5):   return x+y
+test_script.py(8):   for index in range(2):
+test_script.py(9):     adder(index, index)
  --- modulename: test_script, funcname: adder
-thing.py(4):   print x+y
-2
-thing.py(5):   return x+y
-thing.py(8):   for index in range(2):
+test_script.py(4):   print x+y
+2r
+test_script.py(5):   return x+y
+test_script.py(8):   for index in range(2):
  --- modulename: trace, funcname: _unsettrace
 trace.py(80):         sys.settrace(None)
 ```
