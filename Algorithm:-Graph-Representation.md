@@ -7,22 +7,21 @@ An *Adjacency list* describes a graph representation, using unordered lists.  Sp
 Consider the following graph representation
 
 ```
-  b U+2192 &#8594;
+    b ---> c
+   ^        ^
+  /          \
+ /            \
+a <----------> d
 ```
 
 #### Example: Adjacency Lists
 
 ```python
-a, b, c, d, e, f, g, h = range(8)
+a, b, c, d = range(4)
 N = [
-    [b, c, d, e, f], # a
-    [c, e],          # b
-    [d],             # c
-    [e],             # d
-    [f],             # e
-    [c, g, h],       # f
-    [f, h],          # g
-    [f, g]           # h
+    [b, d], # a
+    [c],    # b
+    [a, c]  # d
 ]
 ```
 
@@ -31,14 +30,9 @@ N = [
 ```python
 a, b, c, d, e, f, g, h = range(8)
 N = [
-    {b, c, d, e, f}, # a
-    {c, e},          # b
-    {d},             # c
-    {e},             # d
-    {f},             # e
-    {c, g, h},       # f
-    {f, h},          # g
-    {f, g}           # h
+    {b, d}, # a
+    {c},    # b
+    {a, c}  # d
 ]
 ```
 
