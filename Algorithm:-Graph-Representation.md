@@ -130,6 +130,10 @@ A(G) = [[1, 1, 0, 0, 1], # v1
         [0, 0, 1, 1, 1]] # v4
 ```
 
+**Note:** a row with all zeros, represents an isolated vertex.
+
+**Note:** the sum of each column is always equal to 2.
+
 ### Multigraphs
 
 ### Trees
