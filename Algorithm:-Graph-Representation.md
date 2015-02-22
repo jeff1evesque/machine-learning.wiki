@@ -4,7 +4,9 @@
 
 An *Adjacency list* describes a graph representation, using unordered lists.  Specifically, each vertex within the graph representation, consists of a set of neighbors (list).
 
-#### Example: Graphical Representation
+#### Graphical Representation
+
+Consider the following arbitrary example of vertices, and corresponding edges.
 
 ```
     b ---> c
@@ -27,7 +29,7 @@ N = [
 ]
 ```
 
-##### Example: Adjacency Sets
+##### Adjacency Sets
 
 The following is the *adjacency list* representation of the given graph:
 
