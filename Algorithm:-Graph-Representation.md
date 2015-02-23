@@ -96,7 +96,7 @@ True
 Suppose `G` is a graph with `n` vertices.  An *incidence matrix* `A` of `G` is an `n x m` matrix, where `n` rows correspond to the `n` vertices, while `m` columns correspond to `m` edges such that
 
 ```python
-a_(i,j) = 1, if jth edge m_j is incident on the ith vertex
+a_(i,j) = 1, if jth edge (e_j), is incident on the ith vertex (v_i)
 a_(i,j) = 0, otherwise
 ```
 
