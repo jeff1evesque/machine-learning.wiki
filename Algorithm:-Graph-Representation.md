@@ -134,6 +134,12 @@ A(G) = [[1, 1, 0, 0, 1], # v1
 
 **Note:** the sum of each column is always equal to 2.
 
-### Multigraphs
+### Multigraph
+
+A *multigraph* is a representation that can have one, or more edges between a pair of vertices.
+
+### Pseudograph
+
+A *pseudograph*, is a representation that is allowed to self-loop, and have more than one, or more edges between a pair of vertices.
 
 ### Trees
