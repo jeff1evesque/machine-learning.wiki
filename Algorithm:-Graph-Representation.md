@@ -141,5 +141,3 @@ A *multigraph* is a representation that can have one, or more edges between a pa
 ### Pseudograph
 
 A *pseudograph*, is a representation that is allowed to self-loop, and have more than one, or more edges between a pair of vertices.
-
-### Trees
