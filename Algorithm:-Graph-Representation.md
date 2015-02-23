@@ -136,7 +136,7 @@ A(G) = [[1, 1, 0, 0, 1], # v1
 
 ### Multigraph
 
-A *multigraph* is a representation that can have one, or more edges between a pair of vertices.
+A *multigraph* is a representation that can have one, or more edges between a pair of vertices.  The above *incidence matrix*, shows an example of a multigraph.
 
 ### Pseudograph
 
