@@ -207,7 +207,7 @@ NameError: name 'self' is not defined
 
 #### Example: implement `Profile()` in `cProfile`
 
-This example defines the `Profile`object, which allows [block of code] to be profiled.
+This example defines the `Profile` object, which allows a `[block of code]` to be profiled.
 
 ```python
 import cProfile
@@ -219,7 +219,7 @@ pr.disable()
 pr.print_stats(sort='cumulative')
 ```
 
-**Note:** the `sort` argument can define other [arguments](https://docs.python.org/2/library/profile.html#pstats.Stats.sort_stats) for sorting profile results.
+**Note:** the `sort` argument can define other [arguments](https://docs.python.org/2/library/profile.html#pstats.Stats.sort_stats), used to sort the profiled results.
 
 ### Module: `trace`
 
