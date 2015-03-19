@@ -205,6 +205,22 @@ NameError: name 'self' is not defined
 
 ```
 
+#### Example: implement `Profile()` in `cProfile`
+
+This example defines the `Profile`object, which allows [block of code] to be profiled.
+
+```python
+import cProfile
+...
+pr = cProfile.Profile()
+pr.enable()
+[block of code]
+pr.disable()
+pr.print_stats(sort='cumulative')
+```
+
+**Note:** the `sort` argument can define other [arguments](https://docs.python.org/2/library/profile.html#pstats.Stats.sort_stats) for sorting profile results.
+
 ### Module: `trace`
 
 The `trace` module is similar to the `cProfile` module, except the number of times a particular statement executes, can be recorded.  In general, this module produces coverage reports, which helps investigate the relationship between functions that call each other.
