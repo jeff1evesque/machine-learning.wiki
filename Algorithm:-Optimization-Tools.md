@@ -207,7 +207,7 @@ NameError: name 'self' is not defined
 
 #### Example: implement `Profile()` in `cProfile`
 
-This example defines the `Profile` object, which allows a `[block of code]` to be profiled.
+This example defines the `Profile` object, which allows a `[block of code]` to be profiled, and its results to be sorted by `cumulative` time.
 
 ```python
 import cProfile
