@@ -71,6 +71,10 @@ sudo restart redis-server
 sudo stop redis-server
 ```
 
+###Client Commands
+
+The redis-py [client API](https://redis-py.readthedocs.org/en/latest/) is straightforward.  An example implementation can be seen within [`redis_query.py`](https://github.com/jeff1evesque/machine-learning/blob/master/brain/cache/redis_query.py).  Though, the latter example, is a client interface with just a subset of all redis commands.
+
 ###Connection Pools
 
 A redis connection pool, manages a set of connection instances. By default, the maximum limit is 10,000 concurrent connections, and can be adjusted within `redis.conf`, in the `maxmemory` directive.
