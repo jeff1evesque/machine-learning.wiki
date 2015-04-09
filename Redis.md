@@ -87,3 +87,5 @@ self.server = redis.StrictRedis(connection_pool=pool)
 ```
 
 This allows the redis client, `redis.StrictRedis`, to reuse a previous [connection](https://pypi.a.ssl.fastly.net/pypi/redis/2.9.1#connections) within the pool, which may be idle from pervious use.
+
+**Note:** The number of redis databases available, can be configured within [`redis.conf`](https://github.com/antirez/redis/blob/unstable/redis.conf#L146), by changing the `database` value.  By default, it is set to 16.
