@@ -1,10 +1,10 @@
 ##Overview
 
-Redis is an open source, key-value cache, and store system.  It is very similar to memcached, also classified as NoSQL.
+[Redis](http://redis.io/) is an open source, key-value cache, and store system.  It is very similar to [Memcached](http://memcached.org/), also classified as [NoSQL](http://en.wikipedia.org/wiki/NoSQL).
 
 ###Installation on Ubuntu
 
-Redis can be installed on an Ubuntu Machine as follows:
+[Redis](http://redis.io/) can be installed on an Ubuntu Machine as follows:
 
 ```
 # Redis Client
@@ -22,7 +22,7 @@ sudo apt-get install redis-server
 
 ###Datatypes
 
-Though, similar to Memcached, in addition the the simple key-value store, Redis has the following datatypes:
+Though, similar to [Memcached](http://memcached.org/, in addition the the simple key-value store, [Redis](http://redis.io/) has the following datatypes:
 
   - [strings](http://redis.io/topics/data-types#strings)
   - [lists](http://redis.io/topics/data-types#lists)
@@ -33,7 +33,7 @@ Though, similar to Memcached, in addition the the simple key-value store, Redis 
 
 ###Data Persistence
 
-Another great feature provided by Redis (not in Memcached), is data persistence.  By default, Redis implements [snapshotting](http://redis.io/topics/persistence#snapshotting) the dataset.  This is defined within [`redis.conf`](https://github.com/antirez/redis/blob/unstable/redis.conf#L170):
+Another great feature provided by [Redis](http://redis.io/) (not found in [Memcached](http://memcached.org/)), is data persistence.  By default, Redis implements [snapshotting](http://redis.io/topics/persistence#snapshotting) the dataset.  This is defined within [`redis.conf`](https://github.com/antirez/redis/blob/unstable/redis.conf#L170):
 
 ```bash
 ...
@@ -45,13 +45,13 @@ save 60 10000
 
 The first line implies, save the dataset into disk, as `dump.rdb`, after 900 seconds (15 minutes), if there is at least 1 change to the dataset.  This allows `dump.rdb` to be loaded into memory, at each redis server start-up.
 
-Alternatively, Redis has the capacity to store redis commands to an AOF file, or [Append Only File](http://redis.io/topics/persistence#append-only-file).  When the redis server boots, the AOF file reruns previous redis commands, which restores the previous dataset state.
+Alternatively, [Redis](http://redis.io/) has the capacity to store redis commands to an AOF file, or [Append Only File](http://redis.io/topics/persistence#append-only-file).  When the redis server boots, the AOF file reruns previous redis commands, which restores the previous dataset state.
 
 **Note:** the term *dataset* refers to the full redis data stored in memory.
 
 ###Autostarting
 
-Since implementing redis, entails both the redis-server, and the redis-py client, it is important to ensure the server is running when attempting to perform an operation (from the client).  Luckily, the above installation technique, defines the `redis-server.conf` file, located in the `/etc/init/` directory.  This file essentially tells Ubuntu's [upstart](http://upstart.ubuntu.com/), to start redis when the Ubuntu machine boots-up.  Trivially, if autostart is not preferred, simply comment out the contents of `redis-server.conf`, or more specifically, the `exec` command:
+Since implementing [Redis](http://redis.io/), entails both the redis-server, and the redis-py client, it is important to ensure the server is running when attempting to perform an operation (from the client).  Luckily, the above installation technique, defines the `redis-server.conf` file, located in the `/etc/init/` directory.  This file essentially tells Ubuntu's [Upstart](http://upstart.ubuntu.com/), to start redis when the Ubuntu machine boots-up.  Trivially, if autostart is not preferred, simply comment out the contents of `redis-server.conf`, or more specifically, the `exec` command:
 
 ```bash
 #exec start-stop-daemon --start --chuid redis:redis --pidfile /var/run/redis/redis.pid --umask 007 --exec /usr/bin/redis-server -- /etc/redis/redis.conf
@@ -73,17 +73,17 @@ sudo stop redis-server
 
 ###Client Commands
 
-The redis-py [client API](https://redis-py.readthedocs.org/en/latest/) is straightforward.  An example implementation can be seen within [`redis_query.py`](https://github.com/jeff1evesque/machine-learning/blob/master/brain/cache/redis_query.py).  Though, the latter example, is a client interface with just a subset of all redis commands.
+The redis-py [client API](https://redis-py.readthedocs.org/en/latest/) is straightforward.  An example implementation can be seen within [`redis_query.py`](https://github.com/jeff1evesque/machine-learning/blob/master/brain/cache/redis_query.py).  Though, the latter example, is a client interface with just a subset of all redis-py [client commands](https://redis-py.readthedocs.org/en/latest/).
 
 ###Connection Pools
 
-A redis connection pool, manages a set of connection instances. By default, the maximum limit is 10,000 concurrent connections, and can be adjusted within `redis.conf`, in the `maxmemory` directive.
+A redis [connection pool](https://pypi.a.ssl.fastly.net/pypi/redis/2.9.1#connection-pools), manages a set of connection instances. By default, the maximum limit is 10,000 concurrent connections, and can be adjusted within [`redis.conf`](https://github.com/antirez/redis/blob/unstable/redis.conf#L170), in the [`maxmemory`](https://github.com/antirez/redis/blob/unstable/redis.conf#L478-L499) directive.
 
-The following implementation defines a reusable connection pool, based on the supplied host, port, and (redis) database number (0-15):
+The following implementation defines a reusable [connection pool](https://pypi.a.ssl.fastly.net/pypi/redis/2.9.1#connection-pools), based on the supplied host, port, and (redis) database number (0-15):
 
 ```bash
 pool        = redis.ConnectionPool(host=self.host, port=self.port, db=self.db_num)
 self.server = redis.StrictRedis(connection_pool=pool)
 ```
 
-This allows the redis client (redis.StrictRedis) to reuse a previous connection within the pool, which may be idle from pervious use.
+This allows the redis client, `redis.StrictRedis`, to reuse a previous [connection](https://pypi.a.ssl.fastly.net/pypi/redis/2.9.1#connections) within the pool, which may be idle from pervious use.
