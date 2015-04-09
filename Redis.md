@@ -77,7 +77,7 @@ The redis-py [client API](https://redis-py.readthedocs.org/en/latest/) is straig
 
 ###Connection Pools
 
-A redis [connection pool](https://pypi.a.ssl.fastly.net/pypi/redis/2.9.1#connection-pools), manages a set of connection instances. By default, the maximum limit is 10,000 concurrent connections, and can be adjusted within [`redis.conf`](https://github.com/antirez/redis/blob/unstable/redis.conf#L170), in the [`maxmemory`](https://github.com/antirez/redis/blob/unstable/redis.conf#L478-L499) directive.
+A redis [connection pool](https://pypi.a.ssl.fastly.net/pypi/redis/2.9.1#connection-pools), manages a set of connection instances. By default, the maximum limit is 10,000 concurrent connections, and can be adjusted within [`redis.conf`](https://github.com/antirez/redis/blob/unstable/redis.conf), in the [`maxmemory`](https://github.com/antirez/redis/blob/unstable/redis.conf#L478-L499) directive.
 
 The following implementation defines a reusable [connection pool](https://pypi.a.ssl.fastly.net/pypi/redis/2.9.1#connection-pools), based on the supplied host, port, and (redis) database number (0-15):
 
