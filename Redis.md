@@ -1,11 +1,85 @@
 ##Overview
 
+Redis is an open source, key-value cache, and store system.  It is very similar to memcached, also classified as NoSQL.
+
 ###Installation on Ubuntu
+
+Redis can be installed on an Ubuntu Machine as follows:
+
+```
+# Redis Client
+sudo apt-get install python-pip
+sudo pip install redis
+
+# Redis Server
+sudo apt-get install python-software-properties
+sudo add-apt-repository ppa:rwky/redis
+sudo apt-get update
+sudo apt-get install redis-server
+```
+
+**Note:** `python-software-properties` allows the command `add-apt-repository` to be executed.
 
 ###Datatypes
 
-###Snapshotting
+Though, similar to Memcached, in addition the the simple key-value store, Redis has the following datatypes:
+
+  - [strings](http://redis.io/topics/data-types#strings)
+  - [lists](http://redis.io/topics/data-types#lists)
+  - [sets](http://redis.io/topics/data-types#sets)
+  - [hashes](http://redis.io/topics/data-types#hashes)
+  - [sorted sets](http://redis.io/topics/data-types#sorted-sets)
+  - [bitmaps and hyperloglogs](http://redis.io/topics/data-types#bitmaps-and-hyperloglogs)
+
+###Data Persistence
+
+Another great feature provided by Redis (not in Memcached), is data persistence.  By default, Redis implements [snapshotting](http://redis.io/topics/persistence#snapshotting) the dataset.  This is defined within [`redis.conf`](https://github.com/antirez/redis/blob/unstable/redis.conf#L170):
+
+```bash
+...
+save 900 1
+save 300 10
+save 60 10000
+...
+```
+
+The first line implies, save the dataset into disk, as `dump.rdb`, after 900 seconds (15 minutes), if there is at least 1 change to the dataset.  This allows `dump.rdb` to be loaded into memory, at each redis server start-up.
+
+Alternatively, Redis has the capacity to store redis commands to an AOF file, or [Append Only File](http://redis.io/topics/persistence#append-only-file).  When the redis server boots, the AOF file reruns previous redis commands, which restores the previous dataset state.
+
+**Note:** the term *dataset* refers to the full redis data stored in memory.
 
 ###Autostarting
 
+Since implementing redis, entails both the redis-server, and the redis-py client, it is important to ensure the server is running when attempting to perform an operation (from the client).  Luckily, the above installation technique, defines the `redis-server.conf` file, located in the `/etc/init/` directory.  This file essentially tells Ubuntu's [upstart](http://upstart.ubuntu.com/), to start redis when the Ubuntu machine boots-up.  Trivially, if autostart is not preferred, simply comment out the contents of `redis-server.conf`, or more specifically, the `exec` command:
+
+```bash
+#exec start-stop-daemon --start --chuid redis:redis --pidfile /var/run/redis/redis.pid --umask 007 --exec /usr/bin/redis-server -- /etc/redis/redis.conf
+```
+
+**Note:** the `/etc/init/` directory essentially contains configuration files used by [Upstart](http://upstart.ubuntu.com/).  The contained files tells Upstart how and when to start, stop, reload the configuration, or query the status of a service.
+
+**Note:** Older versions of Ubuntu loaded startup scripts from `/etc/init.d/` via sysvinit.  More recent versions of Ubuntu have phased our sysvinit with upstart.  However, Ubuntu 15.04 will [replace](https://wiki.ubuntu.com/systemd#Warning.21_Experimental_code) upstart with `systemd`.
+
+###Server Commands
+
+Whether or not the redis-server autostarts, the following are commands to start, restart, and stop the redis-server:
+
+```bash
+sudo start redis-server
+sudo restart redis-server
+sudo stop redis-server
+```
+
 ###Connection Pools
+
+A redis connection pool, manages a set of connection instances. By default, the maximum limit is 10,000 concurrent connections, and can be adjusted within `redis.conf`, in the `maxmemory` directive.
+
+The following implementation defines a reusable connection pool, based on the supplied host, port, and (redis) database number (0-15):
+
+```bash
+pool        = redis.ConnectionPool(host=self.host, port=self.port, db=self.db_num)
+self.server = redis.StrictRedis(connection_pool=pool)
+```
+
+This allows the redis client (redis.StrictRedis) to reuse a previous connection within the pool, which may be idle from pervious use.
