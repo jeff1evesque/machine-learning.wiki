@@ -59,7 +59,7 @@ However, it is important the following line from `/etc/init/redis-server.overrid
 #manual
 ```
 
-Otherwise, the autostart feature will be overridden, and will require manual start.  Trivially, if autostart is not preferred, simply comment out the contents of `redis-server.conf`, or more specifically, the `exec` command:
+Otherwise, the autostart feature will be overridden, and will require manual start.  Trivially, if autostart is not preferred, simply uncomment the above line from `/etc/init/redis-server.override`, or comment out the contents of `redis-server.conf`, more specifically, the `exec` command:
 
 ```bash
 #exec start-stop-daemon --start --chuid redis:redis --pidfile /var/run/redis/redis.pid --umask 007 --exec /usr/bin/redis-server -- /etc/redis/redis.conf
