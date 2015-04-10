@@ -51,7 +51,9 @@ Alternatively, [Redis](http://redis.io/) has the capacity to store redis command
 
 ###Autostarting
 
-Since implementing [Redis](http://redis.io/) entails both the redis-server, and the redis-py client, it is important to ensure the server is running when attempting to perform an operation (from the client).  Luckily, the above [installation](https://github.com/jeff1evesque/machine-learning/wiki/Redis#installation-on-ubuntu) technique, defines the `/etc/init/redis-server.conf`.  Essentially, this file tells Ubuntu's [Upstart](http://upstart.ubuntu.com/), to start redis when the Ubuntu machine boots-up.  However, it is important the following line from `/etc/init/redis-server.override` is commented out:
+Since implementing [Redis](http://redis.io/) entails both the redis-server, and the redis-py client, it is important to ensure the server is running when attempting to perform an operation (from the client).  Luckily, the above [installation](https://github.com/jeff1evesque/machine-learning/wiki/Redis#installation-on-ubuntu) technique, defines the `/etc/init/redis-server.conf`.  Essentially, this file tells Ubuntu's [Upstart](http://upstart.ubuntu.com/), to start redis when the Ubuntu machine boots-up.
+
+However, it is important the following line from `/etc/init/redis-server.override` is commented out:
 
 ```bash
 #manual
