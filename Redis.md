@@ -51,7 +51,7 @@ Alternatively, [Redis](http://redis.io/) has the capacity to store redis command
 
 ###Autostarting
 
-Since implementing [Redis](http://redis.io/) entails both the redis-server, and the redis-py client, it is important to ensure the server is running when attempting to perform an operation (from the client).  Luckily, the above [installation](https://github.com/jeff1evesque/machine-learning/wiki/Redis#installation-on-ubuntu) technique, defines the `/etc/init/redis-server.conf`.  This file essentially tells Ubuntu's [Upstart](http://upstart.ubuntu.com/), to start redis when the Ubuntu machine boots-up.  However, it is important the following line from `/etc/init/redis-server.override` is commented out:
+Since implementing [Redis](http://redis.io/) entails both the redis-server, and the redis-py client, it is important to ensure the server is running when attempting to perform an operation (from the client).  Luckily, the above [installation](https://github.com/jeff1evesque/machine-learning/wiki/Redis#installation-on-ubuntu) technique, defines the `/etc/init/redis-server.conf`.  Essentially, this file tells Ubuntu's [Upstart](http://upstart.ubuntu.com/), to start redis when the Ubuntu machine boots-up.  However, it is important the following line from `/etc/init/redis-server.override` is commented out:
 
 ```bash
 #manual
@@ -63,7 +63,7 @@ Otherwise, the autostart feature will be overridden, and will require manual sta
 #exec start-stop-daemon --start --chuid redis:redis --pidfile /var/run/redis/redis.pid --umask 007 --exec /usr/bin/redis-server -- /etc/redis/redis.conf
 ```
 
-**Note:** the `/etc/init/` directory essentially contains configuration files used by [Upstart](http://upstart.ubuntu.com/).  The contained files tells Upstart how and when to start, stop, reload the configuration, or query the status of a service.
+**Note:** the `/etc/init/` directory contains configuration files used by [Upstart](http://upstart.ubuntu.com/).  The contained files tells Upstart how and when to start, stop, reload the configuration, or query the status of a service.
 
 **Note:** Older versions of Ubuntu loaded startup scripts from `/etc/init.d/` via sysvinit.  More recent versions of Ubuntu have phased our sysvinit with upstart.  However, Ubuntu 15.04 will [replace](https://wiki.ubuntu.com/systemd#Warning.21_Experimental_code) upstart with `systemd`.
 
