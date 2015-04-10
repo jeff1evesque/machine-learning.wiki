@@ -1,6 +1,6 @@
 ##Overview
 
-[Redis](http://redis.io/) is an open source, key-value cache, and store system.  It is very similar to [Memcached](http://memcached.org/), also classified as [NoSQL](http://en.wikipedia.org/wiki/NoSQL).
+[Redis](http://redis.io/) is an open source, key-value cache, and store system.  Often classified as [NoSQL](http://en.wikipedia.org/wiki/NoSQL), it is more accurately referred to as, a data structure server. Though, redis is similar to [Memcached](http://memcached.org/) (some argue faster), in general, it has more features, and greater flexibility
 
 ###Installation on Ubuntu
 
@@ -22,7 +22,7 @@ sudo apt-get install redis-server
 
 ###Datatypes
 
-Though, similar to [Memcached](http://memcached.org/, in addition the the simple key-value store, [Redis](http://redis.io/) has the following datatypes:
+Though, similar to [Memcached](http://memcached.org/), in addition the the simple key-value store, [Redis](http://redis.io/) has the following datatypes:
 
   - [strings](http://redis.io/topics/data-types#strings)
   - [lists](http://redis.io/topics/data-types#lists)
