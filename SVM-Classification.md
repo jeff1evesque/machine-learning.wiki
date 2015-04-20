@@ -28,4 +28,4 @@ Though, the scikit-learn classes by default define a default kernel, it can alwa
 
 **Note:** implementing a kernel (other than linear), is synonymous to the term, *kernel trick*.
 
-In general, each of the (above) svm kernels allow additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional keywords can be omitted.
+In general, each of the (above) svm kernels allow additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional arguments can be omitted.
