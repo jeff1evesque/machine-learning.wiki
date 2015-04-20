@@ -37,7 +37,7 @@ In general, each (of the above) kernel allows additional [keyword](http://scikit
 
 ####Custom Kernels
 
-The following is an example of a python function, used for a custom SVM kernel:
+Python function used for a custom SVM kernel:
 
 ```python
 import numpy as np
@@ -49,7 +49,7 @@ clf = svm.SVC(kernel=my_kernel)
 clf.fit(X, Y)
 ```
 
-The following is an example of a Gram matrix, used for a custom SVM kernel:
+Gram matrix used for a custom SVM kernel:
 
 ```python
 import numpy as np
