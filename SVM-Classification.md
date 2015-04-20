@@ -45,4 +45,4 @@ Generally, SVM were originally designed for binary classification.  However, the
 - One Against All (OAA)
 - Crammer Sing
 
-The above techniques, attempt to simplify a multiclass problem into a series of binary classification problems.  In general, the scikit-learn library implements classification as a series of binary classifiers.  Specifically, the one-against-one approach is used for the SVC, and NuSVC classes.  The LinearSVC class, on the other hand, can implement either the one-against-all, or the crammer-sing strategy.
+In general, the scikit-learn library implements classification as a series of binary classifiers.  Specifically, the one-against-one approach is used for the SVC, and NuSVC classes.  The LinearSVC class, on the other hand, can implement either the one-against-all, or the crammer-sing strategy.
