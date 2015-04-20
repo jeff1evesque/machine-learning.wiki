@@ -26,6 +26,8 @@ Though, the scikit-learn classes by default define a default kernel, it can alwa
 
 In general, each (of the above) kernel allows additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional arguments can be omitted.
 
+Sometimes, choosing a kernel may be difficult.  In these cases, the scikit-learn has provided the gridsearch.  This functionality, essentially performs kernel suggestions.
+
 **Note:** a kernel simply transforms the vector space, while the SVM determine the hyperplane(s), by determining support vectors with the largest epsilon distance to the hyperplane.
 
 **Note:** implementing a kernel (other than linear), is synonymous to the term, *kernel trick*.
