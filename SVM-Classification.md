@@ -11,3 +11,21 @@ Today, support vector machines are used to model complex, real-world problems su
 Though, many times a supplied data is assumed to be separable with a hyperplane, there are many cases where it is not.  For example, consider a circle in a two-dimensional space, with dots on along the perimeter, with alternative colors (red, blue).  There are no separating hyperplanes (in two-dimension), that can separate the dots.
 
 Now, consider another (simpler) inseparable example, a one-dimensional line with alternating dots (red, blue).  By definition, a one-dimensional hyperplane cannot be used for a one-dimensional space.  However, if the line is projected to a two dimensional space, f: x -> (x, x^2), a hyperplane (any arbitrary line) can be determined.  Therefore, the projected space (higher dimension) can be used by the support vector machine, to determine a separating plane.  The function (f) responsible for the transformation is called the kernel function.
+
+###Kernel Functions
+
+Support vector machines generally implement kernel functions to transform a given vector space, to a higher dimension.  This process (as discussed earlier), resolves cases of inseparable data.  The scikit-learn library, by default always defines a kernel function.  For example, the `SVC` class, by default, implements the `rbf` kernel.
+
+Though, the scikit-learn classes by default define a default kernel, it can always be explicitly defined with another.  For example, the following kernels are supported within the library:
+
+- linear: `svc=svm.SVC(kernel='linear')`
+- polynomial: requires a polynomial degree, `svc=svm.SVC(kernel='poly', degree=3)`
+- radial basis function (rbf): default for SVC class, `svc=svm.SVC(kernel='rbf')`
+- sigmoid: function having an "S" shape curve, 
+- custom: a custom kernel can be defiend either via a python function, or by precomputing the Gram matrix.
+
+**Note:** a kernel simply transforms the vector space, while the SVM determine the hyperplane(s), by determining support vectors with the largest epsilon distance to the hyperplane.
+
+**Note:** implementing a kernel (other than linear), is synonymous to the term, *kernel trick*.
+
+In general, each of the (above) svm kernels allow additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional keywords can be omitted.
