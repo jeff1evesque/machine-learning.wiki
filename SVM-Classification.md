@@ -21,8 +21,8 @@ Though, the scikit-learn classes by default define a default kernel, it can alwa
 - linear: `svc=svm.SVC(kernel='linear')`
 - polynomial: requires a polynomial degree, `svc=svm.SVC(kernel='poly', degree=3)`
 - radial basis function (rbf): default for SVC class, `svc=svm.SVC(kernel='rbf')`
-- sigmoid: function having an "S" shape curve, 
-- custom: a custom kernel can be defiend either via a python function, or by precomputing the Gram matrix.
+- sigmoid: function having an "S" shape curve
+- custom: a custom kernel can be defiend either via a python function, or by precomputing the Gram matrix
 
 In general, each (of the above) kernel allows additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional arguments can be omitted.
 
