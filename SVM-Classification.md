@@ -21,7 +21,7 @@ Support vector machines generally implement kernel functions to transform a give
 - [NuSVC](http://scikit-learn.org/stable/modules/generated/sklearn.svm.NuSVC.html#sklearn.svm.NuSVC)
 - [LinearSVC](http://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html#sklearn.svm.LinearSVC)
 
-Though, the scikit-learn classes by default define a default kernel, it can always be explicitly defined with another.  For example, the following kernels are supported within the library:
+Though, the scikit-learn classes, by default define a default kernel, it can always be explicitly defined with another.  For example, the following kernels are supported within the library:
 
 - linear: `svc=svm.SVC(kernel='linear')`
 - polynomial: requires a polynomial degree, `svc=svm.SVC(kernel='poly', degree=3)`
