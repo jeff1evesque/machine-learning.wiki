@@ -24,7 +24,7 @@ Though, the scikit-learn classes by default define a default kernel, it can alwa
 - sigmoid: function having an "S" shape curve, 
 - custom: a custom kernel can be defiend either via a python function, or by precomputing the Gram matrix.
 
-In general, each of the (above) svm kernels allow additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional arguments can be omitted.
+In general, each (of the above) kernel allows additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional arguments can be omitted.
 
 **Note:** a kernel simply transforms the vector space, while the SVM determine the hyperplane(s), by determining support vectors with the largest epsilon distance to the hyperplane.
 
