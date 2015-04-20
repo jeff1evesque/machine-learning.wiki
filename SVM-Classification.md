@@ -53,7 +53,7 @@ clf.fit(X, Y)
 
 An alternative to using a python function for a custom SVM kernel, is to use the Gram matrix.  A Gram matrix can often be thought as a matrix of pairwise distances, and the kernel being the distance measure.  Specifically, the Gram matrix has the dimension of `n_samples` x `n_samples`, where every entry, is the result of the kernel function (on two entries).
 
-In general, the gram function can be represented as `G_ij = K(X_i, X_j)`.  A specific example of the Gram matrix for a custom SVM kernel, can be seen as follows:
+In context to SVM, the gram matrix can be represented as `G_ij = K(X_i, X_j)`.  A specific example of the Gram matrix for a custom SVM kernel, can be seen as follows:
 
 ```python
 import numpy as np
@@ -72,7 +72,9 @@ clf.predict(gram)
 array([0, 1])
 ```
 
-This means the `np.dot` method, is considered the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.  It is important to remember, the definition of a Gram matrix is `G_ij = K(X_i, X_j)`, or m ore succinctly `G = K(X, X.T)`, where `X.T` is the transpose of `X`.
+This means the `np.dot` method, is considered the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.
+
+**Note:** the general definition of a Gram matrix is `G = K(X, X.T)`, where `X.T` is the transpose of `X`, and `K` is the inner product operation on `X`, and `X.T`.
 
 **Note:** when using the Gram matrix, remember to set `kernel='precomputed'`, and pass the Gram matrix instead of X in the fit method.
 
