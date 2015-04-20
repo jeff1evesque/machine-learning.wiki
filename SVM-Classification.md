@@ -14,7 +14,7 @@ Now, consider another (simpler) inseparable example, a one-dimensional line with
 
 ###Kernel Functions
 
-Support vector machines generally implement kernel functions to transform a given vector space, to a higher dimension.  More specifically, a kernel is the inner product of two feature vectors in the higher dimensional space being projecting into.  Usually, this process (as discussed earlier), resolves cases of inseparable data.  In short, a kernel function is one that implements the dot-product.
+Support vector machines generally implement kernel functions to transform a given vector space, to a higher dimension.  More specifically, a kernel is the inner product of two feature vectors in the higher dimensional space being projecting into.  Usually, this process (as discussed earlier), resolves cases of inseparable data.
 
 The scikit-learn library, by default always defines a kernel function.  For example, the `SVC` class, by default, implements the `rbf` kernel.
 
