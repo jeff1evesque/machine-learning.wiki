@@ -10,7 +10,7 @@ Today, support vector machines are used to model complex, real-world problems su
 
 Though, many times a supplied data is assumed to be separable with a hyperplane, there are many cases where it is not.  For example, consider a circle in a two-dimensional space, with dots on along the perimeter, with alternative colors (red, blue).  There are no separating hyperplanes (in two-dimension), that can separate the dots.
 
-Now, consider another (simpler) inseparable example, a one-dimensional line with alternating dots (red, blue).  By definition, a one-dimensional hyperplane cannot be used for a one-dimensional space.  However, if the line is projected to a two dimensional space, f: x -> (x, x^2), a hyperplane (any arbitrary line) can be determined.  Therefore, the projected space (higher dimension) can be used by the support vector machine, to determine a separating plane.  The function (f) responsible for the transformation is called the kernel function.
+Now, consider another (simpler) inseparable example, a one-dimensional line with alternating dots (red, blue).  By definition, a one-dimensional hyperplane cannot be used for a one-dimensional space.  However, if the line is projected to a two dimensional space, `f: x -> (x, x^2)`, a hyperplane (any arbitrary line) can be determined.  Therefore, the projected space (higher dimension) can be used by the support vector machine, to determine a separating plane.  The function (f) responsible for the transformation is called the kernel function.
 
 ###Kernel Functions
 
