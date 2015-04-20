@@ -14,7 +14,9 @@ Now, consider another (simpler) inseparable example, a one-dimensional line with
 
 ###Kernel Functions
 
-Support vector machines generally implement kernel functions to transform a given vector space, to a higher dimension.  This process (as discussed earlier), resolves cases of inseparable data.  The scikit-learn library, by default always defines a kernel function.  For example, the `SVC` class, by default, implements the `rbf` kernel.
+Support vector machines generally implement kernel functions to transform a given vector space, to a higher dimension.  More specifically, a kernel is the inner product of two feature vectors in the higher dimensional space being projecting into.  Usually, this process (as discussed earlier), resolves cases of inseparable data.  In short, a kernel function is one that implements the dot-product.
+
+The scikit-learn library, by default always defines a kernel function.  For example, the `SVC` class, by default, implements the `rbf` kernel.
 
 **Note:** this wiki assumes the use of the [SVC](http://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC) class.  However, the scikit-learn provides additional classes, including:
 
@@ -72,7 +74,7 @@ clf.predict(gram)
 array([0, 1])
 ```
 
-This means the `np.dot` method, is considered the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.
+This means the `np.dot` method, is considered the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.  Generally, the two points (arguments) to the kernel function, need not be transposes of one another.  Also, the above implemented the standard python `np.dot`, inner-product function.  However, other inner-product implementations can be used.
 
 **Note:** the general definition of a Gram matrix is `G = K(X, X.T)`, where `X.T` is the transpose of `X`, and `K` is the inner product operation on `X`, and `X.T`.
 
