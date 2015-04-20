@@ -72,7 +72,7 @@ clf.predict(gram)
 array([0, 1])
 ```
 
-This means the `np.dot` method, is considered the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.
+This means the `np.dot` method, is considered the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.  It is important to remember, the definition of a Gram matrix is `G_ij = K(X_i, X_j)`, or m ore succinctly `G = K(X, X.T)`, where `X.T` is the transpose of `X`.
 
 **Note:** when using the Gram matrix, remember to set `kernel='precomputed'`, and pass the Gram matrix instead of X in the fit method.
 
