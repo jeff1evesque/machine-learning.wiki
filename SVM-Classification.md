@@ -31,6 +31,39 @@ Though, the scikit-learn classes, by default define a default kernel, it can alw
 
 In general, each (of the above) kernel allows additional [keyword](http://scikit-learn.org/stable/modules/svm.html#svm-kernels) arguments.  But, in most cases, since the `SVC` class defines default values, the additional arguments can be omitted.
 
+**Custom Kernel: python function**
+
+```python
+import numpy as np
+from sklearn import svm
+def my_kernel(x, y):
+    return np.dot(x, y.T)
+...
+clf = svm.SVC(kernel=my_kernel)
+clf.fit(X, Y)
+```
+
+**Custom Kernel: gram matrix**
+
+When using the Gram matrix, remember to set `kernel='precomputed'`, and pass the Gram matrix instead of X in the fit method.
+
+```python
+import numpy as np
+from sklearn import svm
+X = np.array([[0, 0], [1, 1]])
+y = [0, 1]
+clf = svm.SVC(kernel='precomputed')
+# linear kernel computation
+gram = np.dot(X, X.T)
+clf.fit(gram, y) 
+SVC(C=1.0, cache_size=200, class_weight=None, coef0=0.0, degree=3,
+gamma=0.0, kernel='precomputed', max_iter=-1, probability=False,
+random_state=None, shrinking=True, tol=0.001, verbose=False)
+# predict on training examples
+clf.predict(gram)
+array([0, 1])
+```
+
 Sometimes, choosing a kernel may not be trivial, and a difficult choice.  For these cases, the scikit-learn library, has provided the gridsearch.  This functionality, essentially performs kernel suggestions.  However, the implementation requires various ranges (i.e. kernels, C, gamma, degree) to be explicitly defined, in order to be tested, and a suggestion to be provided.
 
 **Note:** a kernel simply transforms the vector space, while the SVM determine the hyperplane(s), by determining support vectors with the largest epsilon distance to the hyperplane.
