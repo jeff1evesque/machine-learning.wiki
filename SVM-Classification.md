@@ -36,3 +36,13 @@ Sometimes, choosing a kernel may not be trivial, and a difficult choice.  For th
 **Note:** a kernel simply transforms the vector space, while the SVM determine the hyperplane(s), by determining support vectors with the largest epsilon distance to the hyperplane.
 
 **Note:** implementing a kernel (other than linear), is synonymous to the term, *kernel trick*.
+
+###Classification
+
+Generally, SVM were originally designed for binary classification.  However, there are two general approaches to implement multi-class classification.  The first is to combine the results of multiple binary classifiers, the second, is to treat the overall problem, as a single optimization problem.  The former has the following approaches:
+
+- One Against One (OAO)
+- One Against All (OAA)
+- Crammer Sing
+
+The above techniques, attempt to simplify a multiclass problem into a series of binary classification problems.  In general, the scikit-learn library implements classification as a series of binary classifiers.  Specifically, the one-against-one approach is used for the SVC, and NuSVC classes.  The LinearSVC class, on the other hand, can implement either the one-against-all, or the crammer-sing strategy.
