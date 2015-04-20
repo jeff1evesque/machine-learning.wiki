@@ -51,9 +51,9 @@ clf.fit(X, Y)
 
 **Note:** `y.T` gives the transpose of `y`, and is required to define the above linear kernel (equivalent to `kernel=linear`).
 
-An alternative to a python function, is to use the Gram matrix for a custom SVM kernel.  A Gram matrix can be thought as a matrix of pairwise distances, and the kernel being the distance measure.  Specifically, the Gram matrix has the dimension of `n_samples` x `n_samples`, where every entry, is the result of the kernel function (on two entries).
+An alternative to using a python function for a custom SVM kernel, is to use the Gram matrix.  A Gram matrix can often be thought as a matrix of pairwise distances, and the kernel being the distance measure.  Specifically, the Gram matrix has the dimension of `n_samples` x `n_samples`, where every entry, is the result of the kernel function (on two entries).
 
-In general the gram function can be depicted as `G_ij = K(X_i, X_j)`.  A specific example of the Gram matrix implementation for a custom SVM kernel can be seen as follows:
+In general, the gram function can be represented as `G_ij = K(X_i, X_j)`.  A specific example of the Gram matrix for a custom SVM kernel, can be seen as follows:
 
 ```python
 import numpy as np
