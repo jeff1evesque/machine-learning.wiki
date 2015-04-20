@@ -49,7 +49,7 @@ clf = svm.SVC(kernel=my_kernel)
 clf.fit(X, Y)
 ```
 
-**Note:** `y.T` gives the transpose of `y`, and is required to define the above linear kernel.
+**Note:** `y.T` gives the transpose of `y`, and is required to define the above linear kernel (equivalent to `kernel=linear`).
 
 Gram matrix used for a custom SVM kernel:
 
