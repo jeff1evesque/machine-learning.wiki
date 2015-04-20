@@ -51,4 +51,4 @@ In general, the scikit-learn library implements classification as a series of bi
 
 Classifiers are used to predict the class from a trained data set.  As discussed earlier, an svm is a binary classifier, and can only distinguish between two classes.  However, a multi-class classification, is simply a series of binary classifiers.  Depending on the approach (i.e. OAO, OAA, Cramer Sing), the number of classifiers vary.
 
-Specifically, the OAO approach has `n_class * (n_class - 1) / 2` classifiers, where each one trains from two classes.  However, the OAA has the same number of classifiers, as classes, except for the trivial binary case, with two classes, which would consist of a single classifier.
+Specifically, the OAO approach has `n_class * (n_class - 1) / 2` classifiers, where each one trains from two classes.  However, the OAA has the same number of classifiers as classes, except for the trivial binary case (two classes), which would consist of a single classifier.
