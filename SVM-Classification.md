@@ -91,7 +91,7 @@ Generally, SVM were originally designed for [binary classification](http://en.wi
 - [One Against One](http://scikit-learn.org/stable/modules/multiclass.html#one-vs-one) (OAO)
 - [One Against All](http://scikit-learn.org/stable/modules/multiclass.html#one-vs-the-rest) (OAA)
 
-The second approach, is to treat the overall problem, as a single optimization problem.  
+The second approach, is to treat the overall problem, as a single optimization problem:
 
 - Crammer Singer
 
