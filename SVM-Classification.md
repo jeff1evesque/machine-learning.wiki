@@ -16,6 +16,11 @@ Now, consider another (simpler) inseparable example, a one-dimensional line with
 
 Support vector machines generally implement kernel functions to transform a given vector space, to a higher dimension.  This process (as discussed earlier), resolves cases of inseparable data.  The scikit-learn library, by default always defines a kernel function.  For example, the `SVC` class, by default, implements the `rbf` kernel.
 
+**Note:** this wiki assumes the use of the [SVC](http://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC) class.  However, the scikit-learn provides additional classes, including:
+
+- [NuSVC](http://scikit-learn.org/stable/modules/generated/sklearn.svm.NuSVC.html#sklearn.svm.NuSVC)
+- [LinearSVC](http://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html#sklearn.svm.LinearSVC)
+
 Though, the scikit-learn classes by default define a default kernel, it can always be explicitly defined with another.  For example, the following kernels are supported within the library:
 
 - linear: `svc=svm.SVC(kernel='linear')`
