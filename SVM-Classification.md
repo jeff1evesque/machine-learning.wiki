@@ -86,11 +86,14 @@ Sometimes, choosing a kernel may not be trivial, and a difficult choice.  For th
 
 ###Classification
 
-Generally, SVM were originally designed for [binary classification](http://en.wikipedia.org/wiki/Binary_classification).  However, there are two general approaches to implement multi-class classification.  The first is to combine the results of multiple binary classifiers, the second, is to treat the overall problem, as a single optimization problem.  The former has the following approaches:
+Generally, SVM were originally designed for [binary classification](http://en.wikipedia.org/wiki/Binary_classification).  However, there are two general [approaches](http://en.wikipedia.org/wiki/Support_vector_machine#Multiclass_SVM) to implement multi-class classification.  The first is to combine the results of multiple binary classifiers:
 
 - [One Against One](http://scikit-learn.org/stable/modules/multiclass.html#one-vs-one) (OAO)
 - [One Against All](http://scikit-learn.org/stable/modules/multiclass.html#one-vs-the-rest) (OAA)
-- Crammer Sing
+
+The second approach, is to treat the overall problem, as a single optimization problem.  
+
+- Crammer Singer
 
 In general, the scikit-learn library implements classification as a series of binary classifiers.  Specifically, the one-against-one approach is used for the SVC, and NuSVC classes.  The LinearSVC class, on the other hand, can implement either the one-against-all, or the crammer-sing strategy.
 
