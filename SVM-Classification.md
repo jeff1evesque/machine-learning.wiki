@@ -74,7 +74,7 @@ clf.predict(gram)
 array([0, 1])
 ```
 
-This means the `np.dot` method, is considered the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.  It is important to know, the two points (arguments) to the kernel function, are needed to compute the [inner-product](http://en.wikipedia.org/wiki/Dot_product), since the kernel is a function of two data points.  However, the arguments, need not be [transposes](http://en.wikipedia.org/wiki/Transpose) of one another (except the linear kernel case).  Also, other inner-product implementations could be used, instead of the standard inner-product function, [`np.dot`](http://docs.scipy.org/doc/numpy/reference/generated/numpy.matrix.dot.html).
+This means the `np.dot` method, is the kernel function, while `X`, and `X.T` are the corresponding kernel arguments.  It is important to know, the two points (arguments) to the kernel function, are needed to compute the [inner-product](http://en.wikipedia.org/wiki/Dot_product), since the kernel is a function of two data points.  However, the arguments, need not be [transposes](http://en.wikipedia.org/wiki/Transpose) of one another (except the linear kernel case).  Also, other inner-product implementations could be used, instead of the standard inner-product function, [`np.dot`](http://docs.scipy.org/doc/numpy/reference/generated/numpy.matrix.dot.html).
 
 **Note:** the general definition of a Gram matrix is `G = K(X, X.T)`, where `X.T` is the transpose of `X`, and `K` is the inner product operation on `X`, and `X.T`.
 
