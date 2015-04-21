@@ -95,7 +95,7 @@ The second approach, is to treat the overall problem, as a single optimization p
 
 - Crammer Singer
 
-In general, the scikit-learn library implements classification as a series of binary classifiers.  Specifically, the one-against-one approach is used for the SVC, and NuSVC classes.  The LinearSVC class, on the other hand, can implement either the one-against-all, or the crammer-sing strategy.
+In general, the scikit-learn library implements classification as a series of binary classifiers.  Specifically, the one-against-one approach is used for the [`SVC`](http://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC), and [`NuSVC`](http://scikit-learn.org/stable/modules/generated/sklearn.svm.NuSVC.html#sklearn.svm.NuSVC) classes.  The [`LinearSVC`](http://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html#sklearn.svm.LinearSVC) class, on the other hand, can implement either the one-against-all, or the crammer-singer strategy.
 
 ####Classifiers
 
