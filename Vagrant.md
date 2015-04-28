@@ -8,8 +8,11 @@ Vagrant is a software that creates, and configures [virtual development environm
 
 More specifically, Vagrant allows virtual environments to be recreated in a repeatable fashion.  This is useful when applications are shared between developers, and environment consistency is needed.
 
-Additionally, Vagrant supports various [configuration management](http://en.wikipedia.org/wiki/Configuration_management) (CM) applications to provision more granular system configurations.  Though, this machine-learning application focuses on [Puppet](https://github.com/jeff1evesque/machine-learning/wiki/Puppet), the following CM (subset) are supported within Vagrant:
+Additionally, Vagrant supports various [configuration management](http://en.wikipedia.org/wiki/Configuration_management) (CM) applications to provision more granular system configurations.  The following are a few CM applications that Vagrant supports:
 
+- [Puppet](https://puppetlabs.com/)
 - [Ansible](http://www.ansible.com/home)
 - [Chef](https://www.chef.io/chef/)
 - [Salt](http://saltstack.com/)
+
+**Note:** this wiki will choose puppet, as its default configuration management application, when examples are required.
