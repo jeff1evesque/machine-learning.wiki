@@ -29,4 +29,4 @@ sudo dpkg --install vagrant_1.7.2_x86_64.deb
 sudo apt-get install dkms
 ```
 
-**Note:** the `virtualbox-dkms` package ensures that VirtualBox host kernel modules (vboxdrv, vboxnetflt and vboxnetadp) are properly updated if the linux kernel version changes during the next apt-get upgrade.
+**Note:** the [`dkms`](http://packages.ubuntu.com/trusty/dkms) package ensures that VirtualBox host kernel modules (vboxdrv, vboxnetflt and vboxnetadp) are properly updated if the linux kernel version changes during the next apt-get upgrade.
