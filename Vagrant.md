@@ -15,6 +15,6 @@ Additionally, Vagrant supports various [configuration management](http://en.wiki
 - [Chef](https://www.chef.io/chef/)
 - [Salt](http://saltstack.com/)
 
-Lastly, tools such as [Jenkins](https://jenkins-ci.org/), or [Travis](https://travis-ci.org/) can be incorporated within a Vagrant box, which allow automated [unit testing](http://en.wikipedia.org/wiki/Unit_testing).
+Lastly, tools such as [Jenkins](https://jenkins-ci.org/), or [Travis](https://travis-ci.org/) can be incorporated within a Vagrant box, which allow automated [unit testing](http://en.wikipedia.org/wiki/Unit_testing).  This can be useful, if automated unit testing is incorporated into pull requests for versioning systems like github.
 
 **Note:** this wiki will choose puppet, as the default configuration management application, when examples are required.
