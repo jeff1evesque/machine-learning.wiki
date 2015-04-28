@@ -18,3 +18,15 @@ Additionally, Vagrant supports various [configuration management](http://en.wiki
 Lastly, tools such as [Jenkins](https://jenkins-ci.org/), or [Travis](https://travis-ci.org/) can be incorporated within a Vagrant box, which allow automated [unit testing](http://en.wikipedia.org/wiki/Unit_testing).  This can be useful, if automated unit testing is incorporated into pull requests for versioning systems like [github](https://github.com/).
 
 **Note:** when examples are required, this wiki will use Puppet as the configuration management application, and VirtualBox as the virtualization application.
+
+###Installation
+
+One requirement of Vagrant, is the implementation of a virtualization application.  As noted earlier, VirtualBox will be chosen.  Therefore, the following shows how to install required components for Vagrant on a debian (i.e. Ubuntu) based machine:
+
+```bash
+wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb
+sudo dpkg --install vagrant_1.7.2_x86_64.deb
+sudo apt-get install dkms
+```
+
+**Note:** the `virtualbox-dkms` package ensures that VirtualBox host kernel modules (vboxdrv, vboxnetflt and vboxnetadp) are properly updated if the linux kernel version changes during the next apt-get upgrade.
