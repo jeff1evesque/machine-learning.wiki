@@ -17,4 +17,4 @@ Additionally, Vagrant supports various [configuration management](http://en.wiki
 
 Lastly, tools such as [Jenkins](https://jenkins-ci.org/), or [Travis](https://travis-ci.org/) can be incorporated within a Vagrant box, which allow automated [unit testing](http://en.wikipedia.org/wiki/Unit_testing).  This can be useful, if automated unit testing is incorporated into pull requests for versioning systems like [github](https://github.com/).
 
-**Note:** when examples are required, this wiki will use [puppet](https://github.com/jeff1evesque/machine-learning/wiki/Puppet) as the configuration management application
+**Note:** when examples are required, this wiki will use Puppet as the configuration management application, and VirtualBox as the virtualization application.
