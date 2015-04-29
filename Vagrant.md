@@ -94,7 +94,7 @@ Then, adding the following to the end of the file:
 vagrant ALL=(ALL) NOPASSWD:ALL
 ```
 
-Lastly, vagrant communicates from the host, to the guest machine over SSH.  This means, the communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant will use an insecure key-pair.
+Lastly, vagrant communicates from the host, to the guest machine over SSH.  This means, the communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant uses an insecure key-pair.
 
 The following sets up the public key on the vagrant box (guest machine):
 
@@ -107,7 +107,7 @@ chmod 0600 /home/vagrant/.ssh/authorized_keys
 chown -R vagrant /home/vagrant/.ssh
 ```
 
-This will allow the vagrant box (containing the public key) to communicate with vagrant (containing the insecure private key).  As noted in the Vagrant [documentation](http://docs.vagrantup.com/v2/boxes/base.html), the file permission changes (see above) are required for the SSH implementation.
+This will allow the vagrant box (containing the public key) to communicate with vagrant host (containing the insecure private key).  As noted in the Vagrant [documentation](http://docs.vagrantup.com/v2/boxes/base.html), the file permission changes (see above) are required for the SSH implementation.
 
 **Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom key-pair, then configure the private key in the Vagrantfile with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
 
