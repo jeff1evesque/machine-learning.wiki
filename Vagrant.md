@@ -30,3 +30,11 @@ sudo apt-get install dkms
 ```
 
 **Note:** the [`dkms`](http://packages.ubuntu.com/trusty/dkms) package ensures that VirtualBox host kernel modules (`vboxdrv`, `vboxnetflt`, and `vboxnetadp`) are properly updated if the linux kernel version changes during the next apt-get upgrade.
+
+###Configuration
+
+When implementing Vagrant to reproduce virtualization environments, there are generally two important components:
+
+- [Boxes](http://docs.vagrantup.com/v2/boxes.html): the package format for vagrant environments.
+- [Vagrantfile](http://docs.vagrantup.com/v2/vagrantfile/): describes the type of machine, and how to configure, and provision them respectively.
+- [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html): generally optional, and useful for granular system configuration.
