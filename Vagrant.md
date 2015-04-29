@@ -36,5 +36,5 @@ sudo apt-get install dkms
 When implementing Vagrant to reproduce virtualization environments, there are generally two important components:
 
 - [Boxes](http://docs.vagrantup.com/v2/boxes.html): the package format for vagrant environments.
-- [Vagrantfile](http://docs.vagrantup.com/v2/vagrantfile/): describes the type of machine, and how to configure, and provision them respectively.
+- [Vagrantfile](http://docs.vagrantup.com/v2/vagrantfile/): describes the type of machine, and how to configure, and provision them.
 - [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html): generally optional, and useful for granular system configuration.
