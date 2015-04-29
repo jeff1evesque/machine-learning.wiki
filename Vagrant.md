@@ -73,4 +73,4 @@ Once the virtual environment is configured as desired (guest machine), creating 
 vagrant package --base <VirtualBox_NAME>
 ```
 
-**Note:** replace `<VirtualBox_NAME>` with the virtual machine name, for example (the above) `vagrant-ubuntu-14`.
+**Note:** replace `<VirtualBox_NAME>` with the virtual machine name.  For example, (the above) `vagrant-ubuntu-14` may suffice.
