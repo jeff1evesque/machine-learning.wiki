@@ -76,3 +76,25 @@ vagrant package --base <VirtualBox_NAME>
 ```
 
 **Note:** replace `<VirtualBox_NAME>` with the virtual machine name (without brackets).
+
+#####Box Implementation
+
+A Vagrant box can be implemented either from an external source (i.e. Atlas), or from the local machine.  The following implements `mybox` from the atlas user `jeff1evesque`:
+
+```bash
+cd [choose_directory]/
+vagrant box add jeff1evesque/mybox
+vagrant init --force --minimal jeff1evesque/mybox
+vagrant up
+```
+
+The following implements a vagrant box from the Atlas [public repository](https://atlas.hashicorp.com/ubuntu/boxes/trusty64):
+
+```bash
+cd [choose_directory]/
+vagrant box add ubuntu/trusty64
+vagrant init --force --minimal ubuntu/trusty64
+vagrant up
+```
+
+It is important to know, running `vagrant box add ...` saves the vagrant box on the local machine.  For linux based machines, the vagrant box gets stored in the `~/.vagrant.d/boxes` directory, or the `C:\Users\.vagrant.d\boxes` for windows.  Though, this is not so important, since Vagrant manages the boxes internally.  Therefore, running `vagrant init <box_name>` produces a `Vagrantfile` in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command `vagrant up`.  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command `vagrant up` a directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
