@@ -151,3 +151,27 @@ vagrant up
 ```
 
 It is important to know, running `vagrant box add ...` saves the vagrant box on the local machine.  For linux based machines, the vagrant box gets stored in the `~/.vagrant.d/boxes` directory, or the `C:\Users\.vagrant.d\boxes` for windows.  Though, this is not so important, since Vagrant manages the boxes internally.  Therefore, running `vagrant init <box_name>` produces a `Vagrantfile` in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command `vagrant up`.  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command `vagrant up` a directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
+
+####Vagrantfile
+
+As discussed earlier, the `Vagrantfile` contains the configuration settings required to load a Vagrant Box as a virtual environment within a desired virtualization application.  Generally, if a vagrant box has previously been added (in `~/.vagrant.d/boxes`), then the corresponding `vagrant init` command, will generate a default `Vagrantfile`.  This file will contain the default configurations needed to create the desired virtual environment.
+
+####Provisioning
+
+Provisioning is the process of defining additional configurations after the virtual environment has been created by Vagrant, specifically the `vagrant up` command.  Though, provisioning occurs after the virtual machine has been created, it is still associated with the `vagrant up` process.
+
+Provisioning essentially involves implementing a provisioner (i.e. Puppet, Chef, Ansible, etc).  This is done within the `Vagrantfile`, by defining where the provisioner:
+
+```bash
+...
+
+  # Custom Manifest: execute puppet logic in 'default.pp'. Specifically, this
+  #                  file will install, and setup various configurations.
+  config.vm.provision "puppet" do |puppet|
+    puppet.manifests_path = "manifests"
+    puppet.manifest_file = "default.pp"
+  end
+...
+```
+
+The above snippet within the `Vagrantfile` defines the provisioning application (puppet), the `manifest` directory (relative to the `Vagrantfile`), and the file containing the provisioning rules.
