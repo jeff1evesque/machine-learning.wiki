@@ -45,9 +45,9 @@ Vagrant Boxes are the package format used within vagrant environments, and simil
 
 There are two ways to obtain vagrant boxes.  The first involves using one already created.  This can be as simple as searching from the Atlas [public repository](https://atlas.hashicorp.com/boxes/search).  However (the second), sometimes it is preferred to create a custom vagrant box.
 
-#####Create Box
+#####Create Virtual Environment
 
-The requirements of creating a custom vagrant box involves the following virtual environment configuration:
+The first step to creating a Vagrant Box, is to define a virtual environment within a virtualization application.  This generally involves ensuring the following configuration within the virtual environment:
 
 - create a user `vagrant`
 - assign the `vagrant` user the password of `vagrant`
@@ -69,6 +69,50 @@ When prompted which software to install, select only OpenSSH server (for now)
 Select to install GRUB boot loader on the master boot record
 ```
 
+Then, guest additions is generally installed on the VirtualBox:
+
+```bash
+sudo apt-get install virtualbox-guest-x11
+```
+
+This allows the guest machine to have the following additional features:
+
+- graphics acceleration (including mouse)
+- full screen (resizeable)
+- file sharing between the host, and the shared directory on the guest
+- usb integration
+
+Next, to eliminate the need to type `sudo`, and the corresponding password, the `vagrant` user can be made sudoless by typing the following in the terminal console:
+
+```bash
+visudo
+```
+
+Then, adding the following to the end of the file:
+
+```
+vagrant ALL=(ALL) NOPASSWD:ALL
+```
+
+Lastly, vagrant communicates from the host, to the guest machine over SSH.  This means, the communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant will use an insecure key-pair.
+
+The following sets up the public key on the vagrant box (guest machine):
+
+```bash
+mkdir -p /home/vagrant/.ssh
+wget --no-check-certificate https://raw.github.com/mitchellh/vagrant/master/keys/vagrant.pub -O /home/vagrant/.ssh/authorized_keys
+# Ensure we have the correct permissions set
+chmod 0700 /home/vagrant/.ssh
+chmod 0600 /home/vagrant/.ssh/authorized_keys
+chown -R vagrant /home/vagrant/.ssh
+```
+
+This will allow the vagrant box (containing the public key) to communicate with vagrant (containing the insecure private key).  As noted in the Vagrant [documentation](http://docs.vagrantup.com/v2/boxes/base.html), the file permission changes (see above) are required for the SSH implementation.
+
+**Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom key-pair, then configure the private key in the Vagrantfile with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
+
+#####Create Vagrant Box
+
 Once the virtual environment is configured as desired (guest machine), creating a box can be accomplished within a terminal console of the host machine as follows:
 
 ```bash
@@ -76,18 +120,6 @@ vagrant package --base <VirtualBox_NAME>
 ```
 
 **Note:** replace `<VirtualBox_NAME>` with the virtual machine name (without brackets).
-
-Then, guest additions is generally installed on the VirtualBox which allow the following features the guest machine:
-
-- graphics acceleration (including mouse)
-- full screen
-- file sharing between the host, and the shared directory on the guest
-- usb integration
-
-
-```bash
-sudo apt-get install virtualbox-guest-x11
-```
 
 #####Box Implementation
 
