@@ -45,7 +45,7 @@ Vagrant Boxes are the package format used within vagrant environments, and simil
 
 There are two ways to obtain vagrant boxes.  The first involves using one already created.  This can be as simple as searching from the Atlas [public repository](https://atlas.hashicorp.com/boxes/search).  However (the second), sometimes it is preferred to create a custom vagrant box.
 
-The requirements of creating a custom vagrant box involves the following virtual environment configurations:
+The requirements of creating a custom vagrant box involves the following virtual environment configuration:
 
 - create a user `vagrant`
 - assign the `vagrant` user the password of `vagrant`
