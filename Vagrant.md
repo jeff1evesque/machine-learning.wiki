@@ -121,7 +121,7 @@ vagrant package --base <VirtualBox_NAME>
 
 **Note:** replace `<VirtualBox_NAME>` with the virtual machine name (without brackets).
 
-#####Box Implementation
+#####Implement Vagrant Box
 
 A Vagrant box can be implemented either from an external source (i.e. Atlas), or from the local machine.  The following implements `mybox` from the atlas user `jeff1evesque`:
 
