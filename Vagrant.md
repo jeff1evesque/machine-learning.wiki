@@ -41,6 +41,26 @@ When implementing Vagrant to reproduce virtualization environments, there are ge
 
 ####Boxes
 
-Vagrant Boxes are the package format used within vagrant environments, and similar in concept to [tarbals](http://en.wikipedia.org/wiki/Tar_%28computing%29), or the [zip](http://en.wikipedia.org/wiki/Zip_%28file_format%29) file format.  Specifically, a vagrant box is a virtual environment compressed into a standard format, using the `.box` file-extension.  This allows virtual environments to be reloadable in a reliable, and consistent manner.
+Vagrant Boxes are the package format used within vagrant environments, and similar in concept to [tarballs](http://en.wikipedia.org/wiki/Tar_%28computing%29), or the [zip](http://en.wikipedia.org/wiki/Zip_%28file_format%29) file format.  Specifically, a vagrant box is a virtual environment compressed into a standard format, using the `.box` file-extension.  This allows virtual environments to be reloadable in a reliable, and consistent manner.
 
 There are two ways to obtain vagrant boxes.  The first involves using one already created.  This can be as simple as searching from the Atlas [public repository](https://atlas.hashicorp.com/boxes/search).  However (the second), sometimes it is preferred to create a custom vagrant box.
+
+The requirement of creating a custom vagrant box involves the following virtual environment configurations:
+
+- create a user `vagrant`
+- assign the `vagrant` user the password of `vagrant`
+- install SSH
+
+The consistent username, and password scheme, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, simply use a more secret username, and password.  Also, since vagrant implements SSH for communication between the host, and guest (vagrant box), an insecure CA key-pair is implemented, by default.  To obtain greater security, the default certificate key-pair should be changed.
+
+The following shows how to setup an Ubuntu virtual environment for Vagrant (public distribution):
+
+Host Name: vagrant-ubuntu-14
+Root Password: vagrant
+Full Name: vagrant
+User: vagrant
+Password: vagrant
+Encrypt your home directory? Select No
+Partitioning method: Guided – use entire disk and set up LVM
+When prompted which software to install, select only OpenSSH server (for now)
+Select to install GRUB boot loader on the master boot record
