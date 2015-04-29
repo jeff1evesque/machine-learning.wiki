@@ -55,6 +55,7 @@ The consistent username, and password scheme, is the general practice for the va
 
 The following shows how to setup an Ubuntu virtual environment for Vagrant (public distribution):
 
+```
 Host Name: vagrant-ubuntu-14
 Root Password: vagrant
 Full Name: vagrant
@@ -64,3 +65,4 @@ Encrypt your home directory? Select No
 Partitioning method: Guided – use entire disk and set up LVM
 When prompted which software to install, select only OpenSSH server (for now)
 Select to install GRUB boot loader on the master boot record
+```
