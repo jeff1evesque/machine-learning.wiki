@@ -53,7 +53,7 @@ The requirement of creating a custom vagrant box involves the following virtual 
 
 The consistent username, and password scheme, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, simply use a more secret username, and password.  Also, since vagrant implements SSH for communication between the host, and guest (vagrant box), an insecure CA key-pair is implemented, by default.  To obtain greater security, the default certificate key-pair should be changed.
 
-The following setups an Ubuntu virtual environment for Vagrant (public distribution):
+The following Ubuntu example installation, is Vagrant compliant (public distribution):
 
 ```
 Host Name: vagrant-ubuntu-14
