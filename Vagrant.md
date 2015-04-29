@@ -77,6 +77,18 @@ vagrant package --base <VirtualBox_NAME>
 
 **Note:** replace `<VirtualBox_NAME>` with the virtual machine name (without brackets).
 
+Then, guest additions is generally installed on the VirtualBox which allow the following features the guest machine:
+
+- graphics acceleration (including mouse)
+- full screen
+- file sharing between the host, and the shared directory on the guest
+- usb integration
+
+
+```bash
+sudo apt-get install virtualbox-guest-x11
+```
+
 #####Box Implementation
 
 A Vagrant box can be implemented either from an external source (i.e. Atlas), or from the local machine.  The following implements `mybox` from the atlas user `jeff1evesque`:
