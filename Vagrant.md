@@ -154,7 +154,9 @@ It is important to know, running `vagrant box add ...` saves the vagrant box on 
 
 ####Vagrantfile
 
-As discussed earlier, the `Vagrantfile` contains the configuration settings required to load a Vagrant Box as a virtual environment within a desired virtualization application.  Generally, if a vagrant box has previously been added (in `~/.vagrant.d/boxes`), then the corresponding `vagrant init` command, will generate a default `Vagrantfile`.  This file will contain the default configurations needed to create the desired virtual environment.
+As discussed earlier, the `Vagrantfile` contains the configuration settings required to load a Vagrant Box as a virtual environment, within a desired virtualization application.  Generally, if a vagrant box has previously been added (in `~/.vagrant.d/boxes`), then the corresponding `vagrant init` command, will generate a default `Vagrantfile`.  This file will contain the default configurations needed to create the desired virtual environment.
+
+In most cases, the `Vagrantfile` is versioned (i.e. git).  This allows developers to simply clone the repository (containing the `Vagrantfile`), add the corresponding vagrant box, and simply run `vagrant up` in the directory containing the `Vagrantfile`.  When the virtual machine starts up, the directory containing the `Vagrantfile` on the host machine, gets mounted on the guest machine (loaded virtual machine), specifically in the `/vagrant` directory.
 
 ####Provisioning
 
