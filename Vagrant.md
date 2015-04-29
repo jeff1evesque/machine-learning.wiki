@@ -97,4 +97,13 @@ vagrant init --force --minimal ubuntu/trusty64
 vagrant up
 ```
 
+The following implements a vagrant box stored on the current local machine:
+
+```bash
+cd [choose_directory]/
+vagrant add /path/to/mybox
+vagrant init
+vagrant up
+```
+
 It is important to know, running `vagrant box add ...` saves the vagrant box on the local machine.  For linux based machines, the vagrant box gets stored in the `~/.vagrant.d/boxes` directory, or the `C:\Users\.vagrant.d\boxes` for windows.  Though, this is not so important, since Vagrant manages the boxes internally.  Therefore, running `vagrant init <box_name>` produces a `Vagrantfile` in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command `vagrant up`.  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command `vagrant up` a directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
