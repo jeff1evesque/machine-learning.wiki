@@ -160,7 +160,7 @@ As discussed earlier, the `Vagrantfile` contains the configuration settings requ
 
 Provisioning is the process of defining additional configurations after the virtual environment has been created by Vagrant, specifically the `vagrant up` command.  Though, provisioning occurs after the virtual machine has been created, it is still associated with the `vagrant up` process.
 
-Provisioning essentially involves implementing a provisioner (i.e. Puppet, Chef, Ansible, etc).  This is done within the `Vagrantfile`, by defining where the provisioner:
+Provisioning essentially involves implementing a provisioner (i.e. Puppet, Chef, Ansible, etc).  This is done within the `Vagrantfile`, by defining provisioning agent:
 
 ```bash
 ...
