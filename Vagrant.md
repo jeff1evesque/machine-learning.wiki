@@ -178,7 +178,7 @@ Provisioning essentially involves implementing a provisioner (i.e. Puppet, Chef,
 
 The above snippet within the `Vagrantfile` defines the provisioning application (puppet), the `manifest` directory (relative to the `Vagrantfile`), and the file containing the provisioning rules.
 
-If changes are made to the provisioning logic (either `Vagrantfile`, or the manifest file), the virtual machine should either be destroyed via `vagrand destroy`, and rebuilt using `vagrant up`, or reprovisioned.  When implementing the former, it is recommended to let vagrant handle such process.  This is generally preferred over manually deleting all files related to the virtual environment within the virtualization application.  However, if reprovisioning is preferred, then simply execute the following commands:
+Lastly, if changes are made to the provisioning logic (either `Vagrantfile`, or the manifest file), the virtual machine should either be destroyed via `vagrant destroy`, and rebuilt using `vagrant up`, or reprovisioned.  When implementing the former, it is recommended to let vagrant handle such process.  This is generally preferred over manually deleting all files, related to the virtual environment, within the virtualization application.  However, if reprovisioning is preferred, then simply execute the following commands:
 
 ```bash
 vagrant provision
