@@ -45,13 +45,13 @@ Vagrant Boxes are the package format used within vagrant environments, and simil
 
 There are two ways to obtain vagrant boxes.  The first involves using one already created.  This can be as simple as searching from the Atlas [public repository](https://atlas.hashicorp.com/boxes/search).  However (the second), sometimes it is preferred to create a custom vagrant box.
 
-The requirement of creating a custom vagrant box involves the following virtual environment configurations:
+The requirements of creating a custom vagrant box involves the following virtual environment configurations:
 
 - create a user `vagrant`
 - assign the `vagrant` user the password of `vagrant`
 - install SSH
 
-The consistent username, and password scheme, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, simply use a more secret username, and password.  Also, since vagrant implements SSH for communication between the host, and guest (vagrant box), an insecure CA key-pair is implemented, by default.  To obtain greater security, the default certificate key-pair should be changed.
+The consistent username, and password scheme for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, simply use a more secret username, and password.  Also, since vagrant implements SSH for communication between the host, and guest (vagrant box), an insecure CA key-pair is implemented, by default.  To obtain greater security, the default certificate key-pair should be changed.
 
 The following Ubuntu example installation, is Vagrant compliant (public distribution):
 
@@ -66,3 +66,11 @@ Partitioning method: Guided – use entire disk and set up LVM
 When prompted which software to install, select only OpenSSH server (for now)
 Select to install GRUB boot loader on the master boot record
 ```
+
+Once the virtual environment is configured as desired (guest machine), creating a box can be accomplished within a terminal console of the host machine as follows:
+
+```bash
+vagrant package --base <VirtualBox_NAME>
+```
+
+**Note:** replace `<VirtualBox_NAME>` with the virtual machine name, for example (the above) `vagrant-ubuntu-14`.
