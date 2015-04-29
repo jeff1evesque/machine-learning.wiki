@@ -38,3 +38,9 @@ When implementing Vagrant to reproduce virtualization environments, there are ge
 - [Boxes](http://docs.vagrantup.com/v2/boxes.html): the package format for vagrant environments.
 - [Vagrantfile](http://docs.vagrantup.com/v2/vagrantfile/): describes the type of machine, and how to configure, and provision them.
 - [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html): generally optional, and useful for granular system configuration.
+
+####Boxes
+
+Vagrant Boxes are the package format used within vagrant environments, and similar in concept to [tarbals](http://en.wikipedia.org/wiki/Tar_%28computing%29), or the [zip](http://en.wikipedia.org/wiki/Zip_%28file_format%29) file format.  Specifically, a vagrant box is a virtual environment compressed into a standard format, using the `.box` file-extension.  This allows virtual environments to be reloadable in a reliable, and consistent manner.
+
+There are two ways to obtain vagrant boxes.  The first involves using one already created.  This can be as simple as searching from the Atlas [public repository](https://atlas.hashicorp.com/boxes/search).  However (the second), sometimes it is preferred to create a custom vagrant box.
