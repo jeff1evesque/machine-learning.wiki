@@ -41,7 +41,7 @@ When implementing Vagrant to reproduce virtualization environments, there are ge
 
 Once a vagrant box and been loaded (via `vagrant up`) into the virtualization application, the following commands can be implemented:
 
-- [`vagrant provision`](http://docs.vagrantup.com/v2/cli/provision.html): provision current running virtual environment defined in the `Vagrantfile`.
+- [`vagrant provision`](http://docs.vagrantup.com/v2/cli/provision.html): provision a virtual environment defined in the `Vagrantfile`.
 - [`vagrant reload`](http://docs.vagrantup.com/v2/cli/reload.html): start up the virtual environment defined in the `Vagrantfile`.
 - [`vagrant halt`](http://docs.vagrantup.com/v2/cli/halt.html): shuts down the current virtual environment.
 - [`vagrant ssh <machine_name>`](http://docs.vagrantup.com/v2/cli/ssh.html): ssh into the desired virtual environment. When only a single virtual environment exists, the `<machine_name>` can be left off.
