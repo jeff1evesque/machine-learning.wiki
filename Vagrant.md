@@ -53,9 +53,9 @@ The first step to creating a Vagrant Box, is to define a virtual environment wit
 - assign the `vagrant` user the password of `vagrant`
 - install [OpenSSH](http://www.openssh.com/)
 
-The consistent username, and password for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, change to a secret username, and password.  Also, since vagrant implements [SSH](http://en.wikipedia.org/wiki/Secure_Shell) for communication between the host, and guest (vagrant box), an insecure CA key-pair is implemented, by default.  To obtain greater security, the default certificate key-pair should be changed.
+The consistent username, and password for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, change to a secret username, and password.  Also, since vagrant implements [SSH](http://en.wikipedia.org/wiki/Secure_Shell) for communication between the host, and guest (vagrant box), an insecure CA [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys) is implemented, by default.  To obtain greater security, the default certificate [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography) should be changed.
 
-The following Ubuntu example installation, is Vagrant compliant (public distribution):
+The following [Ubuntu](http://releases.ubuntu.com/14.04/) example installation, is Vagrant compliant (public distribution):
 
 ```
 Host Name: vagrant-ubuntu-14
@@ -109,7 +109,7 @@ chown -R vagrant /home/vagrant/.ssh
 
 This will allow the vagrant box (containing the public key) to communicate with vagrant host (containing the insecure private key).  As noted in the Vagrant [documentation](http://docs.vagrantup.com/v2/boxes/base.html), the file permission changes (see above) are required for the SSH implementation.
 
-**Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom key-pair, then configure the private key in the Vagrantfile with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
+**Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography), then configure the private key in the Vagrantfile with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
 
 #####Create Vagrant Box
 
@@ -152,7 +152,7 @@ vagrant up
 
 It is important to know, running [`vagrant box add ...`](http://docs.vagrantup.com/v2/cli/box.html) saves the vagrant box on the local machine.  For linux based machines, the vagrant box gets stored in the `~/.vagrant.d/boxes` directory, or the `C:\Users\.vagrant.d\boxes` for windows.  Though, this is not so important, since Vagrant manages the boxes internally.
 
-Next, running the [`vagrant init <box_name>`](http://docs.vagrantup.com/v2/cli/init.html) command produces a [`Vagrantfile`](http://docs.vagrantup.com/v2/vagrantfile/) in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command `vagrant up`.  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command [`vagrant up`](http://docs.vagrantup.com/v2/cli/up.html) in the directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
+Next, running the [`vagrant init <box_name>`](http://docs.vagrantup.com/v2/cli/init.html) command produces a [`Vagrantfile`](http://docs.vagrantup.com/v2/vagrantfile/) in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command [`vagrant up`](http://docs.vagrantup.com/v2/cli/up.html).  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command `vagrant up` in the directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
 
 ####Vagrantfile
 
