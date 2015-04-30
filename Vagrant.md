@@ -39,6 +39,15 @@ When implementing Vagrant to reproduce virtualization environments, there are ge
 - [Vagrantfile](http://docs.vagrantup.com/v2/vagrantfile/): describes the type of machine, and how to configure, and provision them.
 - [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html): generally optional, and useful for granular system configuration.
 
+Once a vagrant box and been loaded (via `vagrant up`) into the virtualization application, the following commands can be implemented:
+
+- [`vagrant provision`](http://docs.vagrantup.com/v2/cli/provision.html): provision current running virtual environment defined in the `Vagrantfile`.
+- [`vagrant reload`](http://docs.vagrantup.com/v2/cli/reload.html): start up the virtual environment defined in the `Vagrantfile`.
+- [`vagrant halt`](http://docs.vagrantup.com/v2/cli/halt.html): shuts down the current virtual environment.
+- [`vagrant ssh <machine_name>`](http://docs.vagrantup.com/v2/cli/ssh.html): ssh into the desired virtual environment. When only a single virtual environment exists, the `<machine_name>` can be left off.
+- `vagrant help`, will list additional vagrant commands available.
+
+**Note:** the first three commands require to be executed in a directory containing a `Vagrantfile`.
 ####Boxes
 
 Vagrant Boxes are the package format used within vagrant environments, and similar in concept to [tarballs](http://en.wikipedia.org/wiki/Tar_%28computing%29), or the [zip](http://en.wikipedia.org/wiki/Zip_%28file_format%29) file format.  Specifically, a vagrant box is a virtual environment compressed into a standard format, using the `.box` file-extension.  This allows virtual environments to be reloadable in a reliable, and consistent manner.
