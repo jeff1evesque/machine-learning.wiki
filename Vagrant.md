@@ -51,9 +51,9 @@ The first step to creating a Vagrant Box, is to define a virtual environment wit
 
 - create a user `vagrant`
 - assign the `vagrant` user the password of `vagrant`
-- install SSH
+- install [OpenSSH](http://www.openssh.com/)
 
-The consistent username, and password scheme for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, simply use a more secret username, and password.  Also, since vagrant implements SSH for communication between the host, and guest (vagrant box), an insecure CA key-pair is implemented, by default.  To obtain greater security, the default certificate key-pair should be changed.
+The consistent username, and password for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, change to a secret username, and password.  Also, since vagrant implements [SSH](http://en.wikipedia.org/wiki/Secure_Shell) for communication between the host, and guest (vagrant box), an insecure CA key-pair is implemented, by default.  To obtain greater security, the default certificate key-pair should be changed.
 
 The following Ubuntu example installation, is Vagrant compliant (public distribution):
 
@@ -69,7 +69,7 @@ When prompted which software to install, select only OpenSSH server (for now)
 Select to install GRUB boot loader on the master boot record
 ```
 
-Then, guest additions is generally installed on the VirtualBox:
+Then, [guest additions](https://www.virtualbox.org/manual/ch04.html) is generally installed on the VirtualBox:
 
 ```bash
 sudo apt-get install virtualbox-guest-x11
@@ -94,7 +94,7 @@ Then, adding the following to the end of the file:
 vagrant ALL=(ALL) NOPASSWD:ALL
 ```
 
-Lastly, vagrant communicates from the host, to the guest machine over SSH.  This means, the communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant uses an insecure key-pair.
+Lastly, vagrant communicates from the host, to the guest machine over SSH.  This means, the communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant uses an [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys).
 
 The following sets up the public key on the vagrant box (guest machine):
 
@@ -123,7 +123,7 @@ vagrant package --base <VirtualBox_NAME>
 
 #####Implement Vagrant Box
 
-A Vagrant box can be implemented either from an external source (i.e. Atlas), or from the local machine.  The following implements `mybox` from the atlas user `jeff1evesque`:
+A Vagrant box can be implemented either from an external source (i.e. [Atlas](https://atlas.hashicorp.com/)), or from the local machine.  The following implements `mybox` from the atlas user `jeff1evesque`:
 
 ```bash
 cd [choose_directory]/
@@ -150,17 +150,19 @@ vagrant init
 vagrant up
 ```
 
-It is important to know, running `vagrant box add ...` saves the vagrant box on the local machine.  For linux based machines, the vagrant box gets stored in the `~/.vagrant.d/boxes` directory, or the `C:\Users\.vagrant.d\boxes` for windows.  Though, this is not so important, since Vagrant manages the boxes internally.  Therefore, running `vagrant init <box_name>` produces a `Vagrantfile` in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command `vagrant up`.  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command `vagrant up` a directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
+It is important to know, running `vagrant box add ...` saves the vagrant box on the local machine.  For linux based machines, the vagrant box gets stored in the `~/.vagrant.d/boxes` directory, or the `C:\Users\.vagrant.d\boxes` for windows.  Though, this is not so important, since Vagrant manages the boxes internally.
+
+Next, running the `vagrant init <box_name>` command produces a [`Vagrantfile`](http://docs.vagrantup.com/v2/vagrantfile/) in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command `vagrant up`.  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command `vagrant up` in the directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
 
 ####Vagrantfile
 
-As discussed earlier, the `Vagrantfile` contains the configuration settings required to load a Vagrant Box as a virtual environment, within a desired virtualization application.  Generally, if a vagrant box has previously been added (in `~/.vagrant.d/boxes`), then the corresponding `vagrant init` command, will generate a default `Vagrantfile`.  This file will contain the default configurations needed to create the desired virtual environment.
+As discussed earlier, the [`Vagrantfile`](http://docs.vagrantup.com/v2/vagrantfile/) contains the configuration settings required to load a Vagrant Box as a virtual environment, within a desired virtualization application.  Generally, if a vagrant box has previously been added (in `~/.vagrant.d/boxes`), then the corresponding `vagrant init` command, will generate a default `Vagrantfile`.  This file will contain the default configurations needed to create the desired virtual environment.
 
-In most cases, the `Vagrantfile` is versioned (i.e. git).  This allows developers to simply clone the repository (containing the `Vagrantfile`), add the corresponding vagrant box, and simply run `vagrant up` in the directory containing the `Vagrantfile`.  When the virtual machine starts up, the directory containing the `Vagrantfile` on the host machine, gets mounted on the guest machine (loaded virtual machine), specifically in the `/vagrant` directory.
+In most cases, the `Vagrantfile` is versioned (i.e. git).  This allows developers to simply [clone](http://git-scm.com/docs/git-clone) the repository (containing the `Vagrantfile`), add the corresponding vagrant box, and simply run `vagrant up` in the directory containing the `Vagrantfile`.  When the virtual machine starts up, the directory containing the `Vagrantfile` on the host machine, gets mounted on the guest machine (loaded virtual machine), specifically in the `/vagrant` directory.
 
 ####Provisioning
 
-Provisioning is the process of defining additional configurations after the virtual environment has been created by Vagrant, specifically the `vagrant up` command.  Though, provisioning occurs after the virtual machine has been created, it is still associated with the `vagrant up` process.
+[Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html) is the process of defining additional configurations after the virtual environment has been created by Vagrant, specifically the `vagrant up` command.  Though, provisioning occurs after the virtual machine has been created, it is still associated with the `vagrant up` process.
 
 Provisioning essentially involves implementing a provisioner (i.e. Puppet, Chef, Ansible, etc).  This is done within the `Vagrantfile`, by defining the provisioning agent:
 
@@ -178,11 +180,11 @@ Provisioning essentially involves implementing a provisioner (i.e. Puppet, Chef,
 
 The above snippet within the `Vagrantfile` defines the provisioning application (puppet), the `manifest` directory (relative to the `Vagrantfile`), and the file containing the provisioning rules.
 
-Lastly, if changes are made to the provisioning logic (either `Vagrantfile`, or the manifest file), the virtual machine should either be destroyed via `vagrant destroy`, and rebuilt using `vagrant up`, or reprovisioned.  When implementing the former, it is recommended to let vagrant handle such process.  This is generally preferred over manually deleting all files, related to the virtual environment, within the virtualization application.  However, if reprovisioning is preferred, then simply execute the following commands:
+Lastly, if changes are made to the provisioning logic (either `Vagrantfile`, or the manifest file), the virtual machine should either be destroyed via [`vagrant destroy`](http://docs.vagrantup.com/v2/cli/destroy.html), and rebuilt using [`vagrant up`](http://docs.vagrantup.com/v2/cli/up.html), or reprovisioned.  When implementing the former, it is recommended to let vagrant handle such process.  This is generally preferred over manually deleting all files, related to the virtual environment, within the virtualization application.  However, if reprovisioning is preferred, then simply execute the following commands:
 
 ```bash
-vagrant provision
-vagrant reload
+[vagrant provision](http://docs.vagrantup.com/v2/cli/provision.html)
+[vagrant reload](http://docs.vagrantup.com/v2/cli/reload.html)
 ```
 
 **Note:** the above commands require the virtual environment to be active.
