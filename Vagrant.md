@@ -26,15 +26,14 @@ One requirement of Vagrant, is the implementation of a virtualization applicatio
 ```bash
 # VirtualBox (with extension pack)
 sudo apt-get install virtualbox
+sudo apt-get install virtualbox-dkms
 wget http://download.virtualbox.org/virtualbox/4.3.26/Oracle_VM_VirtualBox_Extension_Pack-4.3.26-98988.vbox-extpack
 
 # Vagrant
 wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb
 sudo dpkg --install vagrant_1.7.2_x86_64.deb
-sudo apt-get install dkms
 ```
-
-**Note:** the [`dkms`](http://packages.ubuntu.com/trusty/dkms) package ensures that VirtualBox host kernel modules (`vboxdrv`, `vboxnetflt`, and `vboxnetadp`) are properly updated if the [linux kernel](http://en.wikipedia.org/wiki/Linux_kernel) version changes during the next [`apt-get`](https://help.ubuntu.com/community/AptGet/Howto) upgrade.
+**Note:** the [`dkms`](http://packages.ubuntu.com/trusty/dkms) package provides support for installing supplementary versions of kernel modules, while [`virtualbox-dkms`](http://packages.ubuntu.com/search?keywords=virtualbox-dkms) ensures that VirtualBox host kernel modules (`vboxdrv`, `vboxnetflt`, and `vboxnetadp`) are properly updated if the [linux kernel](http://en.wikipedia.org/wiki/Linux_kernel) version changes during the next [`apt-get`](https://help.ubuntu.com/community/AptGet/Howto) upgrade.
 
 ###Configuration
 
