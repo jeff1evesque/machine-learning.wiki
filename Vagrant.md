@@ -33,7 +33,7 @@ wget wget http://download.virtualbox.org/virtualbox/4.3.10/Oracle_VM_VirtualBox_
 wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb
 sudo dpkg --install vagrant_1.7.2_x86_64.deb
 ```
-**Note:** the installed version of VirtualBox must match the corresponding extension pack version.  For example, if VirtualBox 4.3.10 has been installed, then, the extension pack 4.3.10 must be installed, respectively.  To check the current version of VirtualBox, and extension pack:
+**Note:** when implementing an extension pack, the installed version of VirtualBox must match the extension pack version.  This means, if VirtualBox 4.3.10 has been installed, the extension pack 4.3.10 must be installed.  To check the installed version on the current local machine:
 
 ```bash
 sudo VBoxManage list extpacks
