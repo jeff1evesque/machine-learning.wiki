@@ -24,6 +24,11 @@ Lastly, tools such as [Jenkins](https://jenkins-ci.org/), or [Travis](https://tr
 One requirement of Vagrant, is the implementation of a virtualization application.  As noted earlier, VirtualBox will be chosen.  Therefore, the following shows how to install the required components for Vagrant on a debian (i.e. Ubuntu) based machine:
 
 ```bash
+# VirtualBox (with extension pack)
+sudo apt-get install virtualbox
+wget http://download.virtualbox.org/virtualbox/4.3.26/Oracle_VM_VirtualBox_Extension_Pack-4.3.26-98988.vbox-extpack
+
+# Vagrant
 wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb
 sudo dpkg --install vagrant_1.7.2_x86_64.deb
 sudo apt-get install dkms
