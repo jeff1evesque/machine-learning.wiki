@@ -27,12 +27,18 @@ One requirement of Vagrant, is the implementation of a virtualization applicatio
 # VirtualBox (with extension pack)
 sudo apt-get install virtualbox
 sudo apt-get install virtualbox-dkms
-wget http://download.virtualbox.org/virtualbox/4.3.26/Oracle_VM_VirtualBox_Extension_Pack-4.3.26-98988.vbox-extpack
+wget wget http://download.virtualbox.org/virtualbox/4.3.10/Oracle_VM_VirtualBox_Extension_Pack-4.3.10-93012.vbox-extpack
 
 # Vagrant
 wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb
 sudo dpkg --install vagrant_1.7.2_x86_64.deb
 ```
+**Note:** the installed version of VirtualBox must match the corresponding extension pack version.  For example, if VirtualBox 4.3.10 has been installed, then, the extension pack 4.3.10 must be installed, respectively.  To check the current version of VirtualBox, and extension pack:
+
+```bash
+sudo VBoxManage list extpacks
+```
+
 **Note:** the [`dkms`](http://packages.ubuntu.com/trusty/dkms) package provides support for installing supplementary versions of kernel modules, while [`virtualbox-dkms`](http://packages.ubuntu.com/search?keywords=virtualbox-dkms) ensures that VirtualBox host kernel modules (`vboxdrv`, `vboxnetflt`, and `vboxnetadp`) are properly updated if the [linux kernel](http://en.wikipedia.org/wiki/Linux_kernel) version changes during the next [`apt-get`](https://help.ubuntu.com/community/AptGet/Howto) upgrade.
 
 The following will generally resolve kernel conflicts:
