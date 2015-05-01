@@ -35,6 +35,18 @@ sudo dpkg --install vagrant_1.7.2_x86_64.deb
 ```
 **Note:** the [`dkms`](http://packages.ubuntu.com/trusty/dkms) package provides support for installing supplementary versions of kernel modules, while [`virtualbox-dkms`](http://packages.ubuntu.com/search?keywords=virtualbox-dkms) ensures that VirtualBox host kernel modules (`vboxdrv`, `vboxnetflt`, and `vboxnetadp`) are properly updated if the [linux kernel](http://en.wikipedia.org/wiki/Linux_kernel) version changes during the next [`apt-get`](https://help.ubuntu.com/community/AptGet/Howto) upgrade.
 
+The following will generally resolve kernel conflicts:
+
+```bash
+# resolve virtualbox kernel conflicts
+sudo dpkg-reconfigure virtualbox-dkms
+sudo dpkg-reconfigure virtualbox
+
+# load vboxdrv module, and fix eth0
+sudo modprobe vboxdrv
+sudo modprobe vboxnetflt
+```
+
 ###Configuration
 
 When implementing Vagrant to reproduce virtualization environments, there are generally two important components:
