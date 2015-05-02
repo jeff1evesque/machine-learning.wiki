@@ -74,6 +74,15 @@ Once a vagrant box and been loaded (via `vagrant up`) into the virtualization ap
 - [`vagrant ssh <machine_name>`](http://docs.vagrantup.com/v2/cli/ssh.html): ssh into the desired virtual environment. When only a single virtual environment exists, the `<machine_name>` can be left off.
 - `vagrant help`, will list additional vagrant commands available.
 
+However, on some host machines, when trying to run a virtual environment within a virtualization application (i.e. VirtualBox), an error similar to the following may appear:
+
+>Failed to open a session for the virtual machine xxxx.
+
+>VT-x is disabled in  the BIOS
+>(VERR_VMX_MSR_VMXON_DISABLED
+
+By default, most machines have `VT` generally disabled.  Therefore, to eliminate the above error, enter into the host machines bios (via reboot, and `F10`), and enter the `System Configuration` equivalent tab.  Then, simply enable the `Virtualization Technology` (or equivalent), and reboot into the host machine.
+
 **Note:** the first three commands require to be executed in a directory containing a `Vagrantfile`.
 ####Boxes
 
