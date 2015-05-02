@@ -246,7 +246,7 @@ Now, the `Vagrantfile` can implement the configuration attributes (determined ab
   end
 ```
 
-Additionally, the attributes contained within the latter `config.vm.provider` can be adjusted (more can be defined) according to the above `VBoxManage` results.  Specifically, the following are available properties that can be defined for `usbfilter`:
+Additionally, the attributes contained within the latter `config.vm.provider` can be adjusted (more can be defined) according to the above `VBoxManage` results.  Specifically, the following are available properties that can be defined with respect to `usbfilter`:
 
 ```bash
   usbfilter                 add <index,0-N>
@@ -266,7 +266,7 @@ Additionally, the attributes contained within the latter `config.vm.provider` ca
 
 Once this is defined, the USB device can be mounted on the guest machine upon `vagrant halt`, followed by `vagrant up`, or `vagrant provision`, followed by `vagrant reload`.
 
-**Note:** Since USB devices may vary from time to time, it is difficult to predict ahead of time, which device should be defined with the `Vagrantfile`.  Therefore, defining a USB filter via the VirtualBox GUI (Settings > USB > USB Device Filters), is many times preferred over the above `Vagrantfile` implementation.
+**Note:** Since USB devices may vary from time to time, it is difficult to predict ahead of time, which device should be defined within the `Vagrantfile`.  Therefore, defining a USB filter via the VirtualBox GUI (Settings > USB > USB Device Filters), is many times preferred over the above `Vagrantfile` implementation.
 
 ####Provisioning
 
