@@ -57,13 +57,13 @@ sudo dpkg-reconfigure virtualbox
 sudo modprobe vboxdrv
 sudo modprobe vboxnetflt
 ```
-
 ###Configuration
 
 When implementing Vagrant to reproduce virtualization environments, there are generally two important components:
 
 - [Boxes](http://docs.vagrantup.com/v2/boxes.html): the package format for vagrant environments.
 - [Vagrantfile](http://docs.vagrantup.com/v2/vagrantfile/): describes the type of machine, and how to configure, and provision them.
+  - USB Integration: this allows the host machine to mount USB devices to the guest VM
 - [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html): generally optional, and useful for granular system configuration.
 
 Once a vagrant box and been loaded (via `vagrant up`) into the virtualization application, the following commands can be implemented:
