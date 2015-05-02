@@ -196,7 +196,7 @@ In most cases, the `Vagrantfile` is versioned (i.e. git).  This allows developer
 
 #####USB Integration
 
-Before defining attributes in the `Vagrantfile` for persistent USB integration, the `VBoxManage` command can be used to attain the necessary information:
+Before defining attributes in the `Vagrantfile` for persistent USB integration, the `VBoxManage` command can be used to attain information on USB devices currently mounted on the host machine:
 
 ```bash
 $ sudo VBoxManage list usbhost
@@ -228,7 +228,7 @@ Address:            sysfs:/sys/devices/pci0000:00/0000:00:1a.0/usb1/1-1/1-1.1//d
 Current State:      Busy
 ```
 
-Now, in the `Vagrantfile` the following can be implemented:
+Now, the `Vagrantfile` can implement the configuration attributes (determined above):
 
 ```bash
   # Enable USB Controller on VirtualBox
@@ -237,15 +237,16 @@ Now, in the `Vagrantfile` the following can be implemented:
     vb.customize ["modifyvm", :id, "--usbehci", "on"]
   end
 
+  # Implement determined configuration attributes
   config.vm.provider "virtualbox" do |vb|
     vb.customize ["usbfilter", "add", "0",
         "--target", :id,
         "--name", "Any mass storage",
-        "--product", "Mass Storage Device"]
+        "--product", "Cruzer Glide"]
   end
 ```
 
-However, the attributes contained within the latter `config.vm.provider` can be adjusted according to the above `VBoxManage` results.  Specifically, the following are available properties that can be defined for `usbfilter`:
+Additionally, the attributes contained within the latter `config.vm.provider` can be adjusted (more can be defined) according to the above `VBoxManage` results.  Specifically, the following are available properties that can be defined for `usbfilter`:
 
 ```bash
   usbfilter                 add <index,0-N>
