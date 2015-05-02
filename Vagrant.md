@@ -21,7 +21,7 @@ Lastly, tools such as [Jenkins](https://jenkins-ci.org/), or [Travis](https://tr
 
 ###Installation
 
-One requirement of Vagrant, is the implementation of a virtualization application.  As noted earlier, VirtualBox will be chosen.  Therefore, the following shows how to install the required components for Vagrant on a debian (i.e. Ubuntu) based machine:
+One requirement of Vagrant, is the implementation of a virtualization application.  As noted earlier, VirtualBox will be chosen.  Therefore, the following shows how to install the required components for Vagrant on a debian (i.e. Ubuntu host) based machine:
 
 ```bash
 # VirtualBox (with extension pack)
@@ -29,10 +29,15 @@ sudo apt-get install virtualbox
 sudo apt-get install virtualbox-dkms
 wget wget http://download.virtualbox.org/virtualbox/4.3.10/Oracle_VM_VirtualBox_Extension_Pack-4.3.10-93012.vbox-extpack
 
+# add host user to 'vboxusers' group
+sudo usermod -a -G vboxusers jeffrey
+
 # Vagrant
 wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb
 sudo dpkg --install vagrant_1.7.2_x86_64.deb
 ```
+**Note:** change `jeffrey` to the current user on the host machine.  The `usermod` definition allows the VirtualBox extension pack to implement USB integration between the host, and guest machine.
+
 **Note:** when implementing an extension pack, the installed version of VirtualBox must match the extension pack version.  This means, if VirtualBox 4.3.10 has been installed, the extension pack 4.3.10 must be installed.  To check the installed version on the current local machine:
 
 ```bash
