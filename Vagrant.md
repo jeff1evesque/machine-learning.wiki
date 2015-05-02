@@ -241,7 +241,7 @@ Now, the `Vagrantfile` can implement the configuration attributes (determined ab
   config.vm.provider "virtualbox" do |vb|
     vb.customize ["usbfilter", "add", "0",
         "--target", :id,
-        "--name", "Any mass storage",
+        "--name", "Any Cruzer Glide",
         "--product", "Cruzer Glide"]
   end
 ```
