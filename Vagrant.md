@@ -81,7 +81,7 @@ However, on some host machines, when trying to run a virtual environment within 
 >VT-x is disabled in  the BIOS
 >(VERR_VMX_MSR_VMXON_DISABLED
 
-By default, most machines have [`VT-x`](http://en.wikipedia.org/wiki/X86_virtualization) generally disabled.  Therefore, to eliminate the above error, enter into the host machines [bios](http://en.wikipedia.org/wiki/BIOS) (via reboot, and `F10`), and enter the `System Configuration` equivalent tab.  Then, simply enable the `Virtualization Technology` (or equivalent), and reboot into the host machine.
+By default, most machines have [`VT-x`](http://en.wikipedia.org/wiki/X86_virtualization) disabled.  Therefore, to eliminate the above error, enter into the host machines [bios](http://en.wikipedia.org/wiki/BIOS) (via reboot, and `F10`), and enter the `System Configuration` equivalent tab.  Then, simply enable the `Virtualization Technology` (or equivalent), and reboot into the host machine.
 
 **Note:** the first three commands require to be executed in a directory containing a `Vagrantfile`.
 ####Boxes
