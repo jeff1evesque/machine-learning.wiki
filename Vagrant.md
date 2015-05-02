@@ -129,7 +129,6 @@ Then, adding the following to the end of the file:
 ```
 vagrant ALL=(ALL) NOPASSWD:ALL
 ```
-
 Lastly, vagrant communicates from the host, to the guest machine over SSH.  This means, the communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant uses an [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys).
 
 The following sets up the public key on the vagrant box (guest machine):
@@ -167,7 +166,6 @@ vagrant box add jeff1evesque/mybox
 vagrant init --force --minimal jeff1evesque/mybox
 vagrant up
 ```
-
 The following implements a vagrant box from the Atlas [public repository](https://atlas.hashicorp.com/ubuntu/boxes/trusty64):
 
 ```bash
@@ -195,6 +193,79 @@ Next, running the [`vagrant init <box_name>`](http://docs.vagrantup.com/v2/cli/i
 As discussed earlier, the [`Vagrantfile`](http://docs.vagrantup.com/v2/vagrantfile/) contains the configuration settings required to load a Vagrant Box as a virtual environment, within a desired virtualization application.  Generally, if a vagrant box has previously been added (in `~/.vagrant.d/boxes`), then the corresponding `vagrant init` command, will generate a default `Vagrantfile`.  This file will contain the default configurations needed to create the desired virtual environment.
 
 In most cases, the `Vagrantfile` is versioned (i.e. git).  This allows developers to simply [clone](http://git-scm.com/docs/git-clone) the repository (containing the `Vagrantfile`), add the corresponding vagrant box, and simply run `vagrant up` in the directory containing the `Vagrantfile`.  When the virtual machine starts up, the directory containing the `Vagrantfile` on the host machine, gets [mounted](http://docs.vagrantup.com/v2/getting-started/synced_folders.html) on the guest machine (loaded virtual machine), specifically in the `/vagrant` directory.
+
+#####USB Integration
+
+Before defining attributes in the `Vagrantfile` for persistent USB integration, the `VBoxManage` command can be used to attain the necessary information:
+
+```bash
+$ sudo VBoxManage list usbhost
+[sudo] password for jeffrey: 
+Host USB Devices:
+
+UUID:               xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+VendorId:           0x064e (064E)
+ProductId:          0xc107 (C107)
+Revision:           2.49 (0249)
+Port:               4
+USB version/speed:  2/2
+Manufacturer:       SuYin
+Product:            HP Webcam
+SerialNumber:       xxxxx-xxxx-xxxx-xx-R02.43.01
+Address:            sysfs:/sys/devices/pci0000:00/0000:00:1d.0/usb2/2-1/2-1.5//device:/dev/vboxusb/002/003
+Current State:      Busy
+
+UUID:               xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+VendorId:           0x0781 (0781)
+ProductId:          0x5575 (5575)
+Revision:           1.39 (0139)
+Port:               0
+USB version/speed:  2/2
+Manufacturer:       SanDisk
+Product:            Cruzer Glide
+SerialNumber:       xxxxxxxxxxxxxxxxxxxx
+Address:            sysfs:/sys/devices/pci0000:00/0000:00:1a.0/usb1/1-1/1-1.1//device:/dev/vboxusb/001/011
+Current State:      Busy
+```
+
+Now, in the `Vagrantfile` the following can be implemented:
+
+```bash
+  # Enable USB Controller on VirtualBox
+  config.vm.provider "virtualbox" do |vb|
+    vb.customize ["modifyvm", :id, "--usb", "on"]
+    vb.customize ["modifyvm", :id, "--usbehci", "on"]
+  end
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.customize ["usbfilter", "add", "0",
+        "--target", :id,
+        "--name", "Any mass storage",
+        "--product", "Mass Storage Device"]
+  end
+```
+
+However, the attributes contained within the latter `config.vm.provider` can be adjusted according to the above `VBoxManage` results.  Specifically, the following are available properties that can be defined for `usbfilter`:
+
+```bash
+  usbfilter                 add <index,0-N>
+                            --target <uuid|vmname>|global
+                            --name <string>
+                            --action ignore|hold (global filters only)
+                            [--active yes|no] (yes)
+                            [--vendorid <XXXX>] (null)
+                            [--productid <XXXX>] (null)
+                            [--revision <IIFF>] (null)
+                            [--manufacturer <string>] (null)
+                            [--product <string>] (null)
+                            [--remote yes|no] (null, VM filters only)
+                            [--serialnumber <string>] (null)
+                            [--maskedinterfaces <XXXXXXXX>]
+```
+
+Once this is defined, the USB device can be mounted on the guest machine upon `vagrant halt`, followed by `vagrant up`, or `vagrant provision`, followed by `vagrant reload`.
+
+**Note:** Since USB devices may vary from time to time, it is difficult to predict ahead of time, which device should be defined with the `Vagrantfile`.  Therefore, defining a USB filter via the VirtualBox GUI (Settings > USB > USB Device Filters), is many times preferred over the above `Vagrantfile` implementation.
 
 ####Provisioning
 
