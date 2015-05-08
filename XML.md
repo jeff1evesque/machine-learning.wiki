@@ -9,7 +9,7 @@ XML is [markup language](http://en.wikipedia.org/wiki/Markup_language) used to e
 
 <!-- Sample Dataset-->
 <dataset>
-  <entity>
+  <observation>
     <dependent-variable>James Blonde</dependent-variable>
     <independent-variable>
       <label>SSN</label>
@@ -19,9 +19,9 @@ XML is [markup language](http://en.wikipedia.org/wiki/Markup_language) used to e
       <label>Salary</label>
       <value>88500</value>
     </independent-variable>
-  </entity>
+  </observation>
 
-  <entity>
+  <observation>
     <dependent-variable>Boston Powers</dependent-variable>
     <independent-variable>
       <label>SSN</label>
@@ -31,7 +31,7 @@ XML is [markup language](http://en.wikipedia.org/wiki/Markup_language) used to e
       <label>Salary</label>
       <value>88500</value>
     </independent-variable>
-  </entity>
+  </observation>
 
   ...
 </dataset>
