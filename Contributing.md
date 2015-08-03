@@ -55,7 +55,7 @@ The following git commit message, is an acceptable syntax:
 
 `git commit -m "#230: index.php, implemented 'strtotime()' function"`
 
-The message should *always* be short, and concise.  When all components are factored in, the commit message should *never* be more than 50 characters long, *never* be in a possessive tone, and any references to a file, or method *should* be wrapped by a single quote.
+The message should *always* be prefixed with an issue number that the commit corresponds to.  When all components are factored in, the commit message should *never* be more than 50 characters long, *never* be in a possessive tone, and any references to a file, or method *should* be wrapped by a single quote.
 
 ## Pull Request
 
