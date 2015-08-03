@@ -64,7 +64,7 @@ When implementing Vagrant to reproduce virtualization environments, there are ge
 - [Boxes](http://docs.vagrantup.com/v2/boxes.html): the package format for vagrant environments.
 - [Vagrantfile](http://docs.vagrantup.com/v2/vagrantfile/): describes the type of machine, and how to configure, and provision them.
   - USB Integration: allow USB devices to mount from the host machine to the virtual environment (guest)
-- [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html): generally optional, and useful for granular system configuration.
+- [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html) (optional): generally optional, and useful for granular system configuration.
 
 Once a vagrant box and been loaded (via `vagrant up`) into the virtualization application, the following commands can be implemented:
 
