@@ -2,17 +2,27 @@
 
 ### Title
 
-The following issue title, is an acceptable syntax:
+Depending on circumstance: a descriptive, or non-descriptive issue title is acceptable.
+
+The following is an example of a descriptive issue title:
 
 ```
-#230: index.php, included 'header.php'
+index.php, include 'header.php'
 ```
 
-More specifically, the following rules *must* be followed:
+More specifically, the following rules of a descriptive issue title *must* be followed:
 
 - an issue title should *never* be over 50 characters
 - an issue title should *never* contain possessive tones
 - filename reference(s) in the issue title, should *always* be wrapped by single quotes
+
+Otherwise, a non-descriptive issue title can be used as follows:
+
+```
+Implement flask upstart script
+```
+
+A non-descriptive issue title is generally used, when multiple files will be modified in a single pull request.  Therefore, remember to capture the technology, or item(s) that will be implemented in less than 50 characters.
 
 ### Body
 - filename references should *always* be wrapped by single tildas
