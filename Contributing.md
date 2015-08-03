@@ -22,7 +22,7 @@ Otherwise, a non-descriptive issue title can be used as follows:
 Implement flask upstart script
 ```
 
-A non-descriptive issue title is generally used, when multiple files will be modified in a single pull request.  Therefore, remember to capture the technology, or item(s) that will be implemented in less than 50 characters.
+A non-descriptive issue title is generally used, when multiple files will be modified in a single pull request.  Therefore, remember to capture the technology, or item(s) that will be implemented in less than 50 characters (without possessive tone).
 
 ### Body
 - filename references should *always* be wrapped by single tildas
