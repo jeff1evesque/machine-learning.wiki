@@ -27,7 +27,7 @@ One requirement of Vagrant, is the implementation of a virtualization applicatio
 # VirtualBox (with extension pack)
 sudo apt-get install virtualbox
 sudo apt-get install virtualbox-dkms
-wget wget http://download.virtualbox.org/virtualbox/4.3.10/Oracle_VM_VirtualBox_Extension_Pack-4.3.10-93012.vbox-extpack
+wget http://download.virtualbox.org/virtualbox/4.3.10/Oracle_VM_VirtualBox_Extension_Pack-4.3.10-93012.vbox-extpack
 
 # add host user to 'vboxusers' group
 sudo usermod -a -G vboxusers jeffrey
