@@ -340,3 +340,54 @@ end
 ```
 
 indicates port `5000` within the virtual machine (guest), can be accessed on port `8000` on the host machine.  Similarly, port `443` is forwarded to port `8585`, on the host machine.
+
+**Note:** Installing `vagrant-vbguest` on the command line:
+
+```bash
+$ vagrant plugin install vagrant-vbguest
+```
+
+Or, as a vagrant plugin, within the `Vagrantfile`:
+
+```
+Vagrant.configure(2) do |config|
+...
+  ## Variables (ruby syntax)
+  required_plugins = %w(vagrant-vbguest)
+  plugin_installed = false
+
+  ## Install Vagrant Plugins
+  required_plugins.each do |plugin|
+    unless Vagrant.has_plugin? plugin
+      system "vagrant plugin install #{plugin}"
+      plugin_installed = true
+    end
+  end
+end
+...
+```
+
+will remove error traceback of the following:
+
+```bash
+...
+Failed to mount folders in Linux guest. This is usually because
+    the "vboxsf" file system is not available. Please verify that
+    the guest additions are properly installed in the guest and
+    can work properly. The command attempted was:
+
+    mount -t vboxsf -o uid=`id -u vagrant`,gid=`getent group vagrant | cut -d: -f3` /vagrant /vagrant
+    mount -t vboxsf -o uid=`id -u vagrant`,gid=`id -g vagrant` /vagrant /vagrant
+
+  The error output from the last command was:
+
+  /sbin/mount.vboxsf: mounting failed with the error: No such device
+```
+
+**Note:** multiple vagrant plugins can be installed for the above `Vagrantfile` implementation, by using the following syntax:
+
+```
+...
+  required_plugins = %w(vagrant-plugin-1 vagrant-plugin-2 vagrant-vbguest)
+...
+```
