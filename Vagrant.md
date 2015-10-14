@@ -384,7 +384,7 @@ Failed to mount folders in Linux guest. This is usually because
   /sbin/mount.vboxsf: mounting failed with the error: No such device
 ```
 
-**Note:** multiple vagrant plugins can be installed for the above `Vagrantfile` implementation, by using the following syntax:
+**Note:** the following syntax for the above `Vagrantfile` implementation, allow multiple vagrant plugins to be installed:
 
 ```
 ...
