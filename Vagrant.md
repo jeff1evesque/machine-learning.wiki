@@ -363,11 +363,11 @@ Vagrant.configure(2) do |config|
       plugin_installed = true
     end
   end
-end
 ...
+end
 ```
 
-Either installation methods, will remove the following error traceback, during a `vagrant up` build:
+Either choice, will remove the following error traceback, during a `vagrant up` build:
 
 ```bash
 ...
