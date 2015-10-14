@@ -323,3 +323,20 @@ The above snippet within the `Vagrantfile` defines the provisioning application 
 Lastly, if changes are made to the provisioning logic (either `Vagrantfile`, or the manifest file), the virtual machine should either be destroyed via [`vagrant destroy`](http://docs.vagrantup.com/v2/cli/destroy.html), and rebuilt using [`vagrant up`](http://docs.vagrantup.com/v2/cli/up.html), or reprovisioned.  When implementing the former, it is recommended to let vagrant handle such process.  This is generally preferred over manually deleting all files, related to the virtual environment, within the virtualization application.  However, if reprovisioning is preferred, then simply execute [`vagrant provision`](http://docs.vagrantup.com/v2/cli/provision.html), followed by the [`vagrant reload`](http://docs.vagrantup.com/v2/cli/reload.html) command in the terminal console.
 
 **Note:** the above commands require the virtual environment to be active.
+
+####Port Forward
+
+A virtual machine created via vagrant, can define any number of [port forwarding](https://en.wikipedia.org/wiki/Port_forwarding) rules, within the `Vagrantfile`.
+
+The following implementation within the `Vagrantfile`:
+
+```
+Vagrant.configure(2) do |config|
+...
+  config.vm.network "forwarded_port", guest: 5000, host: 8080
+  config.vm.network "forwarded_port", guest: 443, host: 8585
+...
+end
+```
+
+indicates that the port `5000` within the virtual machine (guest), can be accessed on port `8000` on the host machine.  Similarly, `443` is forwarded to port `8585`, on the host machine.
