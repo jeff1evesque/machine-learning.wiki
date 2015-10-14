@@ -347,7 +347,7 @@ indicates port `5000` within the virtual machine (guest), can be accessed on por
 $ vagrant plugin install vagrant-vbguest
 ```
 
-Or, as a vagrant plugin, within the `Vagrantfile`:
+Alternatively, `vagrant-vbguest` can be installed as a plugin, within the `Vagrantfile`:
 
 ```
 Vagrant.configure(2) do |config|
