@@ -339,4 +339,4 @@ Vagrant.configure(2) do |config|
 end
 ```
 
-indicates that the port `5000` within the virtual machine (guest), can be accessed on port `8000` on the host machine.  Similarly, `443` is forwarded to port `8585`, on the host machine.
+indicates that the port `5000` within the virtual machine (guest), can be accessed on port `8000` on the host machine.  Similarly, port `443` is forwarded to port `8585`, on the host machine.
