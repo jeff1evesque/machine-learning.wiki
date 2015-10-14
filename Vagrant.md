@@ -367,7 +367,7 @@ end
 ...
 ```
 
-will remove error tracebacks of the following, during a `vagrant up` build:
+Both installation methods, will remove the following error traceback, during a `vagrant up` build:
 
 ```bash
 ...
