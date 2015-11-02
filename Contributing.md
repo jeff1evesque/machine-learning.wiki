@@ -34,9 +34,9 @@ A non-descriptive issue title is generally used, when multiple files will be mod
 
 Branch names must be categorized into the following categories:
 
-- bug: when an existing feature contains a problem
+- bug: an existing feature contains a problem
 - feature: any new, or enhanced feature
-- remove: when one or more file(s), or directory need to be removed
+- remove: one or more file(s), or directory need to be removed
 
 More specifically, branches should be named as follows:
 
