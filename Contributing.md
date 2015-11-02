@@ -85,14 +85,14 @@ More specifically, the following rules *must* be followed:
 
 Always include one of the following [*keywords*](https://help.github.com/articles/closing-issues-via-commit-messages/#keywords-for-closing-issues) followed by the *issue number* in a pull request body:
 
-- close
-- closes
-- closed
-- fix
-- fixes
-- fixed
-- resolve
-- resolves
-- resolved
+- Close
+- Closes
+- Closed
+- Fix
+- Fixes
+- Fixed
+- Resolve
+- Resolves
+- Resolved
 
-For example, including `resolves #230` in the *pull request* body, will automatically close issue `#230` when the *pull request* is merged.
+For example, including `Resolves #230` in the *pull request* body, will automatically close issue `#230` when the *pull request* is merged.
