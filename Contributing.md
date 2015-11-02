@@ -32,20 +32,23 @@ A non-descriptive issue title is generally used, when multiple files will be mod
 
 ## Creating GIT Branch
 
-A branch contains versioned code contributions (commits), and *must* not involve more than one file within the repository.  This means every commit on the branch *must* only modify one file.
+Branch names must be categorized into the following categories:
 
-The following branch name, is an acceptable syntax:
+- bug: when an existing feature contains a problem
+- feature: any new, or enhanced feature
+- remove: when one or more file(s), or directory need to be removed
+
+More specifically, branches should be named as follows:
+
+- `bug-[issue number]`
+- `feature-[issue number]`
+- `remove-[issue number]`
+
+Therefore, an issue should be created prior to creating a new branch.  Once the branch has been created, the corresponding branch can be created as follows:
 
 ```
-git checkout -b python_svm_training master
+git checkout -b [bug|feature|remove]-[issue number] master
 ```
-
-More specifically, the following rules *must* be followed:
-
-- the first word in the branch name *must* represent the language of the file being modified
-- the remaining words of the branch name *must* represent the file being modified
-- a branch name *must* be delimited only by underscores
-- a branch *must* correspond to only one file being modified
 
 ## Committing Code
 
