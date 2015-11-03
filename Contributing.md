@@ -50,6 +50,8 @@ Therefore, an issue should be created prior to creating a new branch.  Once the 
 git checkout -b [bug|feature|remove]-[issue number] master
 ```
 
+**Note:** the issue number should be strictly an integer value, without any special characters.
+
 ## Committing Code
 
 When creating a *commit*, be sure to include an issue number, the filename modified, and a short message.  
