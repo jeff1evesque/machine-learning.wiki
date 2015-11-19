@@ -178,7 +178,7 @@ This will allow the vagrant box (containing the public key) to communicate with 
 
 **Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography), then configure the private key in the Vagrantfile with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
 
-#####Create Vagrant Box
+#####Create Base Box
 
 Once the virtual environment is configured as desired (guest machine), creating a box can be accomplished within a terminal console of the host machine as follows:
 
@@ -186,11 +186,31 @@ Once the virtual environment is configured as desired (guest machine), creating 
 vagrant package --base <VirtualBox_NAME>
 ```
 
+which should create `package.box` in the current directory.
+
 **Note:** replace `<VirtualBox_NAME>` with the virtual machine name (without brackets).
 
 #####Implement Vagrant Box
 
-A Vagrant box can be implemented either from an external source (i.e. [Atlas](https://atlas.hashicorp.com/)), or from the local machine.  The following implements `mybox` from the atlas user `jeff1evesque`:
+A Vagrant box can be implemented either from an external source (i.e. [Atlas](https://atlas.hashicorp.com/)), or from the local machine.
+
+The following implements a custom base box:
+
+```bash
+vagrant box add [box_reference] /path/to/package.box
+```
+
+**Note:** the corresponding `Vagrantfile` can reference the vagrant box as follows:
+
+```bash
+...
+  # Every Vagrant development environment requires a box. You can search for
+  # boxes at https://atlas.hashicorp.com/search.
+  config.vm.box = "rhel7"
+...
+```
+
+The following implements `mybox` from the atlas user `jeff1evesque`:
 
 ```bash
 cd [choose_directory]/
@@ -198,6 +218,7 @@ vagrant box add jeff1evesque/mybox
 vagrant init --force --minimal jeff1evesque/mybox
 vagrant up
 ```
+
 The following implements a vagrant box from the Atlas [public repository](https://atlas.hashicorp.com/ubuntu/boxes/trusty64):
 
 ```bash
