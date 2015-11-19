@@ -84,6 +84,7 @@ However, on some host machines, when trying to run a virtual environment within 
 By default, most machines have [`VT-x`](http://en.wikipedia.org/wiki/X86_virtualization) disabled.  Therefore, to eliminate the above error, enter into the host machines [bios](http://en.wikipedia.org/wiki/BIOS) (via reboot, and `F10`), and enter the `System Configuration` equivalent tab.  Then, simply enable the `Virtualization Technology` (or equivalent), and reboot into the host machine.
 
 **Note:** the first three commands require to be executed in a directory containing a `Vagrantfile`.
+
 ####Boxes
 
 Vagrant Boxes are the package format used within vagrant environments, and similar in concept to [tarballs](http://en.wikipedia.org/wiki/Tar_%28computing%29), or the [zip](http://en.wikipedia.org/wiki/Zip_%28file_format%29) file format.  Specifically, a vagrant box is a virtual environment compressed into a standard format, using the `.box` file-extension.  This allows virtual environments to be reloadable in a reliable, and consistent manner.
@@ -116,9 +117,7 @@ $ subscription-manager register --username [SUBSCRIPTION_USER] --password [SUBSC
 The system has been registered with ID: ********-****-****-****-************
 ```
 
-Now, we will be able to `ping 8.8.8.8`.
-
-The first step to creating a Vagrant Box, is to define a virtual environment within a virtualization application.  This generally involves ensuring the following configuration within the virtual environment:
+Now, `ping 8.8.8.8` should return packets, and additional configurations can be made:
 
 - create a user `vagrant`
 - assign the `vagrant` user the password of `vagrant`
