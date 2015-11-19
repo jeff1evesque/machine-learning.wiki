@@ -206,7 +206,7 @@ vagrant box add [box_reference] /path/to/package.box
 ...
   # Every Vagrant development environment requires a box. You can search for
   # boxes at https://atlas.hashicorp.com/search.
-  config.vm.box = "rhel7"
+  config.vm.box = "[box_reference]"
 ...
 ```
 
