@@ -92,6 +92,32 @@ There are two ways to obtain vagrant boxes.  The first involves using one alread
 
 #####Create Virtual Environment
 
+For Centos / Redhat, [dhcp](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) need to be configured before the virtual environment can be converted into a [base box](https://github.com/jeff1evesque/machine-learning/wiki/Vagrant#create-base-box):
+
+```bash
+$ ip 1
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu ***** qdisc noqueue state UNKNOWN mode DEFAULT
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eno********: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu **** qdisc pf ifo_fast state UP mode DEFAULT qlen ****
+    link/ether 00:0*:**:**:**:** brd **:**:**:**:**:**
+$ dhclient -r && dhclient eno166737347L
+```
+
+However, the above can be condensed into one line:
+
+```bash
+$ systemctl enable dhclient
+```
+
+If using redhat, the corresponding subscription need to be registered:
+
+```bash
+$ subscription-manager register --username [SUBSCRIPTION_USER] --password [SUBSCRIPTION_PASSWORD]
+The system has been registered with ID: ********-****-****-****-************
+```
+
+Now, we will be able to `ping 8.8.8.8`.
+
 The first step to creating a Vagrant Box, is to define a virtual environment within a virtualization application.  This generally involves ensuring the following configuration within the virtual environment:
 
 - create a user `vagrant`
