@@ -100,7 +100,7 @@ $ ip 1
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
 2: eno********: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu **** qdisc pf ifo_fast state UP mode DEFAULT qlen ****
     link/ether 00:0*:**:**:**:** brd **:**:**:**:**:**
-$ dhclient -r && dhclient eno166737347L
+$ dhclient -r && dhclient eno********
 ```
 
 However, the above can be condensed into one line:
