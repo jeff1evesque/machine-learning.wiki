@@ -180,7 +180,7 @@ This will allow the vagrant box (containing the public key) to communicate with 
 
 #####Create Base Box
 
-Before a base box can be created, a virtual environment with the desired os distribution needs to be configured so the username, and password are both `vagrant`.  Once the virtual environment is configured as desired (guest machine), creating a box can be accomplished within a terminal console of the host machine as follows:
+Once the virtual environment is [configured](https://github.com/jeff1evesque/machine-learning/wiki/Vagrant#create-virtual-environment) as desired (guest machine), creating a box can be accomplished within a terminal console of the host machine as follows:
 
 ```bash
 vagrant package --base <VirtualBox_NAME>
