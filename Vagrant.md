@@ -111,7 +111,28 @@ However, the above can be condensed into one line:
 $ systemctl enable dhclient
 ```
 
-If using redhat, the corresponding subscription need to be registered:
+To make the above configurations persistent (on redhat 7.x), `ONBOOT=no` must be changed to `ONBOOT=yes` within `/etc/sysconfig/network-scripts/ifcfg-eno********`:
+
+```
+TYPE=Ethernet
+BOOTPROTO=dhcp
+DEFROUTE=yes
+PEERDNS=yes
+PEERROUTES=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
+IPV6_FAILURE_FATAL=no
+NAME=eno********
+UUID=********-****-****-****-************
+DEVICE=eno********
+ONBOOT=yes
+```
+
+Finally, the corresponding subscription need to be registered for redhat:
 
 ```bash
 $ subscription-manager register --username [SUBSCRIPTION_USER] --password [SUBSCRIPTION_PASSWORD]
