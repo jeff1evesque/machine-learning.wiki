@@ -96,7 +96,7 @@ There are two ways to obtain vagrant boxes.  The first involves using one alread
 For Centos / Redhat, [dhcp](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) need to be configured before the virtual environment can be converted into a [base box](https://github.com/jeff1evesque/machine-learning/wiki/Vagrant#create-base-box):
 
 ```bash
-$ ip 1
+$ ip l
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu ***** qdisc noqueue state UNKNOWN mode DEFAULT
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
 2: eno********: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu **** qdisc pf ifo_fast state UP mode DEFAULT qlen ****
