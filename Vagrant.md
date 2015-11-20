@@ -101,7 +101,7 @@ $ ip l
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
 2: eno********: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu **** qdisc pf ifo_fast state UP mode DEFAULT qlen ****
     link/ether 00:0*:**:**:**:** brd **:**:**:**:**:**
-# release current IP (-r), obtain new IP
+# release current IP (-r), obtain new IP for eno******** interface
 $ dhclient -r && dhclient eno********
 ```
 
