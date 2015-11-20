@@ -93,7 +93,7 @@ There are two ways to obtain vagrant boxes.  The first involves using one alread
 
 #####Create Virtual Environment
 
-For Centos / Redhat, [dhcp](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) need to be configured before the virtual environment can be converted into a [base box](https://github.com/jeff1evesque/machine-learning/wiki/Vagrant#create-base-box):
+When creating a VM, a `vagrant` user with the password of `vagrant` need to be created, to follow the vagrant convention. Then, [dhcp](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) needs to be configured before the virtual environment can be converted into a [base box](https://github.com/jeff1evesque/machine-learning/wiki/Vagrant#create-base-box):
 
 ```bash
 $ ip l
@@ -141,8 +141,6 @@ The system has been registered with ID: ********-****-****-****-************
 
 Now, `ping 8.8.8.8` should return packets, and additional configurations can be made:
 
-- create a user `vagrant`
-- assign the `vagrant` user the password of `vagrant`
 - install [OpenSSH](http://www.openssh.com/)
 
 The consistent username, and password for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, change to a secret username, and password.  Also, since vagrant implements [SSH](http://en.wikipedia.org/wiki/Secure_Shell) for communication between the host, and guest (vagrant box), an insecure CA [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys) is implemented, by default.  To obtain greater security, the default certificate [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography) should be changed.
