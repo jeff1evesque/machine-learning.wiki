@@ -95,10 +95,10 @@ while, the following is an example of an external definition:
 ```xml
 <?xml version="1.0"?> 
 
-<!DOCTYPE documentelement SYSTEM "https://localhost/schema.dtd">
+<!DOCTYPE documentelement SYSTEM "https://localhost/dataset.dtd">
 ```
 
-Both options can either expand `definition` (code below inside the square brackets), or define `schema.dtd` as follows:
+Both options can either expand `definition` (code below inside the square brackets), or define `dataset.dtd` as follows:
 
 ```xml
 <!ELEMENT dataset (observation+)>
@@ -124,9 +124,9 @@ The above DTD defines the following structure:
 
 ####XML Schema
 
-XML schemas are a more powerful alternative to the above document type definitions.  Instead of adhering to the DTD syntax, to customize a particular rule set, xml schemas are essentially xml documents.  Also, similar to the earlier DTD, schema's can be implemented as inline, or as an external `schema.xsd`.
+XML schemas are a more powerful alternative to the above document type definitions.  Instead of adhering to the DTD syntax, to customize a particular rule set, xml schemas are essentially xml documents.  Also, similar to the earlier DTD, schema's can be implemented as inline, or as an external `dataset.xsd`.
 
-The following, `schema.xsd` is equivalent to the above `schema.dtd`:
+The following, [`dataset.xsd`](https://github.com/jeff1evesque/machine-learning/blob/master/interface/static/data/xml/dataset.xsd) is equivalent to the above `dataset.dtd`:
 
 ```xml
 <?xml version='1.0'?>
