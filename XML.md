@@ -234,7 +234,7 @@ A second alternative, is an inline xml schema:
 
 ####Validation
 
-As mentioned earlier, validation is an additional logic.  The examples below, implement python's [lxml](http://lxml.de/) library, to perform the validation logic.
+Validation requires additional logic.  The examples below, implement python's [lxml](http://lxml.de/) library, to perform the validation logic.
 
 **DTD Validation:**
 
