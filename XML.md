@@ -222,3 +222,49 @@ A second alternative, is an inline xml schema:
 ```
 
 **Note:** the above inline schema, is equivalent to the former external `dataset.xsd` implementation.
+
+####Validation
+
+As mentioned earlier, validation is an additional logic.  The examples below, implement python's [lxml](http://lxml.de/) to perform the validation logic.
+
+**DTD Validation:**
+
+```python
+from lxml import etree, objectify
+
+dtd = etree.DTD(open('schema.dtd', 'rb'))
+tree = objectify.parse(open('document.xml', 'rb'))
+valid = dtd.validate(tree)
+
+if (valid):
+    print('XML was valid!')
+else:
+    print('XML was not valid!')
+    for error in dtd.error_log.filter_from_errors():
+        print "Error on line %s:%s, %s" % (error.line, error.column, error.message.encode('utf-8'))
+```
+
+**Schema Validation:**
+
+```python
+from lxml import etree
+
+schema = etree.parse('schema.xsd')
+xmlschema = etree.XMLSchema(schema)
+
+try:
+    document = etree.parse('document.xml')
+    print 'Parse complete!'
+except etree.XMLSyntaxError, e:
+    print e
+
+valid = xmlschema.validate(document)
+
+if (valid):
+    print('XML was valid!')
+else:
+    for error in xmlschema.error_log:
+        print "Error on line %s:%s, %s" % (error.line, error.column, error.message.encode('utf-8'))
+```
+
+**Note:** additional error [attributes](http://lxml.de/api/lxml.etree._LogEntry-class.html) can be implemented with the lxml library.
