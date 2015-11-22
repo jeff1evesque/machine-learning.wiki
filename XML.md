@@ -69,3 +69,50 @@ XML syntax requirements:
 - Every XML element, with an opening tag, must have a corresponding closing tag
 - A closing tag, must contain a slash (i.e. `</xxx`>).
 - XML elements may be nested
+
+####DTD Validation
+
+Document type definition (DTD), define the follow properties:
+
+- what elements are allowed in the xml document
+- what attributes each element is allowed to have
+- the ordering, and nesting of these elements
+
+DTD's are declared within the `DOCTYPE` element, under the xml declaration.
+
+The following is an example of an inline definition:
+
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+
+<!DOCTYPE documentelement [definition]>
+```
+
+while, the following is an example of an external definition:
+
+```xml
+<?xml version="1.0"?> 
+
+<!DOCTYPE documentelement SYSTEM "https://localhost/schema.dtd">
+```
+
+Both options can either expand `[definition]`, or `schema.dtd` as follows:
+
+```xml
+<!ELEMENT dataset (observation+)>
+<!ELEMENT observation (dependent-variable,independent-variable+)>
+<!ELEMENT dependent-variable (#CDATA)>
+<!ELEMENT independent-variable (label,value)>
+<!ELEMENT label (#CDATA)>
+<!ELEMENT value (#CDATA)>
+```
+
+The above DTD defines the following structure:
+
+- a dataset contains at least one `observation`
+- an observation contains one `dependent-variable`, and at least one `independent-variable`
+- a `dependent-variable` contains `CDATA` text
+- an `independent-variable` contains a `label`, and a `value`
+- both `label`, and `value` contains `CDATA` text
+
+**Note:** if `observation+` was replaced with `observation*`, then there would be 0,  or more observations.
