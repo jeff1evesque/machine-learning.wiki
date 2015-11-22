@@ -96,7 +96,7 @@ while, the following is an example of an external definition:
 <!DOCTYPE documentelement SYSTEM "https://localhost/schema.dtd">
 ```
 
-Both options can either expand `[definition]`, or `schema.dtd` as follows:
+Both options can either expand `definition` (retain square brackets), or define `schema.dtd` as follows:
 
 ```xml
 <!ELEMENT dataset (observation+)>
