@@ -122,7 +122,7 @@ The above DTD defines the following structure:
 
 ####XML Schema
 
-XML schemas are a more powerful alternative to the above document type definitions.  Instead of adhering to the DTD syntax, to customize a particular rule set, xml schemas are essentially xml documents.
+XML schemas are a more powerful alternative to the above document type definitions.  Instead of adhering to the DTD syntax, to customize a particular rule set, xml schemas are essentially xml documents.  Also, similar to the earlier DTD, schema's can be implemented as inline, or as an external `schema.xsd`.
 
 The following, `schema.xsd` is equivalent to the above `schema.dtd`:
 
@@ -158,5 +158,3 @@ The following, `schema.xsd` is equivalent to the above `schema.dtd`:
   </xs:element>
 </xs:schema>
 ```
-
-Similar to the earlier DTD, the above schema can be implemented as inline, or as an external `schema.xsd`.
