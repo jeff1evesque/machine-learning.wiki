@@ -223,7 +223,14 @@ A second alternative, is an inline xml schema:
 
 **Note:** the above inline schema, is equivalent to the former external `dataset.xsd` implementation.
 
-**Note:** a more complete list of xml schema [attributes](http://www.w3schools.com/xml/schema_simple_attributes.asp), or [indicators](http://www.w3schools.com/xml/schema_complex_indicators.asp) may be reviewed for more explicit syntax understanding.
+**Note:** the following may be reviewed for more explicit syntax understanding:
+
+- [data-types](http://www.w3schools.com/xml/schema_simple_attributes.asp)
+- [indicators](http://www.w3schools.com/xml/schema_complex_indicators.asp)
+- [`complexType`](http://www.w3schools.com/xml/el_complextype.asp)
+- [`element`](http://www.w3schools.com/xml/el_element.asp)
+- [`schema`](http://www.w3schools.com/xml/schema_schema.asp) (including namespacing)
+  - [`noNamexpaceSchemaLocation`](https://msdn.microsoft.com/en-us/library/ms256139%28v=vs.110%29.aspx)
 
 ####Validation
 
