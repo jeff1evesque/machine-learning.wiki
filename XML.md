@@ -113,6 +113,8 @@ The above DTD defines the following structure:
 - an `observation` contains one `dependent-variable`, and at least one `independent-variable`
 - a `dependent-variable` contains `CDATA` text
 - an `independent-variable` contains a `label`, and a `value`
-- both `label`, and `value` contains `CDATA` text
+- both `label`, and `value` contains `CDATA` text (character data not supposed to be parsed by a parser)
+
+**Note:** `CDATA` can be replaced with `PCDATA`, which means the corresponding text, will be parsed by a parser.  A third alternative is `ANY`, which means an element may contain any content.
 
 **Note:** if `observation+` was replaced with `observation*`, then there would be 0,  or more observations.
