@@ -225,7 +225,7 @@ A second alternative, is an inline xml schema:
 
 **Note:** the following may be reviewed for more explicit syntax understanding:
 
-- [data-types](http://www.w3schools.com/xml/schema_simple_attributes.asp)
+- [`type`](http://www.w3schools.com/xml/schema_simple_attributes.asp) attribute
 - [indicators](http://www.w3schools.com/xml/schema_complex_indicators.asp)
 - [`complexType`](http://www.w3schools.com/xml/el_complextype.asp)
 - [`element`](http://www.w3schools.com/xml/el_element.asp)
