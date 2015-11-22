@@ -172,3 +172,53 @@ To implement the above xml schema, the following needs to be present at the top 
 xsi:noNamespaceSchemaLocation='dataset.xsd'>
 ...
 ```
+
+A second alternative, is to implement inline schema:
+
+```xml
+<?xml version='1.0'?>
+
+<dataset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="#mySchema">
+  <xs:schema id="mySchema" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name='dataset'>
+    <xs:complexType>
+
+      <xs:sequence>
+        <xs:element name='observation' maxOccurs='unbounded'>
+          <xs:complexType>
+
+            <xs:sequence>
+              <xs:element name='dependent-variable' maxOccurs='unbounded' type='xs:string'/>
+              <xs:element name='independent-variable' maxOccurs='unbounded'>
+                <xs:complexType>
+
+                  <xs:sequence>
+                    <xs:element name='label' type='xs:string'/>
+                    <xs:element name='value' type='xs:decimal'/>
+                  </xs:sequence>
+
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+
+           </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+ </xs:schema>
+
+  <observation>
+    <dependent-variable>dep-variable-1</dependent-variable>
+    <independent-variable>
+      <label>indep-variable-1</label>
+      <value>23.45</value>
+    </independent-variable>
+...
+  </observation>
+...
+</dataset>
+```
+
+**Note:** the above inline schema implementation, is equivalent to the former external `dataset.xsd` implementation.
