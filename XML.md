@@ -70,6 +70,8 @@ XML syntax requirements:
 - A closing tag, must contain a slash (i.e. `</xxx`>).
 - XML elements may be nested
 
+###XML Validation
+
 ####Document Type Definition
 
 Document type definition (DTD), define the follow properties:
