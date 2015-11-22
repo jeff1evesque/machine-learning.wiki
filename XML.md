@@ -162,3 +162,12 @@ The following, [`dataset.xsd`](https://github.com/jeff1evesque/machine-learning/
   </xs:element>
 </xs:schema>
 ```
+
+To implement the above xml schema, the following needs to be present at the top of each corresponding xml document:
+
+```xml
+<?xml version='1.0'?>
+
+<dataset xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation='dataset.xsd'>
+...
+```
