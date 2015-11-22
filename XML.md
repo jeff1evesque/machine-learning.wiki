@@ -126,7 +126,7 @@ The above DTD defines the following structure:
 
 ####XML Schema
 
-XML schemas are a more powerful alternative to the above document type definitions.  Instead of adhering to the DTD syntax, to customize a particular rule set, xml schemas are essentially xml documents.  Also, similar to the earlier DTD, schema's can be implemented as inline, or as an external `dataset.xsd`.
+XML schemas are a more powerful alternative to the above [document type definition](https://github.com/jeff1evesque/machine-learning/wiki/XML#document-type-definition).  Instead of adhering to the DTD syntax, to customize a particular rule set, xml schemas are xml documents.  This allows the corresponding rule set to be as granular as needed.  Also, schema's can be implemented as inline, or as an external `dataset.xsd`.
 
 The following, [`dataset.xsd`](https://github.com/jeff1evesque/machine-learning/blob/master/interface/static/data/xml/dataset.xsd) is equivalent to the above `dataset.dtd`:
 
