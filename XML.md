@@ -225,7 +225,7 @@ A second alternative, is an inline xml schema:
 
 ####Validation
 
-As mentioned earlier, validation is an additional logic.  The examples below, implement python's [lxml](http://lxml.de/) to perform the validation logic.
+As mentioned earlier, validation is an additional logic.  The examples below, implement python's [lxml](http://lxml.de/) library, to perform the validation logic.
 
 **DTD Validation:**
 
@@ -267,4 +267,4 @@ else:
         print "Error on line %s:%s, %s" % (error.line, error.column, error.message.encode('utf-8'))
 ```
 
-**Note:** additional error [attributes](http://lxml.de/api/lxml.etree._LogEntry-class.html) can be implemented with the lxml library.
+**Note:** additional error [attributes](http://lxml.de/api/lxml.etree._LogEntry-class.html) can be implemented with the [lxml](http://lxml.de/) library.
