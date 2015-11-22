@@ -70,7 +70,7 @@ XML syntax requirements:
 - A closing tag, must contain a slash (i.e. `</xxx`>).
 - XML elements may be nested
 
-####DTD Validation
+####Document Type Definition
 
 Document type definition (DTD), define the follow properties:
 
@@ -118,3 +118,45 @@ The above DTD defines the following structure:
 **Note:** `CDATA` can be replaced with `PCDATA`, which means the corresponding text, will be parsed by a parser.  A third alternative is `ANY`, which means an element may contain any content.
 
 **Note:** if `observation+` was replaced with `observation*`, then there would be 0,  or more observations.
+
+
+####XML Schema
+
+XML schemas are a more powerful alternative to the above document type definitions.  Instead of adhering to the DTD syntax, to customize a particular rule set, xml schemas are essentially xml documents.
+
+The following, `schema.xsd` is equivalent to the above `schema.dtd`:
+
+```xml
+<?xml version='1.0'?>
+
+<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'>
+  <xs:element name='dataset'>
+    <xs:complexType>
+
+      <xs:sequence>
+        <xs:element name='observation' maxOccurs='unbounded'>
+          <xs:complexType>
+
+            <xs:sequence>
+              <xs:element name='dependent-variable' maxOccurs='unbounded' type='xs:string'/>
+              <xs:element name='independent-variable' maxOccurs='unbounded'>
+                <xs:complexType>
+
+                  <xs:sequence>
+                    <xs:element name='label' type='xs:string'/>
+                    <xs:element name='value' type='xs:decimal'/>
+                  </xs:sequence>
+
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+
+           </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+```
+
+Similar to the earlier DTD, the above schema can be implemented as inline, or as an external `schema.xsd`.
