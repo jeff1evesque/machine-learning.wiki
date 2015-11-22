@@ -76,7 +76,7 @@ An xml document can generally be validated by implementing a [document type defi
 
 ####Document Type Definition
 
-Document type definition (DTD), define the follow properties:
+Document type definition (DTD), define the following properties:
 
 - what elements are allowed in the xml document
 - what attributes each element is allowed to have
