@@ -78,7 +78,7 @@ Document type definition (DTD), define the follow properties:
 - what attributes each element is allowed to have
 - the ordering, and nesting of these elements
 
-DTD's are declared within the `DOCTYPE` element, under the xml declaration.
+DTD's are declared within the `DOCTYPE` element, under the [xml declaration](https://github.com/jeff1evesque/machine-learning/wiki/XML#xml-declaration).
 
 The following is an example of an inline definition:
 
@@ -96,7 +96,7 @@ while, the following is an example of an external definition:
 <!DOCTYPE documentelement SYSTEM "https://localhost/schema.dtd">
 ```
 
-Both options can either expand `definition` (retain square brackets), or define `schema.dtd` as follows:
+Both options can either expand `definition` (code below inside the square brackets), or define `schema.dtd` as follows:
 
 ```xml
 <!ELEMENT dataset (observation+)>
