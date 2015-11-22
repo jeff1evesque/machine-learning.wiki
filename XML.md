@@ -223,6 +223,8 @@ A second alternative, is an inline xml schema:
 
 **Note:** the above inline schema, is equivalent to the former external `dataset.xsd` implementation.
 
+**Note:** a more complete list of xml schema [attributes](http://www.w3schools.com/xml/schema_simple_attributes.asp), or [indicators](http://www.w3schools.com/xml/schema_complex_indicators.asp) may be reviewed for more explicit syntax understanding.
+
 ####Validation
 
 As mentioned earlier, validation is an additional logic.  The examples below, implement python's [lxml](http://lxml.de/) library, to perform the validation logic.
