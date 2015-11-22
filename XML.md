@@ -225,12 +225,12 @@ A second alternative, is an inline xml schema:
 
 **Note:** the following may be reviewed for more explicit syntax understanding:
 
-- [`type`](http://www.w3schools.com/xml/schema_simple_attributes.asp) attribute
-- [indicators](http://www.w3schools.com/xml/schema_complex_indicators.asp)
-- [`complexType`](http://www.w3schools.com/xml/el_complextype.asp)
-- [`element`](http://www.w3schools.com/xml/el_element.asp)
 - [`schema`](http://www.w3schools.com/xml/schema_schema.asp) (including namespacing)
   - [`noNamexpaceSchemaLocation`](https://msdn.microsoft.com/en-us/library/ms256139%28v=vs.110%29.aspx)
+- [`complexType`](http://www.w3schools.com/xml/el_complextype.asp)
+- [`element`](http://www.w3schools.com/xml/el_element.asp)
+- [`type`](http://www.w3schools.com/xml/schema_simple_attributes.asp) attribute
+- [indicators](http://www.w3schools.com/xml/schema_complex_indicators.asp)
 
 ####Validation
 
