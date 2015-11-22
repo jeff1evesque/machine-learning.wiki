@@ -173,7 +173,7 @@ xsi:noNamespaceSchemaLocation='dataset.xsd'>
 ...
 ```
 
-A second alternative, is to implement inline schema:
+A second alternative, is an inline xml schema:
 
 ```xml
 <?xml version='1.0'?>
