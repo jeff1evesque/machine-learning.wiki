@@ -72,6 +72,8 @@ XML syntax requirements:
 
 ###XML Validation
 
+An xml document can generally be validated by implementing a [document type definition](https://github.com/jeff1evesque/machine-learning/wiki/XML#document-type-definition), or an [xml schema](https://github.com/jeff1evesque/machine-learning/wiki/XML#xml-schema).  Both choices require additional logic, which would compare the xml document, against the defined rule set (i.e. dtd, xml schema).
+
 ####Document Type Definition
 
 Document type definition (DTD), define the follow properties:
