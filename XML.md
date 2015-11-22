@@ -168,6 +168,7 @@ To implement the above xml schema, the following needs to be present at the top 
 ```xml
 <?xml version='1.0'?>
 
-<dataset xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation='dataset.xsd'>
+<dataset xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+xsi:noNamespaceSchemaLocation='dataset.xsd'>
 ...
 ```
