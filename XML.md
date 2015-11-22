@@ -109,8 +109,8 @@ Both options can either expand `definition` (retain square brackets), or define 
 
 The above DTD defines the following structure:
 
-- a dataset contains at least one `observation`
-- an observation contains one `dependent-variable`, and at least one `independent-variable`
+- a `dataset` contains at least one `observation`
+- an `observation` contains one `dependent-variable`, and at least one `independent-variable`
 - a `dependent-variable` contains `CDATA` text
 - an `independent-variable` contains a `label`, and a `value`
 - both `label`, and `value` contains `CDATA` text
