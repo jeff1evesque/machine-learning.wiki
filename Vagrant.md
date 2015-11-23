@@ -221,7 +221,7 @@ chown -R vagrant /home/vagrant/.ssh
 
 This will allow the vagrant box (containing the public key) to communicate with vagrant host (containing the insecure private key).  As noted in the Vagrant [documentation](http://docs.vagrantup.com/v2/boxes/base.html), the file permission changes (see above) are required for the SSH implementation.
 
-**Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography), then configure the private key in the Vagrantfile with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
+**Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography), then configure the private key in the `Vagrantfile` with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
 
 #####Create Base Box
 
