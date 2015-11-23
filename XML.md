@@ -221,7 +221,7 @@ A second alternative, is an inline xml schema:
 </dataset>
 ```
 
-**Note:** the above inline schema, is equivalent to the former external `dataset.xsd` implementation.
+**Note:** the above inline schema, is equivalent to the former external `dataset.xsd`.
 
 **Note:** the following may be reviewed for more explicit syntax understanding:
 
