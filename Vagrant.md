@@ -162,7 +162,29 @@ Select to install GRUB boot loader on the master boot record
 Then, [guest additions](https://www.virtualbox.org/manual/ch04.html) can be installed on the VirtualBox:
 
 ```bash
+# ubuntu
 sudo apt-get install virtualbox-guest-x11
+```
+
+However, it may be easier to include the following within the `Vagrantfile`:
+
+```
+  ## Variables (ruby syntax)
+  required_plugins = %w(vagrant-vbguest)
+  plugin_installed = false
+
+  ## Install Vagrant Plugins
+  required_plugins.each do |plugin|
+    unless Vagrant.has_plugin? plugin
+      system "vagrant plugin install #{plugin}"
+      plugin_installed = true
+    end
+  end
+
+  ## Restart Vagrant: if new plugin installed
+  if plugin_installed == true
+    exec "vagrant #{ARGV.join(' ')}"
+  end
 ```
 
 However, adding the following lines to the `Vagrantfile`, allows automated installation of guest additions:
