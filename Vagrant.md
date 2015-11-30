@@ -243,6 +243,7 @@ Lastly, puppet must be installed:
 ```bash
 # redhat / centos
 $ sudo rpm -ivh https://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+$ sudo yum install puppet
 # ubuntu / debian
 $ sudo apt-get install puppet
 ```
