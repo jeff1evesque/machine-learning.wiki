@@ -238,6 +238,15 @@ $ subscription-manager clean
 
 Also, for a more secure setup, remove the above trusted public key, from `~/vagrant/.ssh/authorized_keys`, create a custom [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography), then configure the private key in the `Vagrantfile` with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
 
+Lastly, puppet must be installed:
+
+```bash
+# redhat / centos
+$ sudo rpm -ivh https://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+# ubuntu / debian
+$ sudo apt-get install puppet
+```
+
 #####Create Base Box
 
 Once the virtual environment is [configured](https://github.com/jeff1evesque/machine-learning/wiki/Vagrant#create-virtual-environment) as desired (guest machine), creating a box can be accomplished within a terminal console of the host machine as follows:
