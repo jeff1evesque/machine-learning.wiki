@@ -105,12 +105,6 @@ $ ip l
 $ dhclient -r && dhclient eno********
 ```
 
-However, the above can be condensed into one line:
-
-```bash
-$ systemctl enable dhclient
-```
-
 To make the above configurations persistent (on redhat 7.x), `ONBOOT=no` must be changed to `ONBOOT=yes` within `/etc/sysconfig/network-scripts/ifcfg-eno********`:
 
 ```
@@ -132,18 +126,11 @@ DEVICE=eno********
 ONBOOT=yes
 ```
 
-Finally, the corresponding subscription need to be registered for redhat:
-
-```bash
-$ subscription-manager register --username [SUBSCRIPTION_USER] --password [SUBSCRIPTION_PASSWORD]
-The system has been registered with ID: ********-****-****-****-************
-```
-
 Now, `ping 8.8.8.8` should return packets, and additional configurations can be made:
 
 - install [OpenSSH](http://www.openssh.com/)
 
-The consistent username, and password for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, change to a secret username, and password.  Also, since vagrant implements [SSH](http://en.wikipedia.org/wiki/Secure_Shell) for communication between the host, and guest (vagrant box), an insecure CA [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys) is implemented, by default.  To obtain greater security, the default certificate [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography) should be changed.
+The consistent username, and password for the virtual environment, is the general practice for the vagrant implementation.  This allows the vagrant box to be distributed publicly.  However, if a more secure setup is desired, change to a secret username, and password.  Also, since vagrant implements [SSH](http://en.wikipedia.org/wiki/Secure_Shell) for communication between the host, and guest (vagrant box), an insecure CA [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys) is implemented, by default.  To obtain greater security, the default [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography) should be changed.
 
 The following [Ubuntu](http://releases.ubuntu.com/14.04/) example installation, is Vagrant compliant (public distribution):
 
@@ -207,7 +194,8 @@ Then, adding the following to the end of the file:
 ```
 vagrant ALL=(ALL) NOPASSWD:ALL
 ```
-Lastly, vagrant communicates from the host, to the guest machine over SSH.  This means, the communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant uses an [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys).
+
+Since, vagrant communicates from the host, to the guest machine over SSH, communication requires a public, and private key.  However, since vagrant boxes are generally distributed publicly, both keys need to be known by everyone.  This means vagrant uses an [insecure key-pair](https://github.com/mitchellh/vagrant/tree/master/keys).
 
 The following sets up the public key on the vagrant box (guest machine):
 
@@ -222,7 +210,33 @@ chown -R vagrant /home/vagrant/.ssh
 
 This will allow the vagrant box (containing the public key) to communicate with vagrant host (containing the insecure private key).  As noted in the Vagrant [documentation](http://docs.vagrantup.com/v2/boxes/base.html), the file permission changes (see above) are required for the SSH implementation.
 
-**Note:** for a more secure setup, remove the above trusted key from `~vagrant/.ssh/authorized_keys`, create a custom [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography), then configure the private key in the `Vagrantfile` with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
+For Redhat systems, remember to enable packages, update `yum`:
+
+```bash
+$ subscription-manager repos --enable=*
+$ sudo yum update
+```
+
+And, finally to register the redhat VM instance:
+
+```bash
+$ subscription-manager register --username [SUBSCRIPTION_USER] --password [SUBSCRIPTION_PASSWORD] 
+$ subscription-manager attach --auto
+```
+
+To unregister a redhat VM instance:
+
+```bash
+$ subscription-manager remove --all
+$ subscription-manager unregister
+$ subscription-manager clean
+```
+
+**Note:** additional redhat [commands](https://access.redhat.com/solutions/265523) may be reviewed.
+
+**Note:** yum repos can be referenced from `/etc/yum.repos.d`.
+
+Also, for a more secure setup, remove the above trusted public key, from `~/vagrant/.ssh/authorized_keys`, create a custom [key-pair](http://en.wikipedia.org/wiki/Public-key_cryptography), then configure the private key in the `Vagrantfile` with `config.ssh.private_key_path`, implement a different user, and password for the virtual environment.
 
 #####Create Base Box
 
