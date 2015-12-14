@@ -226,11 +226,28 @@ $ subscription-manager repos --enable=*
 $ sudo yum update
 ```
 
-And, finally to register the redhat VM instance:
+And, finally to register the Redhat VM instance:
 
 ```bash
 $ subscription-manager register --username [SUBSCRIPTION_USER] --password [SUBSCRIPTION_PASSWORD] 
 $ subscription-manager attach --auto
+```
+
+**Note:** if an initial `yum update` yields the following transaction error on Redhat 7.1:
+
+```bash
+...
+Transaction check error:
+  file /usr/lib64/python2.7/site-packages/M2Crypto-0.21.1-py2.7.egg-info from in
+stall of m2crypto-0.21.1.pulp-13.el7sat.x86_64 conflicts with file from package
+m2crypto-0.21.1-15.el7.x86_64
+```
+
+Then, the following may be implemented, as a temporary fix, to allow the `yum update` command:
+
+```bash
+$ mv /usr/lib64/python2.7/site-packages/M2Crypto-0.21.1-py2.7.egg-info/ /usr/lib64/python2.7/site-packages/jl_M2Crypto-0.21.1-py2.7.egg-info.backup
+$ yum update
 ```
 
 To unregister a redhat VM instance:
