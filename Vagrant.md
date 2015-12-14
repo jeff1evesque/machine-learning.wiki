@@ -176,6 +176,15 @@ However, it may be easier to install virtualbox guest via `Vagrantfile`:
 ...
 ```
 
+On Redhat machines, guest additions can be manually installed as follows:
+
+```bash
+systemctl -a | grep box
+sudo systemctl enable vboxadd-service.service
+sudo systemctl enable vboxadd-x11.service
+sudo systemctl enable vboxadd.service
+```
+
 This allows the guest machine to have the following additional features:
 
 - graphics acceleration (including mouse)
