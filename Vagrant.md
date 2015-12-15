@@ -310,10 +310,15 @@ which should create `package.box` in the current directory.
 
 A Vagrant box can be implemented either from an external source (i.e. [Atlas](https://atlas.hashicorp.com/)), or from the local machine.
 
-The following implements a custom base box:
+The following are some useful vagrant commands:
 
 ```bash
-vagrant box add [box_reference] /path/to/package.box
+# create a vagrant base box
+$ vagrant box add [box_reference] /path/to/package.box
+# list all vagrant boxes
+$ vagrant box list
+# remove vagrant box
+$ vagrant box remove [box_reference]
 ```
 
 **Note:** the corresponding `Vagrantfile` can reference the vagrant box as follows:
