@@ -176,13 +176,29 @@ However, it may be easier to install virtualbox guest via `Vagrantfile`:
 ...
 ```
 
-On Redhat machines, guest additions can be manually installed as follows:
+On Redhat machines, the *guest additions* image must be inserted, and can be done via the virtualbox window.  Specifically, by clicking `Devices > Insert Guest Additions CD image...`. Then, the following commands need to be implemented, to ensure *guest additions* is properly installed, and loaded within the redhat VM:
 
 ```bash
-systemctl -a | grep box
-sudo systemctl enable vboxadd-service.service
-sudo systemctl enable vboxadd-x11.service
-sudo systemctl enable vboxadd.service
+# mount guest additions
+$ mount -r /dev/cdrom /media/VirtualBoxGuestAdditions
+# add KERN_DIR environment variable
+$ KERN_DIR=/usr/src/kernels/`uname -r`
+$ export KERN_DIR
+# install guest addition
+$ cd /media/VirtualBoxGuestAdditions
+$ ./VBoxLinuxAdditions.run
+# start guest additions services
+$ systemctl -a | grep box
+$ sudo systemctl enable vboxadd-service.service
+$ sudo systemctl enable vboxadd-x11.service
+$ sudo systemctl enable vboxadd.service
+```
+
+Now, each time the virtual machine is started, *guest additions* should be properly loaded:
+
+```bash
+$ lsmod | grep -io vboxguest | xargs modinfo | grep -iw version
+version:        5.0.8
 ```
 
 This allows the guest machine to have the following additional features:
