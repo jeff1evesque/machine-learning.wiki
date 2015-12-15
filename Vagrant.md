@@ -179,8 +179,8 @@ However, it may be easier to install virtualbox guest via `Vagrantfile`:
 On Redhat machines, the *guest additions* image must be inserted, and can be done via the virtualbox window.  Specifically, by clicking `Devices > Insert Guest Additions CD image...`. Then, the following commands need to be implemented, to ensure *guest additions* is properly installed, and loaded within the redhat VM:
 
 ```bash
-# preliminary step: explained below note
-$ yum install kernel-devel-3.10.0-229.el7.x86_64
+# preliminary step
+$ yum install kernel-devel-3.10.0-229.el7.x86_64 bzip2 gcc
 # ensure latest kernel is running
 $ yum update kernel*
 # mount guest additions
