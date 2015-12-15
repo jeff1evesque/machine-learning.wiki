@@ -180,7 +180,7 @@ On Redhat machines, the *guest additions* image must be inserted, and can be don
 
 ```bash
 # mount guest additions
-$ mount -r /dev/cdrom /media/VirtualBoxGuestAdditions
+$ mount -r /dev/sr0 /media/VirtualBoxGuestAdditions
 # add KERN_DIR environment variable
 $ KERN_DIR=/usr/src/kernels/`uname -r`
 $ export KERN_DIR
