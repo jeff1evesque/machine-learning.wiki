@@ -180,7 +180,7 @@ On Redhat machines, the *guest additions* image must be inserted, and can be don
 
 ```bash
 # preliminary step
-$ yum install kernel-devel-3.10.0-229.el7.x86_64 bzip2 gcc
+$ yum install kernel-devel-$(uname -r) bzip2 gcc
 # ensure latest kernel is running
 $ yum update kernel*
 # mount guest additions
