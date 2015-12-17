@@ -184,6 +184,7 @@ $ yum install kernel-devel-3.10.0-229.el7.x86_64 bzip2 gcc
 # ensure latest kernel is running
 $ yum update kernel*
 # mount guest additions
+$ mkdir /media/VirtualBoxGuestAdditions
 $ mount -r /dev/sr0 /media/VirtualBoxGuestAdditions
 # add KERN_DIR environment variable
 $ KERN_DIR=/usr/src/kernels/`uname -r`
