@@ -1,10 +1,10 @@
-##Overview
+## Overview
 
 Asynchronous Javascript, and XML (i.e. [AJAX](http://en.wikipedia.org/wiki/Ajax_%28programming%29)), is an approach that allows [client-side](http://en.wikipedia.org/wiki/Client-side) code to interact with [server-side](http://en.wikipedia.org/wiki/Server-side) logic, without changing the layout and design of webpage (i.e. reloading the page).
 
 Though, the `X` in AJAX generally stands for [XML](https://github.com/jeff1evesque/machine-learning/wiki/XML), [JSON](http://en.wikipedia.org/wiki/JSON) is most often preferred.  JSON has the advantage of being both lighter, and an existing component of javascript.
 
-###Parameters
+### Parameters
 
 An AJAX process is defined as follows:
 
@@ -22,7 +22,7 @@ The following are parameters to the above`$.ajax()` process:
 - `contentType`: the *MIME* type when sending data to the server. This property tells the browser, or server, how to open the specified file.  The Default is `application/x-www-form-urlencoded`. Setting this attribute to `false`, forces jQuery not to add a `Content-Type` header.
 - `processData`: boolean value specifying whether or not data sent to server should be transformed into a query string.  The default is 'true'.  Setting this value to 'false' tells jQuery not to convert the 'data' object into a serialized parameter string, which would be done before sending the 'data' to the server.
 
-###Deferred Methods
+### Deferred Methods
 
 The following callbacks execute when their *deferred* object resolve, or fail respectively:
 
@@ -36,7 +36,7 @@ The following callbacks execute when their *deferred* object resolve, or fail re
 
 **Note:** in context of AJAX, `[deferred]` can be represented by `$.ajax({ ... })`.
 
-###Example #1
+### Example #1
 
 This is an example of an ajax process, that submits form field values, to an `action` script.  This script, is predefined by the AJAX `url` attribute.  In this case, the value corresponds to the `action` attribute defined within the HTML form.
 
@@ -79,7 +79,7 @@ $(document).ready(function() {
 });
 ```
 
-###Example #2
+### Example #2
 
 This is an example of an ajax process, that submits form file-upload(s), to an `action` script predefined by the AJAX `url` attribute.  Specifically, an array `input` elements with attribute, `name="svm_dataset[]"`, is appended to the `FormData()` object.  This object is submitted to a fixed `action` script.
 
