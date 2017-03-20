@@ -1,4 +1,4 @@
-##Overview
+## Overview
 
 Vagrant is a software that creates, and configures [virtual development environments](http://en.wikipedia.org/wiki/Development_environment_(software_development_process)), by acting as a [wrapper](http://en.wikipedia.org/wiki/Wrapper_library) for virtualization applications such as:
 
@@ -19,7 +19,7 @@ Lastly, tools such as [Jenkins](https://jenkins-ci.org/), or [Travis](https://tr
 
 **Note:** when examples are required, this wiki will use Puppet as the configuration management application, and VirtualBox as the virtualization application.
 
-###Installation
+### Installation
 
 One requirement of Vagrant, is the implementation of a virtualization application.  As noted earlier, VirtualBox will be chosen.  Therefore, the following shows how to install the required components for Vagrant on a debian (i.e. Ubuntu host) based machine:
 
@@ -85,7 +85,7 @@ By default, most machines have [`VT-x`](http://en.wikipedia.org/wiki/X86_virtual
 
 **Note:** the first three commands require to be executed in a directory containing a `Vagrantfile`.
 
-####Boxes
+#### Boxes
 
 Vagrant Boxes are the package format used within vagrant environments, and similar in concept to [tarballs](http://en.wikipedia.org/wiki/Tar_%28computing%29), or the [zip](http://en.wikipedia.org/wiki/Zip_%28file_format%29) file format.  Specifically, a vagrant box is a virtual environment compressed into a standard format, using the `.box` file-extension.  This allows virtual environments to be reloadable in a reliable, and consistent manner.
 
@@ -295,7 +295,7 @@ $ sudo yum install puppet
 $ sudo apt-get install puppet
 ```
 
-#####Create Base Box
+##### Create Base Box
 
 Once the virtual environment is [configured](https://github.com/jeff1evesque/machine-learning/wiki/Vagrant#create-virtual-environment) as desired (guest machine), creating a box can be accomplished within a terminal console of the host machine as follows:
 
@@ -307,7 +307,7 @@ which should create `package.box` in the current directory.
 
 **Note:** replace `<VirtualBox_NAME>` with the virtual machine name (without brackets).
 
-#####Implement Vagrant Box
+##### Implement Vagrant Box
 
 A Vagrant box can be implemented either from an external source (i.e. [Atlas](https://atlas.hashicorp.com/)), or from the local machine.
 
@@ -363,13 +363,13 @@ It is important to know, running [`vagrant box add ...`](http://docs.vagrantup.c
 
 Next, running the [`vagrant init <box_name>`](http://docs.vagrantup.com/v2/cli/init.html) command produces a [`Vagrantfile`](http://docs.vagrantup.com/v2/vagrantfile/) in the current working directory.  The `Vagrantfile` contains the necessary configuration to load the desired virtual environment into a target virtualization application (i.e. VirtualBox).  Specifically, the file is used with the command [`vagrant up`](http://docs.vagrantup.com/v2/cli/up.html).  This means, if a vagrant box already has been downloaded, and a `Vagrantfile` already exists, then running the simple command `vagrant up` in the directory containing a `Vagrantfile` suffices to produce a desired virtual environment.
 
-####Vagrantfile
+#### Vagrantfile
 
 As discussed earlier, the [`Vagrantfile`](http://docs.vagrantup.com/v2/vagrantfile/) contains the configuration settings required to load a Vagrant Box as a virtual environment, within a desired virtualization application.  Generally, if a vagrant box has previously been added (in `~/.vagrant.d/boxes`), then the corresponding `vagrant init` command, will generate a default `Vagrantfile`.  This file will contain the default configurations needed to create the desired virtual environment.
 
 In most cases, the `Vagrantfile` is versioned (i.e. git).  This allows developers to simply [clone](http://git-scm.com/docs/git-clone) the repository (containing the `Vagrantfile`), add the corresponding vagrant box, and simply run `vagrant up` in the directory containing the `Vagrantfile`.  When the virtual machine starts up, the directory containing the `Vagrantfile` on the host machine, gets [mounted](http://docs.vagrantup.com/v2/getting-started/synced_folders.html) on the guest machine (loaded virtual machine), specifically in the `/vagrant` directory.
 
-#####USB Integration
+##### USB Integration
 
 Before defining attributes in the `Vagrantfile` for persistent USB integration, the `VBoxManage` command can be used to attain information on USB devices currently mounted on the host machine:
 
@@ -443,7 +443,7 @@ Once this is defined, the USB device can be mounted on the guest machine upon `v
 
 **Note:** Since USB devices may vary from time to time, it is difficult to predict ahead of time, which device should be defined within the `Vagrantfile`.  Therefore, defining a USB filter via the VirtualBox GUI (Settings > USB > USB Device Filters), is many times preferred over the above `Vagrantfile` implementation.
 
-####Provisioning
+#### Provisioning
 
 [Provisioning](http://docs.vagrantup.com/v2/provisioning/index.html) is the process of defining additional configurations after the virtual environment has been created by Vagrant, specifically the `vagrant up` command.  Though, provisioning occurs after the virtual machine has been created, it is still associated with the `vagrant up` process.
 
@@ -467,7 +467,7 @@ Lastly, if changes are made to the provisioning logic (either `Vagrantfile`, or 
 
 **Note:** the above commands require the virtual environment to be active.
 
-####Port Forward
+#### Port Forward
 
 A virtual machine created via vagrant, can define any number of [port forwarding](https://en.wikipedia.org/wiki/Port_forwarding) rules, within the `Vagrantfile`.
 
