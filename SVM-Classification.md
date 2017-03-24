@@ -1,4 +1,4 @@
-##Overview
+## Overview
 
 [Support Vector Machines](http://en.wikipedia.org/wiki/Support_vector_machine) (SVM) [classifies](http://scikit-learn.org/stable/modules/svm.html#classification) data by finding the best [hyperplane](http://en.wikipedia.org/wiki/Hyperplane) that separates all data points of one class from those of another class. Generally, the best hyperplane for an SVM, means the one with the largest margin between the two classes. The margin (often represented by epsilon), is determined by the support vectors, which are the closest data points to the hyperplane, and tangent on the line parallel to the hyperplane, at epsilon distance. Therefore, the margin is the maximal width, parallel to the hyperplane, that contains no interior data points.
 
@@ -6,13 +6,13 @@ Today, support vector machines are used to model complex, real-world problems su
 
 **Note:** when the dimensional space is `n`, the hyperplane is `n-1` dimensions. For a trivial example, given a line, pick any point.  The chosen point divides the line into two parts.  Now, in a two-dimensional plane, pick any line. The chosen line divides the plane into two parts.
 
-###Inseparable Data
+### Inseparable Data
 
 Though, many times a supplied data is assumed to be separable with a hyperplane, there are many cases where it is not.  For example, consider a circle in a two-dimensional space, with dots on along the perimeter, with alternative colors (red, blue).  There are no separating hyperplanes (in two-dimension), that can separate the dots.
 
 Now, consider another (simpler) inseparable example, a one-dimensional line with alternating dots (red, blue).  By definition, a one-dimensional hyperplane cannot be used for a one-dimensional space.  However, if the line is projected to a two dimensional space, `f: x -> (x, x^2)`, a hyperplane (any arbitrary line) can be determined.  Therefore, the [projected space](http://mathworld.wolfram.com/VectorSpaceProjection.html) (higher dimension) can be used by the support vector machine, to determine a separating plane.  The function (f) responsible for the transformation is called the kernel function.
 
-###Kernel Functions
+### Kernel Functions
 
 Support vector machines generally implement [kernel functions](http://en.wikipedia.org/wiki/Kernel_method) to transform a given vector space, to a higher dimension.  More specifically, a kernel is the inner product of two feature vectors in the higher dimensional space being projecting into.  Usually, this process (as discussed earlier), resolves cases of inseparable data.
 
@@ -37,7 +37,7 @@ In general, each (of the above) kernel allows additional [keyword](http://scikit
 
 **Note:** implementing a kernel (other than linear), is synonymous to the term, *kernel trick*.
 
-####Custom Kernels
+#### Custom Kernels
 
 Python function used for a [custom](http://scikit-learn.org/stable/modules/svm.html#custom-kernels) SVM kernel:
 
@@ -80,7 +80,7 @@ This means the `np.dot` method, is the kernel function, while `X`, and `X.T` are
 
 **Note:** when using the Gram matrix, remember to set [`kernel='precomputed'`](http://scikit-learn.org/stable/modules/svm.html#using-the-gram-matrix), and pass the Gram matrix instead of X in the fit method.
 
-####Kernel Suggestion
+#### Kernel Suggestion
 
 Sometimes, choosing a kernel may not be trivial, and a difficult choice.  For these cases, the scikit-learn library, has provided the [Grid Search](http://scikit-learn.org/stable/modules/grid_search.html).  This functionality, essentially performs kernel suggestions.  However, the implementation requires various ranges (i.e. kernels, C, gamma, degree) to be explicitly defined, in order to be tested, and a suggestion to be provided.
 
@@ -97,7 +97,7 @@ The second approach, is to treat the overall problem, as a single optimization p
 
 In general, the scikit-learn library implements classification as a series of binary classifiers.  Specifically, the one-against-one approach is used for the [`SVC`](http://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC), and [`NuSVC`](http://scikit-learn.org/stable/modules/generated/sklearn.svm.NuSVC.html#sklearn.svm.NuSVC) classes.  The [`LinearSVC`](http://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html#sklearn.svm.LinearSVC) class, on the other hand, can implement either the one-against-all, or the Crammer Singer strategy.
 
-####Classifiers
+#### Classifiers
 
 Classifiers are used to predict the class from a trained data set.  As discussed [earlier](https://github.com/jeff1evesque/machine-learning/wiki/SVM-Classification#classification), an svm is a binary classifier, and can only distinguish between two classes.  However, a multi-class classification, is simply a series of binary classifiers.  Depending on the approach (i.e. OAO, OAA, Crammer Singer), the number of classifiers vary.
 
