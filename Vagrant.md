@@ -57,7 +57,7 @@ sudo dpkg-reconfigure virtualbox
 sudo modprobe vboxdrv
 sudo modprobe vboxnetflt
 ```
-###Configuration
+### Configuration
 
 When implementing Vagrant to reproduce virtualization environments, there are generally two important components:
 
